@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1113">
+<link rel="icon" href="data:,">
+<title>学院街 · 昼与夜　|　郡园</title>
+<style>
+:root{color-scheme:dark;--cream:#fff1d6;--gold:#edc697;--dim:#aab2b7;--line:#e7f1ff29;--pad:clamp(14px,3vw,56px);
+ --serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--head:68px;--foot:86px}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#0d1113;color:#f8f6ee}
+body{font:14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;display:grid;grid-template-rows:calc(var(--head) + env(safe-area-inset-top)) minmax(0,1fr) calc(var(--foot) + env(safe-area-inset-bottom))}
+a,button{font:inherit;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px;flex-shrink:0;text-decoration:none;border:0;background:transparent;cursor:pointer;padding:0;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.28}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5;flex:none}
+a:focus-visible,button:focus-visible,[role=slider]:focus-visible .handle{outline:2px solid var(--gold);outline-offset:3px}
+#library{position:absolute;width:0;height:0}
+header,footer{background:#101416;position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+header{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+footer{border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.home{font:600 19px var(--serif);letter-spacing:.16em;gap:14px}
+.home svg{width:24px;height:24px}
+.home span{font:13px/1.2 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--dim);border-left:1px solid #ffffff36;padding-left:16px}
+.switch,.zoom,.views,.actions{display:flex;align-items:center;gap:6px}
+.switch,.zoom{position:absolute;left:50%;transform:translateX(-50%);padding:3px}
+.switch{border:1px solid var(--line);border-radius:32px;background:#06090c}
+.switch button{font-size:13px;border-radius:26px;height:34px;min-width:82px;padding-inline:14px}
+.switch svg{width:16px;height:16px}
+.switch button[aria-pressed=true]{background:var(--cream);color:#131410}
+.actions{gap:14px}
+#download{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:22px;font-size:13px}
+.circle,.zoom button{height:36px;min-width:36px;border-radius:22px}
+.zoom button{background:#22292c}
+#ratio{min-width:64px;font:14px Georgia,serif;letter-spacing:.04em;background:transparent;font-variant-numeric:tabular-nums}
+#ratio.active{color:var(--gold)}
+.zoom #fit{margin-left:6px}
+#links{position:absolute;right:var(--pad);top:calc(100% + 7px);background:#192125;border:1px solid var(--line);border-radius:14px;box-shadow:0 13px 44px #0008;padding:14px;min-width:min(252px,92vw)}
+#links a{height:44px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
+#links em{font:13px Georgia,serif;color:var(--gold)}
+#links p{font-size:12px;color:var(--dim);margin:0 0 12px}
+#stage{position:relative;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;isolation:isolate}
+canvas{width:100%;height:100%;position:absolute;inset:0;display:block;cursor:ew-resize;touch-action:none}
+#stage.pannable canvas{cursor:grab}
+#stage.panning canvas{cursor:grabbing}
+#split{width:44px;position:absolute;transform:translateX(-50%);cursor:ew-resize;touch-action:none;outline:0}
+#split:before,#split:after{content:"";position:absolute;left:calc(50% - 1px);width:2px;background:#fff6e2;box-shadow:0 0 6px #14191b55;height:calc(50% - 21px)}
+#split:before{top:0}
+#split:after{bottom:0}
+.handle{position:absolute;width:44px;height:44px;left:0;top:calc(50% - 22px);border-radius:50%;border:1.5px solid var(--cream);background:#0a111ae3;display:grid;place-items:center;box-shadow:0 0 15px #13110e30}
+.handle svg{width:28px;height:28px;stroke-width:1.4}
+.cue,#credit,#loading,#notice{position:absolute;pointer-events:none;z-index:2}
+.cue{top:15px;background:#080d12ad;backdrop-filter:blur(12px);color:#fff6de;font-size:13px;letter-spacing:.12em;border-radius:3px;padding:6px 11px}
+#left{left:14px}
+#right{right:14px}
+#notice,#loading{bottom:15px;left:50%;transform:translateX(-50%);padding:7px 13px;background:#10171aea;font-size:12px;border-radius:20px;max-width:95%;white-space:nowrap}
+#notice{transition:opacity .4s}
+#loading{bottom:56px;color:var(--cream)}
+#title{font:600 clamp(17px,1.65vw,24px)/1.35 var(--serif);letter-spacing:.09em;margin:0}
+#meta{color:var(--dim);font:13px/1.3 Georgia,"Microsoft YaHei",serif;letter-spacing:.054em;margin:5px 0 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#meta b{font-weight:normal;color:var(--gold)}
+#credit{right:12px;bottom:7px;text-shadow:0 0 4px #000;color:#f6f8faad;font-size:10px;letter-spacing:.015em}
+#walk{height:39px;background:var(--cream);padding-inline:17px;border-radius:22px;color:#1a211c;font-size:14px;gap:12px}
+#walk svg{height:16px;width:16px}
+[hidden]{display:none!important}
+.no-ui header,.no-ui footer{display:none}
+body.no-ui{grid-template-rows:1fr}
+.no-ui #credit,.no-ui .cue,.no-ui #notice{display:none}
+#restore{position:absolute;bottom:12px;right:14px;background:#10171aaa;opacity:.8;z-index:5;color:var(--cream)}
+@media(hover:hover){button:not(:disabled):hover,.actions a:hover{color:var(--gold);background-color:#283439}.switch button[aria-pressed=true]:hover,#walk:hover{color:#161c1f;background:#edc697}.home:hover,#links a:hover{color:var(--gold)}}
+@media(max-width:840px){:root{--head:58px;--foot:74px}.home span,.actions span,#credit{display:none}.home{font-size:17px;gap:7px}.home svg{width:19px}.actions{gap:4px}#download{width:36px;padding:0;border:none}.switch button{min-width:68px;padding-inline:9px}.switch{gap:1px}#title{font-size:16px}#meta{font-size:11px}.zoom{gap:3px}.zoom button{min-width:34px;height:34px}#ratio{min-width:52px}.zoom #fit{margin:0}#walk{height:36px;padding-inline:13px;gap:6px}}
+@media(max-width:590px){
+ :root{--foot:112px}.home{font:0/0 sans-serif;gap:0}.home svg{width:24px;height:24px}.switch svg{display:none}.switch button{min-width:53px;height:31px;font-size:13px}
+ #full{display:none}footer{display:grid;grid-template-columns:1fr auto;grid-template-rows:56px 43px;column-gap:3px;row-gap:4px}
+ .zoom{position:static;transform:none;grid-column:1/-1;justify-content:center;gap:15px}.zoom button{min-width:38px;height:38px}
+ .cue{font-size:11px;top:8px;padding:5px 9px}#left{left:7px}#right{right:7px}
+ #notice,#loading{font-size:11px}#title{font-size:16px}#meta{margin-top:2px;font-size:11px;letter-spacing:0}
+ #walk{font-size:12px;padding-inline:10px}.caption{min-width:0}#walk svg{width:13px}
+ #links{right:10px}
+}
+@media(max-height:480px){
+ :root{--head:43px;--foot:46px;--pad:10px}.home span,.actions span,#credit,.cue,#meta,#notice{display:none}
+ .home{font-size:15px}.home svg{width:18px;height:18px}.switch{padding:2px;gap:1px}.switch svg{display:none}.switch button{min-width:54px;height:28px;font-size:12px}
+ .zoom{position:static;transform:none;gap:2px;padding:0;grid-column:auto}.zoom button{min-width:33px;height:33px}#ratio{min-width:44px;font-size:12px}
+ footer{display:flex;gap:3px}#title{font-size:14px;letter-spacing:.05em}
+ #walk{font-size:12px;height:30px;padding-inline:10px}.actions{gap:3px}#download{width:33px;padding:0;border:0}
+ #loading{bottom:6px}
+}
+@media(max-height:480px) and (max-width:505px){
+ .home{font-size:0;gap:0}.actions{gap:0}#full{display:none}
+}
+.caption{display:flex;align-items:center;gap:12px;text-align:left}
+#cycle{display:flex;gap:3px}
+#cycle button{height:36px;width:36px;border-radius:50%;color:var(--cream);background:#22292c}
+#cycle button:hover{color:var(--gold);background:#30393c}
+#cycle svg{width:17px;height:17px}
+#next svg{transform:rotate(180deg)}
+@media(max-width:767px),(max-height:480px){#cycle{display:none}}
+.location{display:inline-flex;position:relative;color:inherit;align-items:center;gap:7px;white-space:nowrap;min-height:27px}
+.location svg{color:var(--gold);height:17px;width:17px}
+#scene-brief{display:none}
+.location select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font:15px "Microsoft YaHei","PingFang SC",sans-serif}
+.location:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.location:has(select[hidden]) svg{display:none}
+@media(hover:hover){.location:hover{color:var(--gold)}}
+#links button{width:100%;display:flex;justify-content:space-between;gap:6px;height:44px;border-top:1px solid var(--line)}
+#report{position:absolute;z-index:6;top:12px;left:50%;transform:translateX(-50%);pointer-events:none;background:#0e161af0;padding:8px 14px;color:#fff1d6;border-radius:22px;white-space:nowrap;font-size:12px}
+@media(max-width:590px) and (min-height:481px){
+ .location select{height:45px}
+ .location{min-height:24px}
+}
+@media(max-width:320px) and (min-height:481px){
+ #walk svg{display:none}
+ .zoom{gap:10px}
+ #notice,#loading{letter-spacing:0;padding-inline:7px}
+}
+@media(max-height:480px) and (max-width:505px){
+ #title{font-size:13px;letter-spacing:0}
+ .location{gap:3px;min-height:32px}
+ .location svg{height:14px;width:14px}
+ #walk{gap:0;padding-inline:8px;height:32px}#walk svg{display:none}
+}
+@media(max-height:480px) and (max-width:402px){
+ #scene-name{display:none}#scene-brief{display:block}
+}
+@media(max-height:480px) and (max-width:367px){
+ #walk{padding-inline:6px}#walk-label{display:none}
+ #walk::before{content:"步行"}
+}
+@media(max-height:480px) and (max-width:305px){
+ #title{font-size:12px}.location{gap:1px}.location svg{width:11px}
+ #walk{padding-inline:4px}
+}
+@media(max-height:320px){#links{padding:8px 13px;max-height:calc(100vh - 54px);overflow:auto}#links p{margin:2px 0 6px}#links button,#links a{height:38px}}
+@media(max-width:345px) and (max-height:480px){.zoom button{min-width:29px}#ratio{min-width:39px}}
+@media(prefers-reduced-motion:reduce){#notice{transition:none}}
+</style>
+</head>
+<body>
+<svg id="library" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11 9.1 9.1 0 1 0 11 11Z"/></symbol>
+<symbol id="divide" viewBox="0 0 24 24"><path d="M12 2v20m-3-7V6H3v12h6zm6-9h6v12h-6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12C7 3 17 3 22 12 17 21 7 21 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M4 16v4h16v-4m-8-13v12m-4-4 4 4 4-4"/></symbol>
+<symbol id="view" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+</svg>
+<header>
+ <a class="home" href="学院街.html" aria-label="回到学院街"><svg><use href="#arrow"/></svg>学院街<span>昼与夜</span></a>
+ <div role="group" class="switch" aria-label="切换画面">
+  <button data-mode="day" aria-pressed="false"><svg><use href="#sun"/></svg>日光</button>
+  <button data-mode="compare" aria-pressed="true"><svg><use href="#divide"/></svg>对照</button>
+  <button data-mode="night" aria-pressed="false"><svg><use href="#moon"/></svg>夜色</button>
+ </div>
+ <div class="actions">
+  <button id="download" aria-controls="links" aria-expanded="false" title="保存当前画面或完整的 8K 视图" aria-label="保存当前画面或完整的 8K 视图"><svg><use href="#save"/></svg><span>保存画面</span></button>
+  <button id="full" class="circle" aria-label="切换全屏" title="全屏"><svg><use href="#view"/></svg></button>
+ </div>
+ <div id="links" hidden><p>8K　·　7680 × 4320　·　网页视图</p>
+  <button id="save-day">保存日光全景<em>8K PNG</em></button>
+  <button id="save-night">保存夜色全景<em>8K PNG</em></button>
+  <button id="save-crop" title="按现在的缩放与中线导出 PNG，最长边 3840 像素">保存当前画面<em>PNG　·　P</em></button>
+ </div>
+</header>
+<main id="stage" aria-label="同机位昼夜对照，拖动中线分隔，滚轮或双指缩放，放大后拖动查看">
+ <canvas id="plate" role="img" aria-label="学院街三维实景还原"></canvas>
+ <div id="split" role="slider" tabindex="0" aria-label="日光画面占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+  <span class="handle"><svg viewBox="0 0 28 28"><path d="m10 9-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+ </div>
+ <span class="cue" id="left">日光</span><span class="cue" id="right">雨后夜色</span>
+ <div id="notice">拖动中线看昼夜变化　·　滚轮或双指放大</div>
+ <div id="loading" role="status">正在载入画面</div>
+ <div id="report" role="status" hidden></div>
+ <span id="credit">三维复原　·　© OpenStreetMap contributors</span>
+ <button class="circle" id="restore" hidden aria-label="显示工具栏"><svg><use href="#eye"/></svg></button>
+</main>
+<footer>
+ <div class="caption">
+   <div id="cycle" role="group" aria-label="切换机位">
+    <button id="previous" title="上一个机位 [" aria-label="上一个机位"><svg><use href="#arrow"/></svg></button>
+    <button id="next" title="下一个机位 ]" aria-label="下一个机位"><svg><use href="#arrow"/></svg></button>
+   </div>
+   <div>
+    <h1 id="title"><label class="location" title="选择机位　[ / ]">
+     <span id="scene-name">学院街</span>
+     <span id="scene-brief" aria-hidden="true"></span>
+     <svg class="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+     <select id="locations" aria-label="选择机位"></select>
+    </label></h1>
+    <p id="meta"><b id="order"></b>　·　8K　·　<span id="mm"></span> mm</p>
+   </div>
+  </div>
+  <a id="walk"><span id="walk-label">走到这里</span><svg><use href="#go"/></svg></a>
+ <div class="zoom">
+  <button id="out" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="ratio" title="以实际像素查看" aria-label="以实际像素查看">100%</button>
+  <button id="in" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+  <button id="fit" title="复位" aria-label="复位"><svg><use href="#reset"/></svg></button>
+  <button id="clean" title="隐藏工具栏 (H)" aria-label="隐藏工具栏"><svg><use href="#eye"/></svg></button>
+ </div>
+</footer>
+<noscript>需要启用 JavaScript 才能查看昼夜对照。</noscript>
+<script>
+'use strict'
+const cfg={"pairs":[{"key":"gate","title":"登仁桥望校门","frame":1386,"stop":"dengren","mm":30.4},{"key":"west","title":"西街老铺","frame":1215,"stop":"sanfu","mm":32.9},{"key":"east","title":"1662 转角","frame":746,"stop":"baihua","mm":21.5},{"key":"slope","title":"校门望登仁桥","frame":null,"stop":"portal","mm":27.8}],"folder":"assets/lightbox/","width":7680,"height":4320,"tile":[960,1080],"border":6,"proof":false}
+
+const $=s=>document.getElementById(s),section=$('stage'),canvas=$('plate'),ctx=canvas.getContext('2d',{alpha:false})
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+const modes=['day','compare','night']
+const buttons=[...document.querySelectorAll('button[data-mode]')]
+const cache=new Map(),active=new Map()
+const [tw,th]=cfg.tile,gutter=cfg.border
+let view=null,cw=1,ch=1,dpr=1,z=1,cx=.5,cy=.5,split=.5,phase='compare',raf=0,fitted=1
+let touch=null,action='',lastTap=null,down=null,cueTimeout,oldSize=null
+const captions={day:'日光',night:'雨后夜色',compare:'日光与雨后夜色对照'}
+function ask(){
+ if(!raf)raf=requestAnimationFrame(render)
+}
+function bounds(){
+ const w=fitted*z,h=w*cfg.height/cfg.width
+ cx=w>cw?clamp(cx,cw/(w*2),1-cw/(w*2)):.5
+ cy=h>ch?clamp(cy,ch/(h*2),1-ch/(h*2)):.5
+ const x=cw/2-cx*w,y=ch/2-cy*h
+ return {x,y,w,h,low:Math.max(0,x),high:Math.min(cw,x+w)}
+}
+function real(){return cfg.width/(fitted*dpr)}
+function maximum(){return Math.max(2,2*real())}
+function size(){
+ const r=section.getBoundingClientRect()
+ if(r.width<1||r.height<1)return
+ cw=r.width;ch=r.height
+ dpr=Math.min(devicePixelRatio||1,3,Math.sqrt(12000000/(cw*ch)))
+ canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr)
+ fitted=Math.min(cw,ch*cfg.width/cfg.height)
+ if(!oldSize&&ch>cw*1.2)z=Math.min(1.78,maximum())
+ else if(oldSize&&z>1.001)z=clamp(z*oldSize/fitted,1,maximum())
+ oldSize=fitted
+ bounds();ask()
+}
+function source(key,priority){
+ let item=cache.get(key)
+ if(item){cache.delete(key);cache.set(key,item);item.wanted=true;return item}
+ item={key,wanted:true,priority,loaded:false,failed:false,start:false}
+ cache.set(key,item)
+ return item
+}
+const transfers=new Map()
+function fetchImage(key){
+ if(transfers.has(key))return transfers.get(key)
+ const p=new Promise((ok,bad)=>{
+  const img=new Image()
+  img.decoding='async'
+  img.onload=()=>ok(img)
+  img.onerror=()=>bad(Error('无法解码画面 '+key))
+  img.src=cfg.folder+key
+ }).finally(()=>transfers.delete(key))
+ transfers.set(key,p)
+ return p
+}
+const limit=4
+let inflight=0
+function request(){
+ for(const [k,v] of cache){
+  if(!v.wanted&&!v.start){cache.delete(k);continue}
+  if(!v.wanted&&cache.size>22&&!v.busy)cache.delete(k)
+ }
+ const pending=[...cache.values()].filter(v=>v.wanted&&!v.start).sort((a,b)=>a.priority-b.priority)
+ while(pending.length&&inflight<limit){
+  const item=pending.shift()
+  item.start=true;item.busy=true;inflight++
+  fetchImage(item.key).then(img=>{
+   item.img=img;item.loaded=true
+  },()=>{item.failed=true}).finally(()=>{
+   item.busy=false;inflight--;ask()
+  })
+ }
+ const loading=[...cache.values()].filter(x=>x.wanted&&!x.loaded)
+ $('loading').hidden=!loading.length
+ if(loading.length)$('loading').textContent=loading.some(q=>q.failed)?'画面加载失败，请检查网络后重试':loading.some(q=>q.priority<0)?'正在载入画面':'正在载入细节'
+}
+function drawSide(label,r,left,right){
+ if(right-left<.01)return
+ const x=r.x*dpr,y=r.y*dpr,w=r.w*dpr,h=r.h*dpr
+ const a=Math.round(left*dpr),b=Math.round(right*dpr)
+ ctx.save()
+ ctx.beginPath();ctx.rect(a,0,b-a,canvas.height);ctx.clip()
+ const root=view.key+'_'+label
+ const base=source(root+'.webp',-1)
+ if(base.loaded)ctx.drawImage(base.img,x,y,w,h)
+ const n=cfg.proof||w<=1930?0:w<=3860?4:8
+ if(n){
+  const stride=w/(n*tw)
+  const x0=clamp(Math.floor((a-x)/stride/tw),0,n-1),x1=clamp(Math.ceil((b-x)/stride/tw),1,n)
+  const y0=clamp(Math.floor(-y/stride/th),0,n/2-1),y1=clamp(Math.ceil((canvas.height-y)/stride/th),1,n/2)
+  for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
+   const l=x+i*tw*stride,t=y+j*th*stride
+   const weight=Math.hypot((l+tw*stride/2)/canvas.width-.5,(t+th*stride/2)/canvas.height-.5)
+   const item=source(root+'_'+n+'_'+i+'_'+j+'.webp',weight)
+   if(!item.loaded)continue
+   const x0=Math.round(l),x1=Math.round(l+tw*stride),y0=Math.round(t),y1=Math.round(t+th*stride)
+   ctx.save()
+   ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.clip()
+   const px=l-(i?gutter*stride:0),py=t-(j?gutter*stride:0)
+   ctx.drawImage(item.img,px,py,item.img.naturalWidth*stride,item.img.naturalHeight*stride)
+   ctx.restore()
+  }
+ }
+ ctx.restore()
+}
+function render(){
+ raf=0
+ if(!view)return
+ const r=bounds()
+ const separator=r.low+(r.high-r.low)*(phase==='compare'?split:phase==='day'?1:0)
+ ctx.fillStyle='#0b0e10';ctx.fillRect(0,0,canvas.width,canvas.height)
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+ for(const item of cache.values())item.wanted=false
+ if(phase!=='night')drawSide('day',r,r.low,separator)
+ if(phase!=='day')drawSide('night',r,separator,r.high)
+ request()
+ const y0=Math.max(0,r.y),y1=Math.min(ch,r.y+r.h)
+ const slider=$('split')
+ slider.hidden=phase!=='compare'
+ slider.setAttribute('aria-valuenow',String(Math.round(100*split)))
+ slider.style.cssText='top:'+y0+'px;height:'+(y1-y0)+'px;left:'+clamp(separator,22,cw-22)+'px'
+ $('left').hidden=phase!=='compare'||separator-r.low<89
+ $('right').hidden=phase!=='compare'||r.high-separator<110
+ $('left').style.left=Math.max(10,r.low+10)+'px'
+ $('right').style.right=Math.max(10,cw-r.high+10)+'px'
+ for(let name of ['left','right'])$(name).style.top=(y0+9)+'px'
+ const pct=Math.round(100*z/real())
+ $('ratio').textContent=pct+'%'
+ $('ratio').classList.toggle('active',pct===100)
+ $('out').disabled=z<=1.001
+ $('in').disabled=z>=maximum()-.001
+ section.classList.toggle('pannable',z>1.001||phase!=='compare')
+}
+function updateMode(next){
+ if(!modes.includes(next))return
+ phase=next
+ for(const btn of buttons)btn.setAttribute('aria-pressed',String(btn.dataset.mode===next))
+ $('plate').setAttribute('aria-label',view.title+'，'+captions[next])
+ const target=view.key==='slope'?'downhill':'frame/'+view.frame
+ const light=phase==='day'?'day':'night'
+ $('walk').href='郡园.html#stroll/gate/xueyuan/'+view.stop+'/'+target+'/'+light
+ $('walk').setAttribute('aria-label',$('walk-label').textContent+'，'+view.title+'，'+captions[light])
+ if(next==='compare')split=.5
+ try{history.replaceState(history.state,'','#'+view.key+(phase==='compare'?'':'/'+phase))}catch{}
+ ask()
+}
+function init(){
+ const [id,mode]=location.hash.slice(1).split('/')
+ view=cfg.pairs.find(p=>p.key===id)||cfg.pairs[0]
+ const slope=view.key==='slope'
+ $('scene-name').textContent=view.title
+ $('scene-brief').textContent=brief[view.key]||view.title
+ locationMenu.value=view.key
+ document.title=view.title+' · 昼与夜 | 学院街'
+ $('order').textContent=ordinal(cfg.pairs.indexOf(view)+1)+' / '+ordinal(cfg.pairs.length)
+ $('mm').textContent=view.mm
+ $('walk-label').textContent=slope?'从坡顶出发':'走到这里'
+ $('notice').textContent=slope?'过斑马线向登仁桥下坡　·　坡度按照片估算':'拖动中线看昼夜变化　·　滚轮或双指放大'
+ if(slope||!oldSize){
+  $('notice').style.opacity='1'
+  clearTimeout(cueTimeout)
+  cueTimeout=setTimeout(hintOff,5500)
+ }else hintOff()
+ cx=.5;cy=.5;z=1;oldSize=null
+ updateMode(modes.includes(mode)?mode:'compare')
+ size()
+}
+function hintOff(){$('notice').style.opacity='0'}
+function place(v){
+ phase='compare'
+ split=clamp(v,0,1);hintOff();ask()
+}
+function shift(x){
+ const q=bounds()
+ place((x-q.low)/(q.high-q.low))
+}
+function zoom(newZ,sx=cw/2,sy=ch/2,tx=sx,ty=sy){
+ const r=bounds()
+ const u=(sx-r.x)/r.w,v=(sy-r.y)/r.h
+ z=clamp(newZ,1,maximum())
+ cx=u-(tx-cw/2)/(fitted*z)
+ cy=v-(ty-ch/2)/(fitted*z*cfg.height/cfg.width)
+ hintOff();bounds();ask()
+}
+function actual(x,y){
+ if(Math.abs(z-real())<.025)reset()
+ else zoom(Math.max(1,real()),x,y)
+}
+function reset(){z=1;cx=cy=.5;split=.5;hintOff();ask()}
+function toggleClean(){
+ const clean=document.body.classList.toggle('no-ui')
+ $('restore').hidden=!clean
+ linkBox(false)
+ size()
+}
+function linkBox(value){
+ $('links').hidden=!value
+ $('download').setAttribute('aria-expanded',String(value))
+}
+function screen(){
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ else if(document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(toggleClean)
+ else toggleClean()
+}
+let working=false,stampTimer=0
+function informer(note,ms=0){
+ const el=$('report')
+ el.textContent=note;el.hidden=false
+ clearTimeout(stampTimer)
+ if(ms)stampTimer=setTimeout(()=>{el.hidden=true},ms)
+}
+async function still(full){
+ if(full!=='day'&&full!=='night')full=null
+ if(working||cfg.proof)return
+ working=true
+ $('save-crop').disabled=true
+ linkBox(false);hintOff();informer('正在生成无界面截图')
+ // Snapshot the displayed crop and divide. The user may continue looking
+ // around during export. No captions, separator, padded margins or upscaling.
+ const r=full?{low:0,high:cfg.width,w:cfg.width,h:cfg.height,x:0,y:0}:bounds(),a=r.low,b=r.high,top=Math.max(0,r.y),bottom=full?cfg.height:Math.min(ch,r.y+r.h)
+ const sc=full?1:Math.min(3840/Math.max(b-a,bottom-top),cfg.width/r.w)
+ const unit=sc*r.w
+ const n=unit>3850?8:4,px=unit/(tw*n)
+ const mode=full||phase,root=view.key,heading=view.title
+ const out=document.createElement('canvas')
+ out.width=Math.max(1,Math.round(sc*(b-a)))
+ out.height=Math.max(1,Math.round(sc*(bottom-top)))
+ const seam=Math.round((mode==='day'?1:mode==='night'?0:split)*out.width)
+ const x=(r.x-a)*sc,y=(r.y-top)*sc,pen=out.getContext('2d',{alpha:false})
+ try{
+  pen.imageSmoothingEnabled=true;pen.imageSmoothingQuality='high'
+  for(const [light,start,end] of [['day',0,seam],['night',seam,out.width]]){
+   if(start>=end)continue
+   for(let j=0;j<n/2;j++)for(let i=0;i<n;i++){
+    const l=x+i*tw*px,t=y+j*th*px
+    const x0=Math.max(start,Math.round(l)),x1=Math.min(end,Math.round(l+tw*px))
+    const y0=Math.max(0,Math.round(t)),y1=Math.min(out.height,Math.round(t+th*px))
+    if(x0>=x1||y0>=y1)continue
+    const key=[root,light,n,i,j].join('_')+'.webp'
+    const img=cache.get(key)?.img||await fetchImage(key)
+    pen.save();pen.beginPath();pen.rect(x0,y0,x1-x0,y1-y0);pen.clip()
+    pen.drawImage(img,l-(i?gutter*px:0),t-(j?gutter*px:0),img.naturalWidth*px,img.naturalHeight*px)
+    pen.restore()
+   }
+  }
+  const blob=await new Promise(ok=>out.toBlob(ok,'image/png'))
+  if(!blob)throw Error('PNG 编码失败')
+  const a=document.createElement('a')
+  a.download='学院街_'+heading+'_'+captions[mode]+'_'+out.width+'×'+out.height+'.png'
+  const url=a.href=URL.createObjectURL(blob)
+  document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+  informer('已生成 PNG　·　'+out.width+' × '+out.height,2500)
+ }catch(err){
+  console.error(err);informer('截图未能保存，请检查目录完整性',4500)
+ }finally{
+  out.width=out.height=1
+  working=false;$('save-crop').disabled=false
+ }
+}
+$('save-crop').hidden=cfg.proof
+$('save-crop').onclick=()=>still()
+for(const key of ['day','night'])$('save-'+key).onclick=()=>still(key)
+const locationMenu=$('locations')
+const ordinal=n=>String(n).padStart(2,'0')
+const brief={gate:'校门',west:'西街',east:'1662',slope:'下坡'}
+cfg.pairs.forEach((v,i)=>locationMenu.add(new Option(ordinal(i+1)+'　'+v.title,v.key)))
+locationMenu.hidden=$('cycle').hidden=cfg.pairs.length<2
+$('previous').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+function go(key){
+ if(!cfg.pairs.some(p=>p.key===key)||key===view.key)return
+ hintOff();linkBox(false)
+ location.hash='#'+key+(phase==='compare'?'':'/'+phase)
+}
+locationMenu.onchange=()=>{go(locationMenu.value);locationMenu.blur()}
+function step(n){
+ const list=cfg.pairs
+ go(list[(list.indexOf(view)+list.length+n)%list.length].key)
+}
+for(const b of buttons)b.onclick=()=>{hintOff();updateMode(b.dataset.mode)}
+$('out').onclick=()=>zoom(z/1.52)
+$('in').onclick=()=>zoom(z*1.52)
+$('fit').onclick=reset
+$('ratio').onclick=()=>actual(cw/2,ch/2)
+$('download').onclick=()=>linkBox($('links').hidden)
+$('full').onclick=screen
+$('clean').onclick=$('restore').onclick=toggleClean
+document.addEventListener('pointerdown',e=>{
+ if(!$('links').contains(e.target)&&!$('download').contains(e.target))linkBox(false)
+})
+$('links').addEventListener('click',()=>linkBox(false))
+addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.target===locationMenu)return
+ if(e.key==='Escape'){
+  if(!$('links').hidden){linkBox(false);$('download').focus()}
+  else if(document.body.classList.contains('no-ui'))toggleClean()
+  else reset()
+ }else if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='Home'||e.key==='End'){
+  if(phase!=='compare')updateMode('compare')
+  place(e.key==='End'?1:e.key==='Home'?0:split+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?.1:.02))
+ }else if(e.key==='='||e.key==='+')zoom(z*1.4)
+ else if(e.key==='-')zoom(z/1.4)
+ else if(e.key==='0')reset()
+ else if(e.key==='1')actual(cw/2,ch/2)
+ else if(e.key.toLowerCase()==='h')toggleClean()
+ else if(e.key.toLowerCase()==='f')screen()
+ else if(e.key.toLowerCase()==='p')still()
+ else if(e.key==='['||e.key===']')step(e.key==='['?-1:1)
+ else if(e.key.toLowerCase()==='n')updateMode(phase==='night'?'day':'night')
+ else if(e.key.toLowerCase()==='c')updateMode('compare')
+ else return
+ e.preventDefault()
+})
+function pos(e){const r=section.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function pair(){
+ const [p,q]=active.values()
+ return [(p[0]+q[0])/2,(p[1]+q[1])/2,Math.max(1,Math.hypot(p[0]-q[0],p[1]-q[1]))]
+}
+section.addEventListener('wheel',e=>{
+ e.preventDefault()
+ const step=e.deltaY*(e.deltaMode?15:1)
+ zoom(z*Math.exp(-clamp(step,-220,220)*.0023),...pos(e))
+},{passive:false})
+section.addEventListener('pointerdown',e=>{
+ if(e.button!==0||e.target.closest('button'))return
+ section.setPointerCapture(e.pointerId)
+ const point=pos(e)
+ active.set(e.pointerId,point)
+ hintOff()
+ if(active.size>=2){touch=pair();action='scale';down=null;return}
+ down={point,time:performance.now()}
+ action=(phase==='compare'&&(e.target.closest('#split')||z<=1.001))?'divide':'pan'
+ if(action==='divide'&&!e.target.closest('#split'))shift(point[0])
+ section.classList.toggle('panning',action==='pan')
+})
+section.addEventListener('pointermove',e=>{
+ if(!active.has(e.pointerId))return
+ const p=pos(e),prev=active.get(e.pointerId)
+ active.set(e.pointerId,p)
+ if(active.size>=2){
+  const g=pair()
+  zoom(z*g[2]/touch[2],touch[0],touch[1],g[0],g[1])
+  touch=g
+ }else if(action==='divide')shift(p[0])
+ else if(action==='pan')zoom(z,prev[0],prev[1],p[0],p[1])
+})
+function ended(e){
+ if(!active.has(e.pointerId))return
+ const point=active.get(e.pointerId)
+ active.delete(e.pointerId)
+ if(active.size>=2){touch=pair();return}
+ if(active.size===1){action='pan';down=null;return}
+ section.classList.remove('panning')
+ const t=performance.now()
+ if(e.type==='pointerup'&&down&&t-down.time<280&&Math.hypot(point[0]-down.point[0],point[1]-down.point[1])<=6){
+  if(lastTap&&t-lastTap.t<320&&Math.hypot(point[0]-lastTap.point[0],point[1]-lastTap.point[1])<28){
+   actual(...point);lastTap=null
+  }else lastTap={point,t}
+ }
+ down=null;action='';touch=null
+}
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])section.addEventListener(ev,ended)
+new ResizeObserver(size).observe(section)
+addEventListener('resize',size)
+addEventListener('hashchange',init)
+init()
+</script>
+</body>
+</html>

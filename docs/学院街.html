@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1518">
+<meta name="description" content="长郡中学南门口本部，沿学院街从学院巷走到黄兴南路。自由步行、实景参考、影片与三维模型。">
+<title>学院街 · 长沙市长郡中学 | 郡园</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#142021;--dark:#101819;--paper:#f2eee5;--gold:#efc18c;--rust:#9c442a;--moss:#344842;--hair:#d6d1c4;--song:'Songti SC',STSong,'Noto Serif CJK SC','Source Han Serif SC',SimSun,serif;--sans:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--paper);background:var(--dark);font:16px/1.65 var(--sans);font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ol{margin:0}
+a,button{color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+button{appearance:none;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #db8638;outline-offset:5px}
+[hidden]{display:none!important}
+img{display:block;width:100%;object-fit:cover}
+.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none;vertical-align:middle}
+.i-film{fill:currentColor;stroke-width:1}
+.wrap{width:min(87%,1410px);margin-inline:auto}
+.skip{position:fixed;top:10px;left:10px;z-index:8;padding:8px;background:var(--paper);color:var(--ink);transform:translateY(-200%)}
+.skip:focus{transform:none}
+.poster{isolation:isolate;position:relative;display:flex;flex-direction:column;min-height:clamp(610px,93vh,1160px);min-height:clamp(610px,93svh,1160px);background:#11181a;color:#fffaf2}
+.stage,.stage::after,.shot{position:absolute;inset:0}
+.stage{z-index:-1;overflow:hidden;pointer-events:none}
+.shot{width:114%;height:100%;object-position:38% 46%;opacity:0;transition:opacity .75s ease}
+.shot.selected{opacity:1}
+.stage::after{content:"";background:linear-gradient(90deg,rgba(6,14,17,.86),rgba(8,14,17,.52) 28%,transparent 56%),linear-gradient(180deg,rgba(4,12,16,.57),transparent 30%,transparent 60%,rgba(7,14,16,.86))}
+header,.identity,nav,.nav-toggle,.kicker,.cover-links,.start,.play,.tail,.scroll,.poster-picker,.directions,.directions a,.keyline,.more-views span,.gallery-head,.view-all,.acts,figcaption,figcaption a,.watch,.sources,footer,footer a,summary{display:flex;align-items:center}
+header{position:relative;z-index:2;justify-content:space-between;min-height:clamp(83px,10vh,115px);border-bottom:1px solid #fff3}
+.identity{gap:13px;white-space:nowrap}
+.identity strong{font:600 25px var(--song);letter-spacing:.13em}
+.identity span{font-size:13px;letter-spacing:.1em;color:#fffef3d6;padding-left:15px;line-height:1.35;border-left:1px solid #fff5}
+.emblem{width:32px;stroke:currentColor;stroke-width:1.45;fill:none}
+nav{gap:clamp(18px,2.25vw,41px)}
+nav a{display:inline-flex;gap:4px;align-items:center;font-size:14px;letter-spacing:.045em;white-space:nowrap;padding:11px 0;color:#fcf7f0ed}
+nav .icon{width:12px;height:12px}
+nav .i-moon{width:15px;height:15px;color:var(--gold)}
+.nav-toggle{display:none;gap:9px;min-height:44px;font-size:14px}
+.cover{flex:1;display:flex;align-items:center;padding:36px 0 24px}
+.main-title{padding-left:clamp(0px,1.45vw,23px)}
+.kicker{font-size:13px;letter-spacing:.2em;color:var(--gold);gap:16px;line-height:1.6}
+.kicker i,.keyline i{display:inline-block;flex:none;width:33px;height:1px;background:currentColor}
+h1,h2{font-family:var(--song);font-weight:500}
+h1{font-size:clamp(90px,9.25vw,160px);letter-spacing:.094em;line-height:1.2;white-space:nowrap;margin:.17em 0 .04em -.053em;text-shadow:0 3px 32px #070c0e66}
+.latin{font:400 clamp(11px,1.06vw,18px)/1.7 Georgia,serif;letter-spacing:.54em;color:#fff3df}
+.lede{font-size:clamp(14px,1.13vw,18px);letter-spacing:.075em;line-height:1.9;margin:clamp(24px,2.55vw,44px) 0 25px;color:#f8f5edec;text-wrap:balance}
+.cover-links{gap:30px}
+.start,.play,.directions a,.watch,.view-all{gap:12px;justify-content:center;min-height:53px;font-size:15px}
+.start{padding:0 24px;gap:22px;letter-spacing:.095em;background:#f7e6cb;color:#182226;font-weight:600;border-radius:2px}
+.play{letter-spacing:.08em}
+.play span{display:grid;place-items:center;border:1px solid #fff9;width:39px;height:39px;border-radius:50%}
+.play .icon{width:19px}
+.tail{padding:0 0 35px;justify-content:space-between;gap:20px}
+.scroll{gap:12px;font-size:13px;letter-spacing:.085em;min-height:44px}
+.scroll .icon{color:var(--gold);height:24px;width:24px}
+.scroll span{font-variant-numeric:tabular-nums;color:#fffc}
+.poster-picker{gap:10px}
+.poster-choice{font-size:12px;letter-spacing:.09em;color:#fff9dfce;min-width:96px;min-height:44px;display:grid;align-content:center;gap:10px;padding-block:6px}
+.poster-choice:after{content:"";height:2px;background:#ffffff5e}
+.poster-choice[aria-pressed=true]{color:#ffe0ad}
+.poster-choice[aria-pressed=true]:after{background:currentColor}
+.route,.gallery,.materials{padding:clamp(65px,7.3vw,120px) 0}
+.route{background:var(--paper);color:var(--ink)}
+.route .kicker{color:var(--rust)}
+.route-head,.gallery-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+h2{font-size:clamp(42px,4.35vw,68px);line-height:1.25;letter-spacing:.065em;margin:.23em 0 .16em}
+.route-head p,.record p,.references p{font-size:15px;line-height:1.9;color:#46504b}
+.directions{gap:12px;margin-bottom:5px}
+.directions a{min-height:50px;padding:0 22px;gap:18px;border:1px solid #425550;border-radius:2px;color:var(--ink);white-space:nowrap}
+.directions a:first-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chart{margin-top:38px;overflow:hidden;background:#e9e5db;border:1px solid #d5d0c4}
+.atlas{width:100%;display:block;text-anchor:middle;-webkit-tap-highlight-color:transparent}
+.atlas.compact{display:none}
+.lot{fill:#d6d2c6;stroke:#faf6ea;stroke-width:1.4}
+.inferred{fill:#dcd8cd;stroke:#bdb9ad;stroke-width:1;stroke-dasharray:4 2}
+.road{stroke:#f9f5ea;fill:none;stroke-linejoin:round}
+.court{fill:#ebe1cb;stroke:#c9c6b8}
+.gate{fill:none;stroke:#51635e;stroke-width:2.8}
+.compass{fill:none;stroke:var(--ink);stroke-width:1;overflow:visible}
+.compass text{font:14px Georgia,serif;fill:var(--ink);stroke:none}
+.landmarks,.map-word{font:18px var(--song);letter-spacing:2px;fill:#5f6963}
+.rule{fill:none;stroke:currentColor;stroke-width:1.6}
+.bar{font:14px Georgia,serif}
+.walk-lit,.walk-line,.leader{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.walk-lit{stroke:#fff9ec;stroke-width:10}
+.walk-line{stroke:#ae4c2d;stroke-width:5.2}
+.gradient-line{fill:none;stroke:#295e5a;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.grade-path{stroke-dasharray:7 9}
+.grade-halo{stroke:#fff9ec;stroke-width:9}
+.compact .gradient-line{stroke-width:2.45}
+.compact .grade-path{stroke-dasharray:3 4.7}
+.compact .grade-halo{stroke-width:5.4}
+.pin{cursor:pointer;color:#263e3b;outline:none}
+.leader{stroke:currentColor;stroke-width:1.5}
+.point{stroke:#fff7e9;stroke-width:2.1;fill:currentColor}
+.badge{fill:currentColor}
+.pin.main{color:var(--rust)}
+.pin-name{fill:#fffcf0;font:19px var(--sans);letter-spacing:.04em}
+.badge-n{fill:#edd7b7;font:16px Georgia,serif}
+.pin:hover,.pin:focus-visible{color:#b74923;outline:none}
+.pin:hover .badge,.pin:focus-visible .badge{stroke:#fdf7eb;stroke-width:3}
+.pin:hover .point,.pin:focus-visible .point{stroke:#f6c779;stroke-width:4}
+.keyline{justify-content:space-between;gap:6px;margin-top:10px;font:12px/1.9 var(--sans);color:#5a635f}
+.keyline i{width:21px;height:2px;margin:0 8px 3px 0;background:#ae4c2d}
+.keyline .grade-key{background:none;height:0;border-top:2px dashed #295e5a}
+.keyline a{text-decoration:underline;text-decoration-color:#5a635f80;text-underline-offset:3px}
+.downhill{margin-top:clamp(22px,3vw,52px);display:grid;grid-template-columns:minmax(265px,1fr) minmax(255px,1.35fr) auto;align-items:center;gap:clamp(26px,5vw,90px);padding:28px 0;border-block:1px solid #bcc0b8}
+.downhill h3{font:clamp(24px,2.1vw,36px) var(--song);letter-spacing:.075em}
+.downhill-head{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.downhill-head a{color:var(--rust);font-size:13px;display:inline-flex;align-items:center;min-height:38px;gap:4px}
+.downhill-head a:hover{text-decoration:underline;text-underline-offset:4px}
+.downhill p{margin-top:9px;font-size:14px;line-height:1.9;color:#46504b}
+.downhill .look-back{display:inline-flex;align-items:center;vertical-align:bottom;gap:2px;color:var(--rust);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.downhill .look-back:hover{color:var(--moss)}
+.downhill .look-back svg{width:14px;height:14px}
+.section-profile{min-width:0;color:var(--rust)}
+.section-profile div,.section-profile figcaption{display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;gap:5px;letter-spacing:.025em;font:13px/1.6 var(--sans)}
+.section-profile svg{display:block;width:100%;height:56px;margin:2px 0 5px}
+.section-profile figcaption,.section-profile figcaption span{color:#535f58;font-size:12px}
+.downhill-actions{display:flex;gap:9px}
+.downhill-actions a{display:flex;align-items:center;justify-content:center;gap:16px;min-height:46px;padding:0 16px;border:1px solid var(--moss);border-radius:2px;font-size:14px;letter-spacing:.06em}
+.downhill-actions a:last-child{background:var(--ink);color:var(--paper)}
+.downhill-actions a:hover{background:var(--rust);color:#fff;border-color:var(--rust)}
+@media(max-width:1130px){
+ .downhill{gap:26px}
+ .downhill-actions{flex-direction:column}
+ .downhill-actions a{min-height:44px}
+}
+@media(max-width:850px){
+ .downhill{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+ .downhill-actions{grid-column:1/-1;flex-direction:row}
+ .downhill-actions a{flex:1}
+ .downhill p{font-size:13px}
+}
+@media(max-width:615px){
+ .downhill{grid-template-columns:minmax(0,1fr);padding:20px 0;gap:18px}
+ .downhill-actions a{padding-inline:4px;gap:8px}
+ .section-profile figcaption,.section-profile figcaption span{font-size:11px;letter-spacing:0}
+}
+.more-views{margin-top:clamp(34px,4vw,67px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.5vw,25px)}
+.more-views a{display:flex;position:relative;align-items:flex-end;isolation:isolate;aspect-ratio:1.88;overflow:hidden;padding:clamp(19px,2.1vw,34px)}
+.more-views img,.more-views a::after{position:absolute;inset:0;height:100%;z-index:-1}
+.more-views a::after{content:"";background:linear-gradient(0deg,#071212de,transparent 77%)}
+.more-views span{color:var(--paper);font:clamp(24px,2.2vw,34px) var(--song);width:100%;justify-content:space-between;letter-spacing:.07em}
+.more-views .icon{width:26px;height:26px}
+.night-tip,.hint{font-size:14px;line-height:1.85;letter-spacing:.025em}
+.night-tip>span,.hint{text-wrap:balance}
+.night-tip span span{white-space:nowrap}
+.night-tip{display:flex;gap:9px;align-items:baseline;color:#40504a;margin-top:18px}
+.night-tip .icon{align-self:flex-start;margin-top:.29em;color:var(--rust)}
+kbd{font:13px Georgia,serif;border:1px solid #8c928b;border-radius:3px;padding:1px 6px;color:var(--ink)}
+.hint{color:#c0c9c3;margin-top:9px}
+.materials .hint{max-width:23em}
+.gallery{background:#101718}
+.gallery .hint{display:flex;flex-wrap:wrap;text-wrap:wrap}
+html:not(.js) .gallery .hint{margin-bottom:20px}
+html:not(.js) .acts,html:not(.js) .poster-picker,html:not(.js) .gallery .hint span:last-child{display:none}
+.view-all,.watch,.sources{font-size:14px;letter-spacing:.055em;color:#f2debe;width:fit-content}
+.acts{gap:37px;margin:22px 0 27px;border-bottom:1px solid #f6efd733}
+.acts button{font-size:15px;color:#bfc6bd;min-height:52px;letter-spacing:.06em;border-bottom:2px solid transparent;margin-bottom:-1px}
+.acts button[aria-pressed=true]{border-color:var(--gold);color:#ffddad}
+.frames{display:grid;align-items:start;gap:18px clamp(16px,1.55vw,27px);grid-template-columns:repeat(4,minmax(0,1fr))}
+.frames+.frames{margin-top:34px}
+.js .frames+.frames{margin-top:0}
+.frames figure:first-child{grid-column:span 2;grid-row:span 2}
+.frames.n4 figure:last-child{grid-column:span 2}
+.frames.n4 figure:last-child img{aspect-ratio:3.71}
+.frames.n3{grid-template-columns:repeat(3,1fr)}
+.frames.n3 figure:first-child{grid-column:span 2}
+.print{display:block;position:relative;overflow:hidden;background:#263330;cursor:zoom-in}
+.print img{aspect-ratio:16/9}
+@media (min-width:1101px){
+ .frames figure:first-child{display:flex;flex-direction:column;align-self:stretch}
+ .frames figure:first-child .print{flex:1;min-height:0}
+ .frames figure:first-child img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+}
+.enlarge{display:flex;align-items:center;gap:6px;position:absolute;bottom:11px;right:11px;background:#0d1516cc;padding:7px 10px;color:#fff8e9;line-height:1;font-size:12px;letter-spacing:.07em;border:1px solid #f9f9dd3b;border-radius:2px}
+.enlarge .icon{width:17px;height:17px}
+figcaption{display:flex;align-items:center;gap:9px}
+figcaption{min-height:43px;justify-content:space-between;font:14px/1.6 var(--sans);color:#ece9df}
+figcaption b{font:14px Georgia,serif;color:#e2bd92}
+figcaption a{font-size:12px;gap:4px;color:#c0c5be;min-height:42px;padding-left:7px}
+figcaption .icon{width:16px;height:16px}
+.frame{font-size:inherit;color:inherit;gap:7px;min-width:0;padding:0}
+.frame .icon{width:12px;height:12px;color:#e2bd92}
+figcaption a[download]{flex:none}
+.materials{padding-bottom:0;background:#1b2727}
+.split{display:grid;grid-template-columns:.84fr 1.26fr;gap:clamp(30px,5vw,98px)}
+.split h2{font-size:clamp(35px,3.4vw,53px)}
+.watch{margin-top:14px}
+.files,.file,.notes,summary,.source-list li,footer{border-top:1px solid #d9dcc747}
+.files{border-top:0}
+.file{display:grid;grid-template-columns:minmax(96px,.5fr) 1.4fr 28px;align-items:center;gap:15px;padding:22px 0;font-size:17px}
+.file:last-child{border-bottom:1px solid #d9dcc747}
+.format{color:#efd1ab;font:14px Georgia,serif;letter-spacing:.065em}
+.file small{font-size:13px;margin-left:1em;color:#bdc6bf}
+.file-arrow{text-align:right}
+.notes{margin-top:clamp(60px,6.5vw,110px);padding-top:clamp(60px,6.5vw,110px)}
+.record h3,.references h3,summary{font-size:16px;font-weight:500;letter-spacing:.065em;color:#f6ecda}
+.record h3{margin-bottom:8px}
+.record p,.references p{color:#c1cac4;font-size:14px;line-height:2}
+.record p+h3,.references h3,details{margin-top:27px}
+summary{padding-block:18px;justify-content:space-between;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] .i-plus{transform:rotate(45deg)}
+.source-list{padding:0;list-style:none;margin-top:17px}
+.source-list a{display:grid;gap:12px;align-items:center;grid-template-columns:146px auto 19px;font-size:14px;line-height:1.7;padding:13px 0}
+.source-by{font-size:12px;color:#becac2}
+.source-list .icon,.sources .icon,.source-ways .icon{width:15px;height:15px;color:#edc396}
+.source-ways{display:flex;flex-wrap:wrap;gap:5px 19px;margin-bottom:15px}
+.source-ways a,.sources{gap:8px;display:inline-flex;align-items:center;min-height:36px;font-size:13px}
+.sources{margin:14px 0}
+footer{margin-top:clamp(54px,5.4vw,86px);justify-content:space-between;padding:26px 0;color:#d6dcd3}
+footer a{gap:10px;min-height:42px;font-size:13px;letter-spacing:.065em}
+@media (hover:hover){
+ a,button,.file-arrow,.play span,.enlarge{transition:color .22s,background-color .22s,opacity .22s}
+ nav a:hover,.tail a:hover,.identity:hover,.poster-choice:hover,.view-all:hover,figcaption a:hover,.watch:hover,footer a:hover,.record a:hover,.file:hover,.file:hover small,.acts button:hover{color:#ffca8d}
+ .start:hover,.play:hover span{color:var(--ink);background:#f7c689}
+ .directions a:hover,.directions a:first-child:hover{background:var(--rust);color:white;border-color:var(--rust)}
+ .more-views img,.print img{transition:transform .65s ease}
+ .more-views a:hover img,.print:hover img{transform:scale(1.04)}
+ .print:hover .enlarge,.print:focus-visible .enlarge{color:var(--ink);background:#ffe0b5}
+}
+@media (max-width:1100px){
+ .wrap{width:90%}
+ .identity span{display:none}
+ .shot{width:118%}
+ .lede{max-width:25em;font-size:14px}
+ .main-title{padding-left:0}
+ .directions{gap:8px}
+ .directions a{padding:0 15px;font-size:14px;gap:11px}
+ .frames{grid-template-columns:repeat(2,1fr)}
+ .frames.n3{grid-template-columns:repeat(2,1fr)}
+ .frames.n3 figure:first-child,.frames figure:first-child{grid-row:auto;grid-column:span 2}
+ .frames:not(.n4) figure:first-child img{aspect-ratio:2.2}
+ .frames.n4 figure:first-child,.frames.n4 figure:last-child{grid-column:auto}
+ .frames.n4 figure:last-child img{aspect-ratio:16/9}
+ .split{grid-template-columns:.7fr 1.4fr;gap:30px}
+}
+@media (max-width:790px){
+ .wrap{width:89%}
+ .identity span{display:block;font-size:12px}
+ .identity{gap:10px}
+ .identity strong{font-size:22px}
+ .emblem{width:29px}
+ header{min-height:74px}
+ .js .nav-toggle{display:inline-flex}
+ nav{position:absolute;right:0;top:100%;background:#15201ff7;border:1px solid #fcf6ef36;width:min(265px,100%);padding:15px 24px;flex-direction:column;align-items:stretch;gap:0}
+ nav a{justify-content:space-between;font-size:16px}
+ .js .nav-toggle[aria-expanded=false]+nav{display:none}
+ .js .nav-toggle[aria-expanded=true]{color:var(--gold)}
+ html:not(.js) nav{position:static;flex-direction:row;flex-wrap:wrap;gap:2px 20px;justify-content:center;width:100%}
+ html:not(.js) header{flex-wrap:wrap}
+ .tail{gap:16px}
+ .poster-choice{min-width:80px}
+ .scroll span{display:none}
+ .route-head{flex-direction:column;align-items:flex-start;gap:20px}
+ .directions{margin:0}
+ .chart{margin-top:23px}
+ .atlas.wide{display:none}
+ .atlas.compact{display:block}
+ .atlas.compact .lot,.atlas.compact .inferred{stroke-width:.65}
+ .compact .walk-lit{stroke-width:6}
+ .compact .walk-line{stroke-width:3}
+ .compact .leader{stroke-width:1}
+ .compact .point{stroke-width:1.6}
+ .compact .badge-n{fill:white;font-size:12px}
+ .compact .pin-name,.map-word{font:12px var(--sans);fill:#1c2926;paint-order:stroke;stroke:#e9e5db;stroke-width:4;stroke-linejoin:round;letter-spacing:0}
+ .compact .map-word{font-size:10px;letter-spacing:.15em;fill:#535f56}
+ .keyline{flex-direction:column;align-items:flex-start;gap:0}
+ .more-views a{padding:14px;aspect-ratio:1.34}
+ .more-views span{font-size:19px}
+ .more-views .icon{width:20px;height:20px}
+ .materials .hint{max-width:none}
+ .split{grid-template-columns:1fr;gap:23px}
+ .watch{margin-top:5px}
+}
+@media (max-width:615px), (max-aspect-ratio:1/1){
+ .shot{width:100%;height:68%;object-position:50% 49%}
+ .stage::after{background:linear-gradient(to bottom,#0a1215cc 0%,#0a12151f 19%,#0d141613 34%,#11181aa6 52%,#11181a 67.7%)}
+ .cover{align-items:flex-end;padding:clamp(185px,21svh,270px) 0 36px}
+}
+@media (max-width:615px){
+ .poster{min-height:635px;min-height:max(635px,96svh)}
+ .kicker{font-size:12px;gap:12px}
+ .kicker i{width:25px}
+ h1{font-size:clamp(67px,18.7vw,103px);letter-spacing:.075em;margin-top:10px}
+ .latin{font-size:11px;letter-spacing:.43em}
+ .lede{font-size:14px;margin:21px 0 17px;letter-spacing:.025em}
+ .start,.play{font-size:14px;min-height:48px}
+ .start{padding:0 18px;gap:14px}
+ .cover-links{gap:24px}
+ .play{gap:9px}
+ .play span{width:34px;height:34px}
+ .tail{padding-bottom:20px}
+ .scroll{display:none}
+ .poster-picker{display:grid;width:100%;grid-template-columns:repeat(4,1fr);gap:8px}
+ .poster-choice{font-size:12px;letter-spacing:.03em;min-width:0}
+ .route,.gallery,.materials{padding-top:53px}
+ .route,.gallery{padding-bottom:52px}
+ h2{font-size:38px}
+ .route-head p{font-size:14px}
+ .chart{margin-inline:-4.3vw}
+ .directions{width:100%;gap:10px}
+ .directions a{flex:1;font-size:14px;min-height:46px}
+ .keyline{font-size:11px;margin-top:8px}
+ .more-views{grid-template-columns:1fr 1fr;gap:11px;margin-top:26px}
+ .more-views a{aspect-ratio:1.26;padding:14px}
+ .more-views a:last-child{grid-column:1/-1;aspect-ratio:2.55}
+ .more-views a:last-child img{object-position:50% 30%}
+ .more-views span{font-size:18px;letter-spacing:.03em}
+ .more-views .icon{width:19px;height:19px}
+ .night-tip,.hint{font-size:13px;line-height:1.75;letter-spacing:0}
+ .night-tip{margin-top:14px}
+ .materials .hint{margin-top:0}
+ .gallery-head{gap:6px}
+ .view-all{font-size:12px;gap:5px}
+ .acts{margin-top:12px;gap:0;justify-content:space-between}
+ .acts button{font-size:13px;min-height:44px;letter-spacing:.02em}
+ .frames{gap:14px}
+ .frames.n4{grid-template-columns:1fr}
+ .frames:not(.n4) figure:first-child img{aspect-ratio:16/9}
+ figcaption{font-size:13px;align-items:flex-start;gap:0;padding-top:11px;line-height:1.5;min-height:37px}
+ figcaption b{display:none}
+ figcaption a{min-height:36px;margin:-8px 0 0 0;font-size:11px;gap:3px;padding-left:4px}
+ figcaption .icon{width:14px;height:14px}
+ figcaption a[download] .icon{display:none}
+ .enlarge{right:7px;bottom:7px;padding:6px 8px}
+ .frames:not(.n4) figure:not(:first-child) .enlarge{padding:5px}
+ .frames:not(.n4) figure:not(:first-child) .enlarge span{display:none}
+ .frame{gap:3px;padding:0;font-size:13px}
+ .frame .icon{width:10px;height:10px}
+ .file{grid-template-columns:82px auto 22px;gap:9px;font-size:15px;padding:15px 0}
+ .format{font-size:13px}
+ .file small{display:block;margin:2px 0 0;font-size:12px}
+ .notes{margin-top:48px;padding-top:48px}
+ .record p,.references p{font-size:14px}
+ .source-list a{grid-template-columns:1fr 20px;gap:4px}
+ .source-by{grid-column:span 2}
+ footer{margin-top:36px}
+ footer a{font-size:12px;letter-spacing:0}
+}
+@media (max-width:365px){
+ .identity span{display:none}
+ .poster-choice{font-size:11px}
+ .cover-links{gap:15px}
+ .start{padding:0 14px}
+ .play{letter-spacing:0}
+ .lede{font-size:13px}
+ .more-views a{padding:12px}
+ .more-views span{font-size:16px}
+ .acts button{font-size:12px}
+ .frames,.frames.n3{grid-template-columns:1fr}
+ .frames figure:first-child,.frames.n3 figure:first-child{grid-column:auto}
+ .gallery-head h2{font-size:34px}
+ .gallery-head .kicker{font-size:11px;letter-spacing:.04em}
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:616px){
+ .poster{min-height:450px}
+ header{min-height:62px}
+ .cover{padding:26px 0 20px}
+ h1{font-size:70px;margin-top:6px}
+ .lede{margin:13px 0 17px}
+ .tail{padding-bottom:15px}
+ .play,.start{min-height:43px}
+ nav{max-height:calc(100vh - 76px);overflow-y:auto}
+}
+@media (max-height:460px){
+ nav{max-height:calc(100vh - 85px);overflow-y:auto}
+}
+@media (max-width:615px) and (max-height:460px){
+ .poster{min-height:330px}
+ .stage::after{background:linear-gradient(90deg,#0a1215ed,#0a121589 46%,transparent 88%),linear-gradient(180deg,#0a121555,transparent 24%,#11181ade 78%,#11181a 99%)}
+ .shot{height:100%;width:125%;object-position:36% center}
+ header{min-height:47px}
+ .identity span,.poster .kicker,.lede{display:none}
+ .emblem{width:23px}
+ .identity strong{font-size:18px}
+ .cover{padding:28px 0 21px;align-items:center}
+ h1{font-size:49px;margin:0 0 2px}
+ .latin{font-size:10px;letter-spacing:.27em}
+ .cover-links{margin-top:24px}
+ .play,.start{min-height:42px;font-size:13px;gap:7px}
+ .tail{padding-bottom:13px}
+ nav{max-height:calc(100vh - 48px);padding-block:4px}
+ nav a{font-size:14px}
+ .route,.gallery,.materials{padding-top:24px}
+ .route-head,.gallery-head{gap:12px}
+ h2{font-size:29px}
+ .route-head p{font-size:13px}
+}
+/* A full-window lightbox. The image has its own unobstructed, clipped viewport. */
+html.viewing,html.viewing body{overflow:hidden;overscroll-behavior:none}
+#viewer{position:fixed;inset:0;margin:0;border:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;background:#0a1011;color:#f8f2e7;overflow:hidden;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);--hit:44px;--bar:clamp(12px,2.2vw,44px)}
+#viewer:not([open]){display:none}
+#viewer[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+#viewer::backdrop{background:#0a1011}
+.view-head,.view-controls,.view-scale,#view-name,#viewer button,#viewer a{display:flex;align-items:center}
+.view-head,.view-controls{padding-inline:var(--bar);gap:10px;background:#101819}
+.view-head{border-bottom:1px solid #e6dfcf20;min-height:62px}
+#view-name{margin:0 auto 0 0;min-width:0;gap:19px;font-size:clamp(18px,1.65vw,26px);letter-spacing:.05em}
+#view-count{color:var(--gold);font:15px/1.5 Georgia,serif;letter-spacing:.05em;white-space:nowrap}
+#view-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewer.letterbox #view-title{position:absolute;inset-inline:0;top:var(--title-at);transform:translateY(-100%);text-align:center;pointer-events:none;font-size:clamp(23px,7vw,38px);letter-spacing:.11em}
+#viewer.letterbox #view-count::before{content:"学院街";font:13px var(--sans);letter-spacing:.075em;margin-right:12px;color:#f1eee5}
+#viewer button,#viewer a{justify-content:center;min-height:var(--hit);min-width:var(--hit);gap:7px;font:14px/1.4 var(--sans);white-space:nowrap;flex:none}
+#viewer button:focus-visible,#viewer a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#viewer .icon{width:21px;height:21px}
+#viewer #view-origin{color:#f2d1a8;padding-inline:7px}
+#view-origin .icon{width:15px;height:15px}
+#view-save{padding-inline:10px}
+#view-save .icon{width:18px;height:18px}
+#viewer #view-close{margin-right:-7px}
+#view-stage{position:relative;overflow:hidden;min-height:0;touch-action:none;cursor:zoom-in;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent}
+#view-stage.zoomed{cursor:grab}
+#view-stage.dragging{cursor:grabbing}
+#view-image,#view-image img{position:absolute;top:0;left:0;pointer-events:none;transform-origin:0 0}
+#view-image img{width:100%;height:100%}
+#view-note{position:absolute;inset-inline:0;top:var(--image-end);margin:26px auto 0;width:min(82%,31em);font:14px/1.85 var(--sans);letter-spacing:.035em;color:#b4c1b9;text-align:center;text-wrap:balance;pointer-events:none}
+#view-loading{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#111a1be6;padding:6px 13px;font:13px/1.7 var(--sans);border-radius:2px;white-space:nowrap;cursor:auto}
+#viewer #view-retry{display:inline-flex;min-height:28px;color:var(--gold);margin-left:12px}
+.view-controls{justify-content:space-between;min-height:58px;border-top:1px solid #e6dfcf20}
+.view-scale{gap:4px}
+#view-ratio{display:block;width:64px;font:16px/1.4 Georgia,serif;font-variant-numeric:tabular-nums;text-align:center;color:#fff5df}
+#viewer #view-native{font:16px/1 Georgia,serif;margin-left:9px}
+#viewer #view-fit{padding-inline:10px}
+#viewer [aria-pressed=true]{color:var(--gold)}
+#viewer [aria-disabled=true]{color:#70817f;cursor:default}
+@media (hover:hover){
+ #viewer button:not([aria-disabled=true]):hover,#viewer a:hover,#viewer #view-origin:hover{color:#ffe1b8;background:#ffffff12}
+}
+@media (max-width:670px){
+ #viewer{--bar:12px}
+ #viewer #view-save{padding:0 6px;font-size:12px}
+ #view-save .icon,#view-fit span{display:none}
+ #view-name{gap:10px}
+ #view-count{font-size:13px;letter-spacing:0}
+ .view-head,.view-controls{gap:0}
+ #viewer #view-fit{padding:0}
+ #viewer #view-native{margin-left:0}
+ .view-scale{gap:0}
+ #view-ratio{width:49px;font-size:15px}
+ #viewer #view-origin{padding:0 5px;font-size:13px}
+ #view-origin .icon{display:none}
+ #viewer #view-close{margin-right:-5px}
+}
+@media (max-width:375px){
+ #viewer{--bar:8px;--hit:38px}
+ #view-name{gap:8px;font-size:16px;letter-spacing:0}
+ #view-count{font-size:12px}
+ #viewer #view-origin{font-size:12px;padding-inline:4px}
+ #viewer #view-save{padding-inline:3px}
+}
+@media (max-width:310px){
+ #viewer{--bar:6px;--hit:34px}
+ #view-name{font-size:14px}
+ #view-count{display:none}
+ #view-ratio{width:43px}
+}
+@media (max-height:520px){
+ #viewer{--hit:38px;--bar:8px}
+ .view-head,.view-controls{min-height:40px;border:0}
+ #view-loading{top:6px;font-size:12px}
+}
+@media (max-width:310px) and (max-height:520px){
+ #viewer{--bar:6px;--hit:34px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important}
+}
+
+nav .light-link{color:#ffdcaa}
+nav .light-link .icon{width:15px;height:15px;margin-left:2px}
+@media (min-width:791px){
+ nav{gap:clamp(13px,1.9vw,35px)}
+}
+@media (min-width:791px) and (max-width:980px){
+ nav a{font-size:13px}
+}
+#light{overflow:hidden;padding:clamp(68px,6.3vw,103px) 0;background:linear-gradient(110deg,#182624,#122024 65%,#111c22);border-bottom:1px solid #efe5cc1f}
+.light-layout{display:grid;grid-template-columns:minmax(232px,.32fr) minmax(0,1fr);grid-template-areas:"intro stage" "views stage" "action stage";gap:clamp(18px,2vw,36px) clamp(32px,5.5vw,94px);align-items:center}
+.light-intro{grid-area:intro;align-self:end}
+#light-heading{font-size:clamp(48px,4.8vw,80px);margin:.2em 0 .24em;color:#fff4df}
+.light-intro p{font-size:14px;line-height:1.9;letter-spacing:.04em;color:#c6d0ca}
+.light-intro p span{display:inline-block}
+.light-views{grid-area:views;border-bottom:1px solid #eee4cc36}
+.light-views a{display:flex;gap:18px;align-items:center;min-height:clamp(48px,3.6vw,61px);border-top:1px solid #eee4cc36;color:#d2d9d4;font-size:15px;letter-spacing:.07em}
+.light-views a b{font:15px Georgia,serif;color:#a6b4ac;font-variant-numeric:tabular-nums}
+.light-views a[aria-pressed=true],.light-views a[aria-pressed=true] b{color:var(--gold)}
+.light-views a[aria-pressed=true]::after{content:"";height:1px;width:29px;background:currentColor;margin-left:auto}
+.light-stage{grid-area:stage;min-width:0}
+#light-frame{position:relative;aspect-ratio:16/9;background:#0a1215;overflow:hidden;isolation:isolate;--light-edge:50%;--grip:44px;user-select:none;-webkit-user-select:none}
+.light-pictures img{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+.light-day{clip-path:inset(0 calc(100% - var(--light-edge)) 0 0)}
+.light-blade{position:absolute;top:0;height:100%;left:var(--light-edge);width:2px;transform:translateX(-50%);background:#fff4d8;box-shadow:0 0 6px #0007;pointer-events:none}
+.light-grip{display:none;position:absolute;top:50%;left:clamp(var(--grip) / 2,var(--light-edge),100% - var(--grip) / 2);width:var(--grip);height:var(--grip);transform:translate(-50%,-50%);border:1.5px solid #fff2d5;background:#0c191ce0;color:#fff3d9;border-radius:50%;box-shadow:0 1px 14px #0c181863;place-items:center;pointer-events:none}
+.light-grip .icon{width:71%;height:71%;stroke-width:1.3}
+#light-slide{position:absolute;inset:0;appearance:none;-webkit-appearance:none;display:block;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+#light-slide::-webkit-slider-thumb{appearance:none;width:1px;height:100%;cursor:ew-resize}
+#light-slide::-moz-range-thumb{width:1px;border:0}
+#light-slide:enabled~.light-grip{display:grid}
+#light-slide:focus-visible~.light-grip{outline:3px solid var(--gold);outline-offset:3px}
+#light-slide:active~.light-grip{background:#ffedcd;color:#152022}
+.js #light-slide:disabled~.light-blade{display:none}
+.light-status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;color:#e0dccc;text-align:center;width:90%}
+.light-caption{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#bbcac4;font-size:13px;letter-spacing:.035em;margin-top:4px}
+.light-caption a{display:inline-flex;align-items:center;width:max-content;gap:7px;min-height:42px;color:#eee2c8}
+.light-caption a:last-child{justify-self:end}
+.light-caption .icon{width:13px;height:13px}
+.light-action{grid-area:action;align-self:start}
+#light-open{display:inline-flex;align-items:center;gap:22px;padding:0 20px;min-height:50px;border-radius:2px;background:#f7e6cb;color:#142122;font-size:15px;font-weight:600;letter-spacing:.07em}
+.light-action p{font:13px/1.6 Georgia,serif;color:#bbc7c4;letter-spacing:.06em;margin-top:15px}
+.light-action p span{display:block;margin-top:5px;font:13px/1.7 var(--sans);letter-spacing:.02em;text-wrap:balance}
+@media (max-width:980px), (max-height:520px), (pointer:coarse){
+ .light-action p span{display:none}
+}
+@media (hover:hover){
+ .light-views a:hover,.light-caption a:hover{color:#ffce97}
+ #light-open:hover{background:#f7c689}
+}
+@media (max-width:980px) and (min-height:521px) and (orientation:portrait), (max-width:740px) and (min-height:521px), (max-width:559px){
+ .light-layout{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"intro action" "views views" "stage stage";gap:22px}
+ .light-action{align-self:center;text-align:right}
+ .light-action p{margin-top:7px}
+ .light-views{display:flex;justify-content:space-between;gap:10px}
+ .light-views a{gap:9px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:46px}
+ .light-views a[aria-pressed=true]{border-color:var(--gold)}
+ .light-views a[aria-pressed=true]::after{display:none}
+}
+@media (max-width:615px) and (min-height:521px), (max-width:559px){
+ #light{padding:52px 0 44px}
+ .light-layout{grid-template-areas:"kicker action" "heading action" "text text" "views views" "stage stage" "size size";gap:0 6px}
+ .light-intro,.light-action{display:contents}
+ #light-heading{grid-area:heading;font-size:42px}
+ .light-intro .kicker{grid-area:kicker;font-size:12px;letter-spacing:.085em;gap:8px;white-space:nowrap}
+ .light-intro .kicker i{width:18px}
+ .light-intro p{grid-area:text;font-size:13px;letter-spacing:0;line-height:1.75}
+ .light-views{margin:12px 0 18px}
+ .light-views a{font-size:13px;letter-spacing:.02em}
+ .light-views a b{display:none}
+ #light-open{grid-area:action;align-self:center;padding:0 13px;gap:10px;font-size:13px;min-height:44px}
+ .light-action p{grid-area:size;text-align:center;font-size:12px;margin-top:14px;letter-spacing:.08em}
+ .light-stage{margin-inline:-5.5vw}
+ #light-frame{--grip:37px}
+ .light-caption{margin:0 5.5vw;border-bottom:1px solid #eee4cc2b;font-size:12px;letter-spacing:0}
+ .light-caption a{gap:4px;min-height:46px}
+ .light-caption .icon{height:11px;width:11px}
+}
+@media (max-width:480px){
+ .light-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+ .light-views a{justify-content:center;min-height:44px}
+}
+@media (max-width:365px){
+ #light-heading{font-size:36px}
+ #light-open{min-height:41px;padding-inline:11px;font-size:12px;letter-spacing:0;gap:6px}
+ .light-intro .kicker{font-size:11px;letter-spacing:0}
+ .light-views a{font-size:12px;letter-spacing:0}
+ .light-caption{font-size:11px}
+}
+@media (max-height:520px){
+ #light{padding:24px 0}
+ .light-caption{font-size:12px;margin-top:0}
+ .light-caption a{min-height:38px}
+}
+@media (min-width:560px) and (max-height:520px){
+ .light-layout{grid-template-columns:minmax(178px,.34fr) minmax(0,1fr);gap:14px 26px}
+ #light-heading{font-size:38px;margin-bottom:0}
+ .light-intro .kicker{font-size:12px;letter-spacing:.08em;gap:10px;white-space:nowrap}
+ .light-intro .kicker i{width:23px}
+ .light-intro p{display:none}
+ .light-views a{min-height:38px;font-size:13px}
+ #light-open{min-height:40px;font-size:13px}
+ .light-action p{font-size:12px;margin-top:7px}
+}
+</style>
+</head>
+<body id="top">
+<a href="#route" class="skip">跳到步行路线</a>
+<main>
+  <section class="poster" aria-labelledby="street-title">
+    <div class="stage"><img alt="校门夜色" class="shot selected" src="assets/xueyuan/photo/xyhome.webp" fetchpriority="high" aria-hidden="false"><img alt="学院街西段" class="shot" src="assets/xueyuan/photo/xyalley.webp" fetchpriority="low" aria-hidden="true"><img alt="登仁桥檐下" class="shot" src="assets/xueyuan/photo/xyred.webp" fetchpriority="low" aria-hidden="true"><img alt="雨歇" class="shot" src="assets/xueyuan/photo/xyafter.webp" fetchpriority="low" aria-hidden="true"></div>
+    <header class="wrap">
+      <a class="identity" href="./" aria-label="郡园首页">
+        <svg aria-hidden="true" class="emblem" viewBox="0 0 46 46">
+          <rect x="1" y="1" width="44" height="44" rx="3"/>
+          <path d="M6 34V15h34v19M12 34V19h22v15M15 34V19m16 0v15M8 11h30M9 30h3m22 0h3M5 36h12m12 0h12M17 22h12m-12 3h12m-9 10 3-5 3 5"/>
+        </svg>
+        <strong>郡园</strong><span>长沙市长郡中学</span>
+      </a>
+      <button class="nav-toggle" aria-controls="nav" aria-expanded="false">目录<svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      <nav id="nav" aria-label="学院街导览">
+        <a href="#route">步行路线</a>
+        <a href="郡园.html#stroll/gate/xueyuan/dengren/night">路口夜景<svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24"><path d="M21 13.2A9.2 9.2 0 0 1 10.8 3a9.1 9.1 0 1 0 10.2 10.2Z"/></svg></a>
+        <a href="郡园.html#orbit/avenue">三维总览<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="郡园.html#walk/xywest">360° 全景<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="#light" class="light-link">8K 昼夜<svg aria-hidden="true" class="icon i-dial" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0v20m0-14 4.3-4.3M12 12l7-7m-7 11 9-9m-9 13 10-10m-6 12 6-6"/></svg></a>
+        <a href="#frames">4K 剧照</a>
+        <a href="#downloads">返回校园</a>
+        <a href="#notes">资料</a>
+      </nav>
+    </header>
+    <div class="cover wrap">
+      <div class="main-title">
+        <div class="kicker"><i></i>长沙　南门口本部</div>
+        <h1 id="street-title">学院街</h1>
+        <p class="latin" lang="en">XUEYUAN STREET</p>
+        <p class="lede">从学院巷向东，经过长郡中学，<wbr>走到黄兴南路。</p>
+        <div class="cover-links">
+          <a class="start" href="郡园.html#stroll/gate/xueyuan/portal/downhill/day">从坡顶出发<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="play" href="郡园.html#gallery/xyapproach"><span><svg aria-hidden="true" class="icon i-film" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>浏览剧照</a>
+        </div>
+      </div>
+    </div>
+    <div class="tail wrap">
+      <a class="scroll" href="#route"><svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>自由步行<span>约 248 米</span></a>
+      <div class="poster-picker" role="group" aria-label="切换封面剧照"><button class="poster-choice" aria-pressed="true"><span>校门夜色</span></button><button class="poster-choice" aria-pressed="false"><span>学院街西段</span></button><button class="poster-choice" aria-pressed="false"><span>登仁桥檐下</span></button><button class="poster-choice" aria-pressed="false"><span>雨歇</span></button></div>
+    </div>
+  </section>
+  <section class="route" id="route" aria-labelledby="route-title">
+    <div class="wrap">
+      <div class="route-head">
+        <div>
+          <div class="kicker"><i></i>自由步行　/　约 248 米</div>
+          <h2 id="route-title">沿街走一程</h2>
+          <p>选图上的站点自由步行，或从街道任一端开始导览。<br>在精细模型里双击对焦，按 <kbd>Shift + P</kbd> 保存 4K 截图。</p>
+        </div>
+        <div class="directions">
+          <a href="郡园.html#stroll/gate/xueyuan/west/eastbound">由西向东<svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="郡园.html#stroll/gate/xueyuan/east/westbound"><svg aria-hidden="true" class="icon i-back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg>由东向西</a>
+        </div>
+      </div>
+      <div class="chart"><svg class="atlas wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 421" role="group" aria-label="学院街步行路线，选择站点进入自由步行"><defs><pattern id="grid-wide" patternUnits="userSpaceOnUse" width="107" height="107"><path d="M0 107V0H107" fill="none" stroke="#ddd7c9" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid-wide)"/><polygon class="lot" points="727.11,30.8 741.62,172.38 894.51,156.62 880,15.04 727.11,30.8"/><polygon class="lot" points="1132.06,104.2 1092.48,-204.76 937.13,-184.14 942.09,-147.41 933.74,-146.38 943.3,-75.86 936.03,-67.22 961.84,126.07 976.02,124.26 1132.06,104.2"/><polygon class="lot" points="953.55,237.36 990.99,232.2 1021.6,447.48 1151.49,431.86 1160.99,493.12 1170.21,502.75 1175.81,509.07 1182.41,519.31 1187.42,531.1 1189.94,543.47 1191.2,558.45 1189.76,572.46 1185.07,590.63 1175.57,606.45 1166.59,615.8 1156.22,624.79 1142.55,632.76 1127.54,637.93 1111.28,639.73 1093,637.2 1078.66,630.69 1082.71,660.59 1069.88,682.74 1071.64,698.16 895.58,723.17 891.97,692.62 885.1,701.1 876.38,708.92 865.81,715.78 851.97,719.47 835.99,718.78 821.82,715.55 810.36,709.25 799.31,698.9 795.97,694.43 790.48,687.18 787.12,677.53 783.35,664.73 782.09,648.99 785.11,633.38 791.29,623.76 799.48,615.07 782.71,617.97 769.53,523.72 761.24,296.01 795.18,291.59 807.11,290.09 958.82,271.15 953.55,237.36"/><polygon class="lot" points="990.99,232.2 1145.6,211.45 1175.33,428.42 1151.49,431.86 1021.6,447.48 990.99,232.2"/><polygon class="lot" points="1132.06,104.2 1141.23,176.89 1145.6,211.45 990.99,232.2 976.02,124.26 1132.06,104.2"/><polygon class="lot" points="761.24,296.01 757.12,264.34 791.09,259.87 795.18,291.59 761.24,296.01"/><polygon class="lot" points="953.55,237.36 879.32,247.15 866.56,248.21 855.22,250.24 843.76,254.75 831.2,261.68 821.9,270.36 813.56,280.56 807.11,290.09 958.82,271.15 953.55,237.36"/><polygon class="lot" points="588.98,241.84 631.18,244.48 628.47,286.45 627.52,301.67 585.27,299.05 588.98,241.84"/><polygon class="lot" points="645.61,267.11 683.04,269.45 677.95,348.82 624.68,345.54 627.52,301.67 628.47,286.45 644.32,287.44 645.61,267.11"/><polygon class="lot" points="645.61,267.11 648.33,224.37 685.8,226.65 683.04,269.45 645.61,267.11"/><polygon class="lot" points="624.68,345.54 623.36,366.01 631.28,366.54 676.65,369.34 677.95,348.82 624.68,345.54"/><polygon class="lot" points="624.68,345.54 584.76,343.07 583.5,363.58 586.2,363.73 623.36,366.01 624.68,345.54"/><polygon class="lot" points="586.2,363.73 584.34,392.32 629.46,395.11 631.28,366.54 623.36,366.01 586.2,363.73"/><polygon class="lot" points="629.46,395.11 674.8,397.92 676.65,369.34 631.28,366.54 629.46,395.11"/><polygon class="lot" points="629.46,395.11 627.45,426.45 577.56,423.35 579.57,392.01 584.34,392.32 629.46,395.11"/><polygon class="lot" points="547.8,318.72 576.18,320.61 573.97,352.08 545.59,350.19 547.8,318.72"/><polygon class="lot" points="563.11,228.46 585.63,230.08 579.22,315.09 556.66,313.43 563.11,228.46"/><polygon class="lot" points="138.24,174.3 132.46,232.65 153.98,234.72 159.75,176.37 138.24,174.3"/><polygon class="lot" points="170.85,184.12 165.37,245.11 200.19,248.19 205.67,187.15 170.85,184.12"/><polygon class="lot" points="165.37,245.11 158.83,317.22 157,337.1 154.13,368.92 188.99,371.99 200.19,248.19 165.37,245.11"/><polygon class="lot" points="90.08,230.48 130.51,234.31 128.71,253.03 142.14,254.26 137.32,304.73 83.38,299.68 90.08,230.48"/><polygon class="lot" points="76.86,398.78 117.06,401.92 115.67,419.24 113.73,443.51 73.54,440.41 76.86,398.78"/><polygon class="lot" points="243.32,192.23 288.94,194.42 283.3,309.51 237.64,307.33 243.32,192.23"/><polygon class="lot" points="457.59,303.9 491.34,306.15 490.4,318.97 488.89,340.92 487.38,362 453.79,359.73 455.53,334.72 457.59,303.9"/><polygon class="lot" points="455.53,334.72 413.66,332.04 414.77,314.86 415.66,301.09 457.59,303.9 455.53,334.72"/><polygon class="lot" points="415.66,301.09 418.24,261.83 419.59,242.11 422.17,202.81 464.17,205.52 461.08,253.69 457.59,303.9 415.66,301.09"/><polygon class="lot" points="414.77,314.86 343.78,310.45 347.21,257.37 418.24,261.83 415.66,301.09 414.77,314.86"/><polygon class="lot" points="422.17,202.81 336.98,197.38 334.39,236.64 419.59,242.11 422.17,202.81"/><polygon class="lot" points="490.4,318.97 491.34,306.15 493.5,275.45 516.21,277 513.11,320.51 490.4,318.97"/><polygon class="lot" points="461.08,253.69 475.87,254.67 494.93,256.02 493.5,275.45 491.34,306.15 457.59,303.9 461.08,253.69"/><polygon class="lot" points="475.87,254.67 479.36,206.86 498.46,208.2 495.67,245.38 494.93,256.02 475.87,254.67"/><polygon class="lot" points="488.89,340.92 516.42,342.8 514.03,376.6 486.5,374.72 487.38,362 488.89,340.92"/><polygon class="lot" points="293.95,326.51 332.94,323.65 336.01,366.43 296.97,369.25 293.95,326.51"/><polygon class="lot" points="495.67,245.38 519.43,247.09 522.31,208.84 522.9,201.02 499.14,199.31 498.46,208.2 495.67,245.38"/><polygon class="lot" points="522.31,208.84 562.9,211.83 558.55,269.48 518,266.53 519.43,247.09 522.31,208.84"/><polygon class="lot" points="423.77,357.72 428.23,402.54 454.06,400.41 464.89,450.75 501.14,444.82 491.39,398.63 513.08,398.27 514.03,376.6 486.5,374.72 487.38,362 453.79,359.73 423.77,357.72"/><polygon class="lot" points="223.01,386.39 234.49,419.1 238.84,432.05 269.93,421.22 275.55,419.13 262.01,380.89 223.01,386.39"/><polygon class="lot" points="275.55,419.13 310.55,406.91 291.54,370.11 259.07,371.7 262.01,380.89 275.55,419.13"/><polygon class="lot" points="275.55,419.13 281.39,437.7 320.66,423.75 310.55,406.91 275.55,419.13"/><polygon class="lot" points="83.38,299.68 80.45,330.11 134.42,335.06 136.33,315.16 137.32,304.73 83.38,299.68"/><polygon class="lot" points="134.42,335.06 157,337.1 154.13,368.92 77.49,361.89 80.45,330.11 134.42,335.06"/><polygon class="lot" points="134.42,335.06 136.33,315.16 158.83,317.22 157,337.1 134.42,335.06"/><polygon class="lot" points="117.06,401.92 119.59,374.1 136.77,375.7 132.6,420.54 115.67,419.24 117.06,401.92"/><polygon class="lot" points="283.3,309.51 280.49,366.19 199.34,362.38 202.14,305.65 237.64,307.33 283.3,309.51"/><polygon class="lot" points="202.14,305.65 207.78,190.56 243.32,192.23 237.64,307.33 202.14,305.65"/><polygon class="lot" points="323.93,391.16 328.6,412.84 392.43,399.18 387.76,377.49 364.63,382.45 323.93,391.16"/><polygon class="lot" points="328.6,412.84 334.72,441.31 398.54,427.6 392.43,399.18 328.6,412.84"/><polygon class="lot" points="364.63,382.45 357.28,348.12 400.91,338.82 408.22,373.15 387.76,377.49 364.63,382.45"/><polygon class="inferred" points="105.02,143.62 160.96,149.78 165.4,109.45 109.46,103.29"/><polygon class="inferred" points="173.67,151.49 234.19,158.64 239.76,111.46 179.24,104.31"/><polygon class="inferred" points="234.27,158.64 292.72,165.18 298.02,117.8 239.57,111.26"/><polygon class="inferred" points="292.8,165.18 347.56,169.3 350.84,125.68 296.08,121.57"/><polygon class="inferred" points="356.51,169.85 391.94,172.02 394.27,134.05 358.84,131.88"/><polygon class="inferred" points="392.25,172.02 424.38,173.29 425.96,133.21 393.82,131.95"/><polyline class="road" points="90.75,161.94 291.67,186.11 439.15,193.97 455.93,190.3 701.13,211.45 713.68,212.53" stroke-width="10.272"/><polyline class="road" points="700.8,232.44 713.43,231.06 732.5,229 784.57,223.3 925.96,205.76" stroke-width="10.272"/><polyline class="road" points="925.96,205.76 1141.23,176.89" stroke-width="10.272"/><polyline class="road" points="-3.14,-76.03 88,-30.58 90.75,161.94 50.29,588.31 43.59,672.6" stroke-width="10.272"/><polyline class="road" points="291.67,186.11 289.37,320.46 291.43,365.42 331.54,434.08 360.21,511.18 383.39,538.24 392.54,558.64 432.53,549.48" stroke-width="10.272"/><polyline class="road" points="48.31,-256.2 165.53,-234.19 195.13,-218.99 220.14,-191.64 226.8,-153.61 231.29,-90.06 326.87,-72.26 434.92,-57.34 439.15,193.97" stroke-width="10.272"/><polyline class="road" points="664.3,-321.68 707.16,166.51 701.13,211.45" stroke-width="10.272"/><polyline class="road" points="701.13,211.45 700.8,232.44 699.73,300.9 698.85,648.39 700.03,699.88 700.93,740.79 705.38,809.39 706.38,824.6 707.22,843.86 706.28,858.85 702.09,872.96 694.82,887.03" stroke-width="10.272"/><polyline class="road" points="778.32,866.41 761.99,858.67 750.37,850.86 742.43,839.15 737.56,821.34 731.97,742.74 730.48,730.93 725.57,719.8 718.77,707.52 714.69,695.97 711.99,680.79 711.76,648.75 712.53,301.94 713.43,231.06 713.68,212.53" stroke-width="10.272"/><polyline class="road" points="925.96,205.76 894.38,-328.54 892.76,-356.28 871.44,-752.22 864.99,-866.02 860.41,-894.11 852.69,-915.46 836.59,-934.66 709.67,-1031.64 688.7,-1041.77 668.57,-1046.89 638.79,-1045 570.85,-1035.54 539.78,-1268.77 537,-1288.78" stroke-width="10.272"/><polygon class="court" points="613.38,199.48 619.52,269.4 811.38,252.57 805.25,182.65 613.38,199.48"/><g class="landmarks">
+          <text x="298" y="86">学 院 街</text>
+          <text x="580" y="98">长 郡 中 学</text>
+          <text x="866" y="311">1662 购物中心</text>
+          <text transform="translate(1213 272) rotate(-82)">黄兴南路</text>
+          <path class="rule" d="M87 365h107m-107-5v10m107-10v10"/>
+          <text x="140.5" y="353" class="bar">25 m</text>
+        </g><g class="gate" transform="translate(709.32 191.07) rotate(-5)"><path d="M-29 2V-9H29V2M-22 1v-5h44v5M-17-4v5m34-5v5"/></g><g class="compass" transform="translate(32 39) scale(1)"><text y="-16">N</text><g transform="rotate(-9)"><path d="M0-11 7 12 0 8-7 12Z"/><path fill="currentColor" d="M0-11V8l-7 4Z"/></g></g><polyline class="walk-lit" points="91,162 91.86,162 92.71,162.01 93.57,162.02 94.42,162.02 95.28,162.04 96.13,162.05 96.99,162.07 97.84,162.1 98.7,162.13 99.55,162.16 100.41,162.2 101.26,162.23 102.12,162.27 102.97,162.31 103.83,162.35 104.68,162.39 105.54,162.42 106.39,162.45 107.25,162.47 108.1,162.49 108.96,162.51 109.82,162.52 110.67,162.53 111.53,162.55 112.38,162.56 113.24,162.57 114.09,162.59 114.95,162.61 115.8,162.64 116.66,162.67 117.51,162.71 118.37,162.74 119.22,162.78 120.08,162.82 120.93,162.87 121.79,162.9 122.64,162.94 123.5,162.97 124.35,163 125.21,163.03 126.06,163.06 126.92,163.08 127.77,163.1 128.63,163.13 129.48,163.16 130.34,163.19 131.19,163.23 132.05,163.27 132.9,163.31 133.76,163.35 134.61,163.39 135.47,163.43 136.32,163.47 137.18,163.51 138.03,163.55 138.89,163.59 139.74,163.62 140.6,163.66 141.45,163.7 142.31,163.75 143.16,163.8 144.01,163.86 144.87,163.92 145.72,163.99 146.57,164.06 147.43,164.14 148.28,164.23 149.13,164.31 149.98,164.4 150.83,164.5 151.68,164.59 152.53,164.69 153.38,164.78 154.23,164.88 155.08,164.98 155.93,165.08 156.78,165.18 157.63,165.28 158.48,165.38 159.33,165.48 160.18,165.58 161.03,165.68 161.88,165.78 162.73,165.88 163.58,165.98 164.43,166.08 165.28,166.18 166.13,166.28 166.98,166.38 167.83,166.48 168.68,166.58 169.53,166.68 170.38,166.78 171.23,166.88 172.08,166.98 172.93,167.08 173.78,167.18 174.63,167.28 175.48,167.38 176.33,167.48 177.18,167.58 178.03,167.68 178.88,167.78 179.73,167.88 180.58,167.97 181.43,168.07 182.28,168.17 183.13,168.27 183.97,168.37 184.82,168.48 185.67,168.58 186.52,168.68 187.37,168.78 188.22,168.88 189.07,168.97 189.92,169.07 190.77,169.17 191.62,169.27 192.47,169.37 193.32,169.47 194.17,169.57 195.02,169.68 195.87,169.78 196.72,169.88 197.57,169.98 198.42,170.08 199.27,170.18 200.12,170.28 200.97,170.38 201.82,170.48 202.67,170.58 203.52,170.69 204.37,170.79 205.22,170.9 206.07,171 206.92,171.11 207.77,171.21 208.61,171.32 209.46,171.43 210.31,171.53 211.16,171.64 212.01,171.75 212.86,171.85 213.71,171.96 214.56,172.07 215.41,172.18 216.25,172.29 217.1,172.4 217.95,172.51 218.8,172.62 219.65,172.73 220.5,172.84 221.34,172.95 222.19,173.07 223.04,173.18 223.89,173.28 224.74,173.39 225.59,173.5 226.44,173.61 227.29,173.71 228.14,173.82 228.98,173.92 229.83,174.03 230.68,174.13 231.53,174.22 232.38,174.32 233.23,174.41 234.09,174.5 234.94,174.59 235.79,174.67 236.64,174.76 237.49,174.83 238.34,174.91 239.2,174.98 240.05,175.05 240.9,175.12 241.76,175.19 242.61,175.26 243.46,175.33 244.32,175.39 245.17,175.46 246.02,175.52 246.87,175.59 247.73,175.65 248.58,175.72 249.43,175.78 250.29,175.84 251.14,175.9 251.99,175.97 252.85,176.03 253.7,176.09 254.56,176.15 255.41,176.22 256.26,176.28 257.11,176.34 257.97,176.41 258.82,176.47 259.67,176.54 260.53,176.6 261.38,176.67 262.23,176.74 263.09,176.8 263.94,176.87 264.79,176.93 265.65,177 266.5,177.06 267.35,177.13 268.21,177.19 269.06,177.25 269.91,177.32 270.77,177.38 271.62,177.44 272.47,177.51 273.33,177.57 274.18,177.63 275.03,177.7 275.89,177.77 276.74,177.83 277.59,177.9 278.44,177.98 279.3,178.06 280.15,178.14 281,178.22 281.85,178.31 282.7,178.4 283.55,178.5 284.4,178.6 285.25,178.7 286.1,178.81 286.95,178.92 287.8,179.03 288.64,179.15 289.49,179.26 290.34,179.37 291.19,179.49 292.04,179.6 292.89,179.72 293.73,179.83 294.58,179.95 295.43,180.06 296.28,180.18 297.12,180.29 297.97,180.41 298.82,180.52 299.67,180.63 300.52,180.74 301.37,180.85 302.22,180.96 303.06,181.06 303.91,181.17 304.76,181.26 305.61,181.36 306.46,181.46 307.32,181.55 308.17,181.64 309.02,181.73 309.87,181.82 310.72,181.91 311.57,181.99 312.42,182.08 313.27,182.17 314.12,182.25 314.98,182.34 315.83,182.42 316.68,182.51 317.53,182.59 318.38,182.68 319.23,182.77 320.08,182.85 320.94,182.94 321.79,183.03 322.64,183.12 323.49,183.21 324.34,183.3 325.19,183.39 326.04,183.47 326.89,183.56 327.74,183.65 328.59,183.74 329.45,183.83 330.3,183.91 331.15,184 332,184.08 332.85,184.16 333.7,184.24 334.56,184.32 335.41,184.4 336.26,184.47 337.11,184.55 337.97,184.62 338.82,184.69 339.67,184.75 340.53,184.81 341.38,184.87 342.23,184.93 343.09,184.99 343.94,185.04 344.79,185.1 345.65,185.15 346.5,185.21 347.36,185.26 348.21,185.32 349.06,185.37 349.92,185.42 350.77,185.48 351.63,185.53 352.48,185.58 353.33,185.63 354.19,185.69 355.04,185.74 355.9,185.8 356.75,185.85 357.6,185.9 358.46,185.96 359.31,186.01 360.17,186.06 361.02,186.12 361.87,186.17 362.73,186.22 363.58,186.28 364.44,186.33 365.29,186.38 366.14,186.44 367,186.49 367.85,186.54 368.71,186.6 369.56,186.65 370.41,186.7 371.27,186.76 372.12,186.81 372.98,186.87 373.83,186.92 374.68,186.98 375.54,187.03 376.39,187.09 377.25,187.15 378.1,187.2 378.95,187.26 379.81,187.31 380.66,187.37 381.51,187.43 382.37,187.48 383.22,187.54 384.08,187.59 384.93,187.64 385.78,187.7 386.64,187.75 387.49,187.8 388.35,187.86 389.2,187.91 390.05,187.96 390.91,188.02 391.76,188.07 392.62,188.12 393.47,188.18 394.32,188.23 395.18,188.28 396.03,188.34 396.89,188.39 397.74,188.44 398.59,188.5 399.45,188.55 400.3,188.6 401.16,188.66 402.01,188.71 402.86,188.76 403.72,188.82 404.57,188.87 405.43,188.93 406.28,188.98 407.13,189.04 407.99,189.1 408.84,189.16 409.69,189.23 410.55,189.3 411.4,189.37 412.25,189.45 413.1,189.53 413.95,189.62 414.81,189.72 415.65,189.82 416.5,189.92 417.35,190.03 418.2,190.14 419.05,190.24 419.9,190.34 420.75,190.44 421.6,190.52 422.46,190.6 423.31,190.66 424.16,190.72 425.02,190.76 425.87,190.8 426.73,190.83 427.58,190.85 428.44,190.86 429.29,190.87 430.15,190.88 431,190.88 431.86,190.89 432.72,190.89 433.57,190.89 434.43,190.89 435.28,190.89 436.14,190.89 436.99,190.89 437.85,190.89 438.71,190.89 439.56,190.89 440.42,190.89 441.27,190.89 442.13,190.89 442.98,190.89 443.84,190.89 444.7,190.89 445.55,190.89 446.41,190.89 447.26,190.89 448.12,190.89 448.97,190.89 449.83,190.89 450.69,190.89 451.54,190.89 452.4,190.89 453.25,190.89 454.11,190.89 454.96,190.89 455.82,190.89 456.68,190.89 457.53,190.89 458.39,190.89 459.24,190.89 460.1,190.89 460.95,190.89 461.81,190.89 462.66,190.89 463.52,190.89 464.38,190.89 465.23,190.89 466.09,190.89 466.94,190.89 467.8,190.89 468.65,190.89 469.51,190.89 470.37,190.89 471.22,190.89 472.08,190.89 472.93,190.89 473.79,190.89 474.64,190.89 475.5,190.89 476.36,190.89 477.21,190.89 478.07,190.89 478.92,190.89 479.78,190.89 480.63,190.89 481.49,190.89 482.35,190.89 483.2,190.89 484.06,190.89 484.91,190.89 485.77,190.89 486.62,190.89 487.48,190.89 488.34,190.89 489.19,190.89 490.05,190.89 490.9,190.89 491.76,190.89 492.61,190.89 493.47,190.89 494.33,190.89 495.18,190.89 496.04,190.89 496.89,190.89 497.75,190.89 498.6,190.89 499.46,190.89 500.31,190.89 501.17,190.89 502.03,190.89 502.88,190.89 503.74,190.89 504.59,190.9 505.45,190.9 506.3,190.91 507.16,190.91 508.02,190.93 508.87,190.94 509.73,190.96 510.58,190.99 511.44,191.03 512.29,191.07 513.15,191.13 514,191.19 514.85,191.26 515.7,191.35 516.55,191.44 517.4,191.55 518.25,191.67 519.1,191.79 519.94,191.93 520.78,192.07 521.63,192.23 522.47,192.39 523.31,192.55 524.14,192.72 524.98,192.9 525.82,193.07 526.66,193.25 527.49,193.43 528.33,193.62 529.16,193.8 530,193.98 530.84,194.16 531.67,194.34 532.51,194.53 533.35,194.71 534.18,194.89 535.02,195.07 535.85,195.25 536.69,195.43 537.53,195.61 538.36,195.8 539.2,195.98 540.03,196.16 540.87,196.35 541.71,196.53 542.54,196.72 543.38,196.9 544.21,197.09 545.05,197.27 545.88,197.46 546.72,197.64 547.55,197.83 548.39,198.02 549.22,198.2 550.06,198.39 550.89,198.58 551.73,198.76 552.56,198.95 553.4,199.14 554.23,199.33 555.06,199.53 555.9,199.72 556.73,199.92 557.56,200.12 558.39,200.33 559.22,200.53 560.05,200.74 560.88,200.96 561.71,201.18 562.53,201.4 563.36,201.62 564.18,201.85 565.01,202.08 565.83,202.31 566.66,202.55 567.48,202.78 568.3,203.02 569.12,203.25 569.95,203.49 570.77,203.72 571.59,203.95 572.42,204.19 573.24,204.42 574.06,204.65 574.89,204.88 575.71,205.12 576.53,205.35 577.36,205.58 578.18,205.82 579,206.05 579.83,206.28 580.65,206.52 581.47,206.75 582.3,206.99 583.12,207.22 583.94,207.46 584.76,207.69 585.59,207.92 586.41,208.16 587.23,208.39 588.06,208.62 588.88,208.85 589.71,209.08 590.53,209.32 591.35,209.55 592.18,209.78 593,210.01 593.83,210.23 594.65,210.46 595.47,210.7 596.3,210.93 597.12,211.16 597.95,211.39 598.77,211.62 599.59,211.85 600.42,212.08 601.25,212.3 602.07,212.52 602.9,212.74 603.73,212.95 604.56,213.15 605.4,213.34 606.23,213.51 607.07,213.67 607.92,213.82 608.76,213.95 609.61,214.05 610.46,214.15 611.32,214.22 612.17,214.28 613.02,214.32 613.88,214.36 614.73,214.38 615.59,214.4 616.44,214.41 617.3,214.42 618.16,214.42 619.01,214.43 619.87,214.43 620.72,214.43 621.58,214.43 622.43,214.43 623.29,214.43 624.15,214.43 625,214.43 625.86,214.43 626.71,214.43 627.57,214.43 628.42,214.43 629.28,214.43 630.14,214.43 630.99,214.43 631.85,214.43 632.7,214.43 633.56,214.43 634.41,214.43 635.27,214.43 636.13,214.43 636.98,214.43 637.84,214.43 638.69,214.43 639.55,214.43 640.4,214.43 641.26,214.43 642.11,214.43 642.97,214.43 643.83,214.43 644.68,214.43 645.54,214.43 646.39,214.43 647.25,214.44 648.1,214.44 648.96,214.45 649.82,214.47 650.67,214.5 651.53,214.54 652.38,214.59 653.23,214.67 654.08,214.78 654.92,214.92 655.76,215.1 656.59,215.31 657.41,215.57 658.21,215.86 659.01,216.18 659.79,216.52 660.56,216.88 661.34,217.25 662.11,217.62 662.88,217.99 663.66,218.34 664.45,218.67 665.25,218.97 666.06,219.24 666.89,219.46 667.73,219.64 668.57,219.77 669.42,219.87 670.28,219.92 671.13,219.94 671.99,219.94 672.84,219.91 673.7,219.86 674.55,219.78 675.4,219.69 676.25,219.57 677.09,219.42 677.92,219.24 678.75,219.02 679.57,218.77 680.38,218.49 681.17,218.17 681.96,217.83 682.74,217.48 683.51,217.1 684.28,216.73 685.05,216.36 685.82,215.99 686.6,215.65 687.4,215.33 688.2,215.04 689.02,214.78 689.85,214.57 690.68,214.39 691.53,214.25 692.38,214.14 693.23,214.06 694.08,214 694.94,213.96 695.79,213.94 696.65,213.92 697.5,213.91 698.36,213.9 699.21,213.9 700.07,213.9 700.93,213.9 701.78,213.9 702.64,213.9 703.49,213.9 704.35,213.9 705.2,213.9 706.06,213.9 706.91,213.91 707.77,213.92 708.63,213.94 709.48,213.97 710.34,214.01 711.19,214.06 712.04,214.13 712.89,214.23 713.74,214.35 714.58,214.51 715.42,214.69 716.24,214.91 717.06,215.16 717.87,215.44 718.67,215.75 719.46,216.08 720.24,216.43 721.01,216.8 721.77,217.18 722.54,217.58 723.29,217.97 724.05,218.38 724.8,218.78 725.56,219.18 726.32,219.57 727.08,219.96 727.85,220.33 728.63,220.69 729.41,221.03 730.21,221.35 731.01,221.64 731.83,221.9 732.65,222.13 733.49,222.32 734.33,222.49 735.17,222.62 736.02,222.72 736.87,222.8 737.73,222.86 738.58,222.91 739.44,222.94 740.29,222.96 741.15,222.97 742,222.98 742.86,222.98 743.71,222.99 744.57,222.99 745.43,222.99 746.28,222.99 747.14,222.99 747.99,222.99 748.85,222.99 749.7,222.99 750.56,222.99 751.42,222.99 752.27,222.99 753.13,222.99 753.98,222.99 754.84,222.99 755.69,222.99 756.55,222.99 757.4,222.99 758.26,222.99 759.12,222.99 759.97,222.99 760.83,222.99 761.68,222.99 762.54,222.99 763.39,222.99 764.25,222.99 765.11,222.99 765.96,222.99 766.82,222.99 767.67,222.99 768.53,222.99 769.38,222.99 770.24,222.99 771.1,222.99 771.95,222.99 772.81,222.99 773.66,222.99 774.52,222.99 775.37,222.99 776.23,222.99 777.09,222.99 777.94,222.99 778.8,222.99 779.65,222.98 780.51,222.98 781.36,222.97 782.22,222.96 783.07,222.94 783.93,222.93 784.79,222.9 785.64,222.87 786.5,222.83 787.35,222.78 788.2,222.73 789.06,222.66 789.91,222.6 790.76,222.52 791.61,222.44 792.47,222.35 793.32,222.26 794.17,222.17 795.02,222.07 795.87,221.97 796.72,221.87 797.57,221.77 798.42,221.67 799.27,221.56 800.11,221.46 800.96,221.36 801.81,221.26 802.66,221.16 803.51,221.05 804.36,220.95 805.21,220.85 806.06,220.75 806.91,220.65 807.76,220.55 808.61,220.45 809.46,220.35 810.31,220.25 811.16,220.15 812.01,220.05 812.86,219.95 813.71,219.85 814.56,219.75 815.41,219.65 816.26,219.55 817.11,219.45 817.96,219.35 818.81,219.24 819.66,219.14 820.51,219.04 821.36,218.94 822.21,218.83 823.06,218.73 823.91,218.63 824.76,218.53 825.6,218.42 826.45,218.32 827.3,218.22 828.15,218.12 829,218.02 829.85,217.92 830.7,217.82 831.55,217.71 832.4,217.61 833.25,217.51 834.1,217.41 834.95,217.3 835.8,217.2 836.65,217.1 837.5,217 838.35,216.89 839.2,216.79 840.05,216.69 840.9,216.59 841.75,216.49 842.6,216.39 843.45,216.29 844.3,216.18 845.15,216.08 846,215.98 846.84,215.88 847.69,215.77 848.54,215.67 849.39,215.56 850.24,215.46 851.09,215.35 851.94,215.24 852.79,215.14 853.64,215.03 854.49,214.93 855.34,214.82 856.19,214.71 857.03,214.61 857.88,214.5 858.73,214.4 859.58,214.29 860.43,214.18 861.28,214.08 862.13,213.97 862.98,213.86 863.83,213.76 864.68,213.65 865.52,213.55 866.37,213.44 867.22,213.33 868.07,213.23 868.92,213.12 869.77,213.02 870.62,212.91 871.47,212.8 872.32,212.7 873.17,212.59 874.02,212.49 874.86,212.38 875.71,212.27 876.56,212.17 877.41,212.06 878.26,211.95 879.11,211.85 879.96,211.74 880.81,211.64 881.66,211.53 882.51,211.42 883.36,211.32 884.2,211.21 885.05,211.11 885.9,211 886.75,210.89 887.6,210.79 888.45,210.68 889.3,210.57 890.15,210.47 891,210.36 891.85,210.26 892.7,210.15 893.54,210.04 894.39,209.94 895.24,209.83 896.09,209.72 896.94,209.62 897.79,209.51 898.64,209.4 899.49,209.3 900.34,209.19 901.18,209.08 902.03,208.97 902.88,208.86 903.73,208.75 904.58,208.63 905.43,208.52 906.28,208.41 907.12,208.3 907.97,208.18 908.82,208.07 909.67,207.96 910.52,207.85 911.36,207.73 912.21,207.62 913.06,207.51 913.91,207.39 914.76,207.28 915.61,207.17 916.45,207.05 917.3,206.94 918.15,206.83 919,206.71 919.85,206.6 920.69,206.49 921.54,206.38 922.39,206.26 923.24,206.15 924.09,206.04 924.94,205.92 925.78,205.81 926.63,205.7 927.48,205.58 928.33,205.47 929.18,205.36 930.02,205.24 930.87,205.13 931.72,205.02 932.57,204.91 933.42,204.79 934.26,204.68 935.11,204.57 935.96,204.45 936.81,204.34 937.66,204.23 938.51,204.11 939.35,204 940.2,203.89 941.05,203.77 941.9,203.66 942.75,203.54 943.59,203.43 944.44,203.31 945.29,203.2 946.14,203.08 946.99,202.97 947.83,202.85 948.68,202.73 949.53,202.62 950.38,202.5 951.22,202.39 952.07,202.27 952.92,202.16 953.77,202.04 954.62,201.93 955.46,201.82 956.31,201.7 957.16,201.59 958.01,201.48 958.86,201.36 959.71,201.25 960.55,201.14 961.4,201.03 962.25,200.91 963.1,200.8 963.95,200.69 964.79,200.57 965.64,200.46 966.49,200.35 967.34,200.23 968.19,200.12 969.04,200.01 969.88,199.89 970.73,199.78 971.58,199.67 972.43,199.55 973.28,199.44 974.12,199.33 974.97,199.22 975.82,199.1 976.67,198.99 977.52,198.88 978.37,198.76 979.21,198.65 980.06,198.54 980.91,198.42 981.76,198.31 982.61,198.2 983.45,198.08 984.3,197.97 985.15,197.86 986,197.75 986.85,197.63 987.7,197.52 988.54,197.41 989.39,197.29 990.24,197.18 991.09,197.07 991.94,196.95 992.78,196.84 993.63,196.73 994.48,196.61 995.33,196.5 996.18,196.39 997.03,196.28 997.87,196.16 998.72,196.05 999.57,195.94 1000.42,195.82 1001.27,195.71 1002.11,195.59 1002.96,195.48 1003.81,195.36 1004.66,195.25 1005.51,195.13 1006.35,195.02 1007.2,194.9 1008.05,194.79 1008.9,194.67 1009.74,194.56 1010.59,194.44 1011.44,194.33 1012.29,194.22 1013.14,194.1 1013.99,193.99 1014.83,193.88 1015.68,193.77 1016.53,193.66 1017.38,193.55 1018.23,193.44 1019.08,193.32 1019.92,193.21 1020.77,193.1 1021.62,192.98 1022.47,192.87 1023.32,192.75 1024.16,192.64 1025.01,192.52 1025.86,192.41 1026.71,192.29 1027.56,192.18 1028.4,192.07 1029.25,191.96 1030.1,191.84 1030.95,191.73 1031.8,191.62 1032.65,191.51 1033.49,191.4 1034.34,191.29 1035.19,191.18 1036.04,191.06 1036.89,190.95 1037.74,190.83 1038.58,190.72 1039.43,190.6 1040.28,190.49 1041.13,190.37 1041.97,190.25 1042.82,190.14 1043.67,190.02 1044.52,189.91 1045.37,189.8 1046.21,189.68 1047.06,189.57 1047.91,189.46 1048.76,189.34 1049.61,189.23 1050.46,189.12 1051.3,189 1052.15,188.89 1053,188.78 1053.85,188.66 1054.7,188.55 1055.54,188.44 1056.39,188.32 1057.24,188.21 1058.09,188.1 1058.94,187.98 1059.79,187.87 1060.63,187.76 1061.48,187.65 1062.33,187.53 1063.18,187.42 1064.03,187.31 1064.87,187.19 1065.72,187.08 1066.57,186.97 1067.42,186.85 1068.27,186.74 1069.12,186.63 1069.96,186.51 1070.81,186.4 1071.66,186.29 1072.51,186.18 1073.36,186.06 1074.2,185.95 1075.05,185.84 1075.9,185.72 1076.75,185.61 1077.6,185.49 1078.44,185.38 1079.29,185.27 1080.14,185.15 1080.99,185.03 1081.84,184.92 1082.68,184.8 1083.53,184.69 1084.38,184.57 1085.23,184.45 1086.07,184.34 1086.92,184.22 1087.77,184.11 1088.62,183.99 1089.47,183.88 1090.31,183.77 1091.16,183.65 1092.01,183.54 1092.86,183.43 1093.71,183.31 1094.56,183.2 1095.4,183.09 1096.25,182.97 1097.1,182.86 1097.95,182.75 1098.8,182.63 1099.64,182.52 1100.49,182.41 1101.34,182.3 1102.19,182.18 1103.04,182.07 1103.89,181.96 1104.73,181.84 1105.58,181.73 1106.43,181.62 1107.28,181.5 1108.13,181.39 1108.97,181.28 1109.82,181.16 1110.67,181.05 1111.52,180.94 1112.37,180.82 1113.22,180.71 1114.06,180.6 1114.91,180.48 1115.76,180.37 1116.61,180.25 1117.45,180.13 1118.3,180.02 1119.15,179.9 1120,179.79 1120.85,179.67 1121.69,179.55 1122.54,179.44 1123.39,179.32 1124.24,179.21 1125.09,179.1 1125.93,178.98 1126.78,178.87 1127.63,178.76 1128.48,178.64 1129.33,178.53 1130.17,178.42 1131.02,178.3 1131.87,178.19 1132.72,178.08 1133.57,177.97 1134.42,177.85 1135.26,177.74 1136.11,177.63 1136.96,177.52 1137.81,177.41 1138.66,177.3 1139.51,177.2 1140.36,177.09 1141.21,176.98"/><polyline class="walk-line" points="91,162 91.86,162 92.71,162.01 93.57,162.02 94.42,162.02 95.28,162.04 96.13,162.05 96.99,162.07 97.84,162.1 98.7,162.13 99.55,162.16 100.41,162.2 101.26,162.23 102.12,162.27 102.97,162.31 103.83,162.35 104.68,162.39 105.54,162.42 106.39,162.45 107.25,162.47 108.1,162.49 108.96,162.51 109.82,162.52 110.67,162.53 111.53,162.55 112.38,162.56 113.24,162.57 114.09,162.59 114.95,162.61 115.8,162.64 116.66,162.67 117.51,162.71 118.37,162.74 119.22,162.78 120.08,162.82 120.93,162.87 121.79,162.9 122.64,162.94 123.5,162.97 124.35,163 125.21,163.03 126.06,163.06 126.92,163.08 127.77,163.1 128.63,163.13 129.48,163.16 130.34,163.19 131.19,163.23 132.05,163.27 132.9,163.31 133.76,163.35 134.61,163.39 135.47,163.43 136.32,163.47 137.18,163.51 138.03,163.55 138.89,163.59 139.74,163.62 140.6,163.66 141.45,163.7 142.31,163.75 143.16,163.8 144.01,163.86 144.87,163.92 145.72,163.99 146.57,164.06 147.43,164.14 148.28,164.23 149.13,164.31 149.98,164.4 150.83,164.5 151.68,164.59 152.53,164.69 153.38,164.78 154.23,164.88 155.08,164.98 155.93,165.08 156.78,165.18 157.63,165.28 158.48,165.38 159.33,165.48 160.18,165.58 161.03,165.68 161.88,165.78 162.73,165.88 163.58,165.98 164.43,166.08 165.28,166.18 166.13,166.28 166.98,166.38 167.83,166.48 168.68,166.58 169.53,166.68 170.38,166.78 171.23,166.88 172.08,166.98 172.93,167.08 173.78,167.18 174.63,167.28 175.48,167.38 176.33,167.48 177.18,167.58 178.03,167.68 178.88,167.78 179.73,167.88 180.58,167.97 181.43,168.07 182.28,168.17 183.13,168.27 183.97,168.37 184.82,168.48 185.67,168.58 186.52,168.68 187.37,168.78 188.22,168.88 189.07,168.97 189.92,169.07 190.77,169.17 191.62,169.27 192.47,169.37 193.32,169.47 194.17,169.57 195.02,169.68 195.87,169.78 196.72,169.88 197.57,169.98 198.42,170.08 199.27,170.18 200.12,170.28 200.97,170.38 201.82,170.48 202.67,170.58 203.52,170.69 204.37,170.79 205.22,170.9 206.07,171 206.92,171.11 207.77,171.21 208.61,171.32 209.46,171.43 210.31,171.53 211.16,171.64 212.01,171.75 212.86,171.85 213.71,171.96 214.56,172.07 215.41,172.18 216.25,172.29 217.1,172.4 217.95,172.51 218.8,172.62 219.65,172.73 220.5,172.84 221.34,172.95 222.19,173.07 223.04,173.18 223.89,173.28 224.74,173.39 225.59,173.5 226.44,173.61 227.29,173.71 228.14,173.82 228.98,173.92 229.83,174.03 230.68,174.13 231.53,174.22 232.38,174.32 233.23,174.41 234.09,174.5 234.94,174.59 235.79,174.67 236.64,174.76 237.49,174.83 238.34,174.91 239.2,174.98 240.05,175.05 240.9,175.12 241.76,175.19 242.61,175.26 243.46,175.33 244.32,175.39 245.17,175.46 246.02,175.52 246.87,175.59 247.73,175.65 248.58,175.72 249.43,175.78 250.29,175.84 251.14,175.9 251.99,175.97 252.85,176.03 253.7,176.09 254.56,176.15 255.41,176.22 256.26,176.28 257.11,176.34 257.97,176.41 258.82,176.47 259.67,176.54 260.53,176.6 261.38,176.67 262.23,176.74 263.09,176.8 263.94,176.87 264.79,176.93 265.65,177 266.5,177.06 267.35,177.13 268.21,177.19 269.06,177.25 269.91,177.32 270.77,177.38 271.62,177.44 272.47,177.51 273.33,177.57 274.18,177.63 275.03,177.7 275.89,177.77 276.74,177.83 277.59,177.9 278.44,177.98 279.3,178.06 280.15,178.14 281,178.22 281.85,178.31 282.7,178.4 283.55,178.5 284.4,178.6 285.25,178.7 286.1,178.81 286.95,178.92 287.8,179.03 288.64,179.15 289.49,179.26 290.34,179.37 291.19,179.49 292.04,179.6 292.89,179.72 293.73,179.83 294.58,179.95 295.43,180.06 296.28,180.18 297.12,180.29 297.97,180.41 298.82,180.52 299.67,180.63 300.52,180.74 301.37,180.85 302.22,180.96 303.06,181.06 303.91,181.17 304.76,181.26 305.61,181.36 306.46,181.46 307.32,181.55 308.17,181.64 309.02,181.73 309.87,181.82 310.72,181.91 311.57,181.99 312.42,182.08 313.27,182.17 314.12,182.25 314.98,182.34 315.83,182.42 316.68,182.51 317.53,182.59 318.38,182.68 319.23,182.77 320.08,182.85 320.94,182.94 321.79,183.03 322.64,183.12 323.49,183.21 324.34,183.3 325.19,183.39 326.04,183.47 326.89,183.56 327.74,183.65 328.59,183.74 329.45,183.83 330.3,183.91 331.15,184 332,184.08 332.85,184.16 333.7,184.24 334.56,184.32 335.41,184.4 336.26,184.47 337.11,184.55 337.97,184.62 338.82,184.69 339.67,184.75 340.53,184.81 341.38,184.87 342.23,184.93 343.09,184.99 343.94,185.04 344.79,185.1 345.65,185.15 346.5,185.21 347.36,185.26 348.21,185.32 349.06,185.37 349.92,185.42 350.77,185.48 351.63,185.53 352.48,185.58 353.33,185.63 354.19,185.69 355.04,185.74 355.9,185.8 356.75,185.85 357.6,185.9 358.46,185.96 359.31,186.01 360.17,186.06 361.02,186.12 361.87,186.17 362.73,186.22 363.58,186.28 364.44,186.33 365.29,186.38 366.14,186.44 367,186.49 367.85,186.54 368.71,186.6 369.56,186.65 370.41,186.7 371.27,186.76 372.12,186.81 372.98,186.87 373.83,186.92 374.68,186.98 375.54,187.03 376.39,187.09 377.25,187.15 378.1,187.2 378.95,187.26 379.81,187.31 380.66,187.37 381.51,187.43 382.37,187.48 383.22,187.54 384.08,187.59 384.93,187.64 385.78,187.7 386.64,187.75 387.49,187.8 388.35,187.86 389.2,187.91 390.05,187.96 390.91,188.02 391.76,188.07 392.62,188.12 393.47,188.18 394.32,188.23 395.18,188.28 396.03,188.34 396.89,188.39 397.74,188.44 398.59,188.5 399.45,188.55 400.3,188.6 401.16,188.66 402.01,188.71 402.86,188.76 403.72,188.82 404.57,188.87 405.43,188.93 406.28,188.98 407.13,189.04 407.99,189.1 408.84,189.16 409.69,189.23 410.55,189.3 411.4,189.37 412.25,189.45 413.1,189.53 413.95,189.62 414.81,189.72 415.65,189.82 416.5,189.92 417.35,190.03 418.2,190.14 419.05,190.24 419.9,190.34 420.75,190.44 421.6,190.52 422.46,190.6 423.31,190.66 424.16,190.72 425.02,190.76 425.87,190.8 426.73,190.83 427.58,190.85 428.44,190.86 429.29,190.87 430.15,190.88 431,190.88 431.86,190.89 432.72,190.89 433.57,190.89 434.43,190.89 435.28,190.89 436.14,190.89 436.99,190.89 437.85,190.89 438.71,190.89 439.56,190.89 440.42,190.89 441.27,190.89 442.13,190.89 442.98,190.89 443.84,190.89 444.7,190.89 445.55,190.89 446.41,190.89 447.26,190.89 448.12,190.89 448.97,190.89 449.83,190.89 450.69,190.89 451.54,190.89 452.4,190.89 453.25,190.89 454.11,190.89 454.96,190.89 455.82,190.89 456.68,190.89 457.53,190.89 458.39,190.89 459.24,190.89 460.1,190.89 460.95,190.89 461.81,190.89 462.66,190.89 463.52,190.89 464.38,190.89 465.23,190.89 466.09,190.89 466.94,190.89 467.8,190.89 468.65,190.89 469.51,190.89 470.37,190.89 471.22,190.89 472.08,190.89 472.93,190.89 473.79,190.89 474.64,190.89 475.5,190.89 476.36,190.89 477.21,190.89 478.07,190.89 478.92,190.89 479.78,190.89 480.63,190.89 481.49,190.89 482.35,190.89 483.2,190.89 484.06,190.89 484.91,190.89 485.77,190.89 486.62,190.89 487.48,190.89 488.34,190.89 489.19,190.89 490.05,190.89 490.9,190.89 491.76,190.89 492.61,190.89 493.47,190.89 494.33,190.89 495.18,190.89 496.04,190.89 496.89,190.89 497.75,190.89 498.6,190.89 499.46,190.89 500.31,190.89 501.17,190.89 502.03,190.89 502.88,190.89 503.74,190.89 504.59,190.9 505.45,190.9 506.3,190.91 507.16,190.91 508.02,190.93 508.87,190.94 509.73,190.96 510.58,190.99 511.44,191.03 512.29,191.07 513.15,191.13 514,191.19 514.85,191.26 515.7,191.35 516.55,191.44 517.4,191.55 518.25,191.67 519.1,191.79 519.94,191.93 520.78,192.07 521.63,192.23 522.47,192.39 523.31,192.55 524.14,192.72 524.98,192.9 525.82,193.07 526.66,193.25 527.49,193.43 528.33,193.62 529.16,193.8 530,193.98 530.84,194.16 531.67,194.34 532.51,194.53 533.35,194.71 534.18,194.89 535.02,195.07 535.85,195.25 536.69,195.43 537.53,195.61 538.36,195.8 539.2,195.98 540.03,196.16 540.87,196.35 541.71,196.53 542.54,196.72 543.38,196.9 544.21,197.09 545.05,197.27 545.88,197.46 546.72,197.64 547.55,197.83 548.39,198.02 549.22,198.2 550.06,198.39 550.89,198.58 551.73,198.76 552.56,198.95 553.4,199.14 554.23,199.33 555.06,199.53 555.9,199.72 556.73,199.92 557.56,200.12 558.39,200.33 559.22,200.53 560.05,200.74 560.88,200.96 561.71,201.18 562.53,201.4 563.36,201.62 564.18,201.85 565.01,202.08 565.83,202.31 566.66,202.55 567.48,202.78 568.3,203.02 569.12,203.25 569.95,203.49 570.77,203.72 571.59,203.95 572.42,204.19 573.24,204.42 574.06,204.65 574.89,204.88 575.71,205.12 576.53,205.35 577.36,205.58 578.18,205.82 579,206.05 579.83,206.28 580.65,206.52 581.47,206.75 582.3,206.99 583.12,207.22 583.94,207.46 584.76,207.69 585.59,207.92 586.41,208.16 587.23,208.39 588.06,208.62 588.88,208.85 589.71,209.08 590.53,209.32 591.35,209.55 592.18,209.78 593,210.01 593.83,210.23 594.65,210.46 595.47,210.7 596.3,210.93 597.12,211.16 597.95,211.39 598.77,211.62 599.59,211.85 600.42,212.08 601.25,212.3 602.07,212.52 602.9,212.74 603.73,212.95 604.56,213.15 605.4,213.34 606.23,213.51 607.07,213.67 607.92,213.82 608.76,213.95 609.61,214.05 610.46,214.15 611.32,214.22 612.17,214.28 613.02,214.32 613.88,214.36 614.73,214.38 615.59,214.4 616.44,214.41 617.3,214.42 618.16,214.42 619.01,214.43 619.87,214.43 620.72,214.43 621.58,214.43 622.43,214.43 623.29,214.43 624.15,214.43 625,214.43 625.86,214.43 626.71,214.43 627.57,214.43 628.42,214.43 629.28,214.43 630.14,214.43 630.99,214.43 631.85,214.43 632.7,214.43 633.56,214.43 634.41,214.43 635.27,214.43 636.13,214.43 636.98,214.43 637.84,214.43 638.69,214.43 639.55,214.43 640.4,214.43 641.26,214.43 642.11,214.43 642.97,214.43 643.83,214.43 644.68,214.43 645.54,214.43 646.39,214.43 647.25,214.44 648.1,214.44 648.96,214.45 649.82,214.47 650.67,214.5 651.53,214.54 652.38,214.59 653.23,214.67 654.08,214.78 654.92,214.92 655.76,215.1 656.59,215.31 657.41,215.57 658.21,215.86 659.01,216.18 659.79,216.52 660.56,216.88 661.34,217.25 662.11,217.62 662.88,217.99 663.66,218.34 664.45,218.67 665.25,218.97 666.06,219.24 666.89,219.46 667.73,219.64 668.57,219.77 669.42,219.87 670.28,219.92 671.13,219.94 671.99,219.94 672.84,219.91 673.7,219.86 674.55,219.78 675.4,219.69 676.25,219.57 677.09,219.42 677.92,219.24 678.75,219.02 679.57,218.77 680.38,218.49 681.17,218.17 681.96,217.83 682.74,217.48 683.51,217.1 684.28,216.73 685.05,216.36 685.82,215.99 686.6,215.65 687.4,215.33 688.2,215.04 689.02,214.78 689.85,214.57 690.68,214.39 691.53,214.25 692.38,214.14 693.23,214.06 694.08,214 694.94,213.96 695.79,213.94 696.65,213.92 697.5,213.91 698.36,213.9 699.21,213.9 700.07,213.9 700.93,213.9 701.78,213.9 702.64,213.9 703.49,213.9 704.35,213.9 705.2,213.9 706.06,213.9 706.91,213.91 707.77,213.92 708.63,213.94 709.48,213.97 710.34,214.01 711.19,214.06 712.04,214.13 712.89,214.23 713.74,214.35 714.58,214.51 715.42,214.69 716.24,214.91 717.06,215.16 717.87,215.44 718.67,215.75 719.46,216.08 720.24,216.43 721.01,216.8 721.77,217.18 722.54,217.58 723.29,217.97 724.05,218.38 724.8,218.78 725.56,219.18 726.32,219.57 727.08,219.96 727.85,220.33 728.63,220.69 729.41,221.03 730.21,221.35 731.01,221.64 731.83,221.9 732.65,222.13 733.49,222.32 734.33,222.49 735.17,222.62 736.02,222.72 736.87,222.8 737.73,222.86 738.58,222.91 739.44,222.94 740.29,222.96 741.15,222.97 742,222.98 742.86,222.98 743.71,222.99 744.57,222.99 745.43,222.99 746.28,222.99 747.14,222.99 747.99,222.99 748.85,222.99 749.7,222.99 750.56,222.99 751.42,222.99 752.27,222.99 753.13,222.99 753.98,222.99 754.84,222.99 755.69,222.99 756.55,222.99 757.4,222.99 758.26,222.99 759.12,222.99 759.97,222.99 760.83,222.99 761.68,222.99 762.54,222.99 763.39,222.99 764.25,222.99 765.11,222.99 765.96,222.99 766.82,222.99 767.67,222.99 768.53,222.99 769.38,222.99 770.24,222.99 771.1,222.99 771.95,222.99 772.81,222.99 773.66,222.99 774.52,222.99 775.37,222.99 776.23,222.99 777.09,222.99 777.94,222.99 778.8,222.99 779.65,222.98 780.51,222.98 781.36,222.97 782.22,222.96 783.07,222.94 783.93,222.93 784.79,222.9 785.64,222.87 786.5,222.83 787.35,222.78 788.2,222.73 789.06,222.66 789.91,222.6 790.76,222.52 791.61,222.44 792.47,222.35 793.32,222.26 794.17,222.17 795.02,222.07 795.87,221.97 796.72,221.87 797.57,221.77 798.42,221.67 799.27,221.56 800.11,221.46 800.96,221.36 801.81,221.26 802.66,221.16 803.51,221.05 804.36,220.95 805.21,220.85 806.06,220.75 806.91,220.65 807.76,220.55 808.61,220.45 809.46,220.35 810.31,220.25 811.16,220.15 812.01,220.05 812.86,219.95 813.71,219.85 814.56,219.75 815.41,219.65 816.26,219.55 817.11,219.45 817.96,219.35 818.81,219.24 819.66,219.14 820.51,219.04 821.36,218.94 822.21,218.83 823.06,218.73 823.91,218.63 824.76,218.53 825.6,218.42 826.45,218.32 827.3,218.22 828.15,218.12 829,218.02 829.85,217.92 830.7,217.82 831.55,217.71 832.4,217.61 833.25,217.51 834.1,217.41 834.95,217.3 835.8,217.2 836.65,217.1 837.5,217 838.35,216.89 839.2,216.79 840.05,216.69 840.9,216.59 841.75,216.49 842.6,216.39 843.45,216.29 844.3,216.18 845.15,216.08 846,215.98 846.84,215.88 847.69,215.77 848.54,215.67 849.39,215.56 850.24,215.46 851.09,215.35 851.94,215.24 852.79,215.14 853.64,215.03 854.49,214.93 855.34,214.82 856.19,214.71 857.03,214.61 857.88,214.5 858.73,214.4 859.58,214.29 860.43,214.18 861.28,214.08 862.13,213.97 862.98,213.86 863.83,213.76 864.68,213.65 865.52,213.55 866.37,213.44 867.22,213.33 868.07,213.23 868.92,213.12 869.77,213.02 870.62,212.91 871.47,212.8 872.32,212.7 873.17,212.59 874.02,212.49 874.86,212.38 875.71,212.27 876.56,212.17 877.41,212.06 878.26,211.95 879.11,211.85 879.96,211.74 880.81,211.64 881.66,211.53 882.51,211.42 883.36,211.32 884.2,211.21 885.05,211.11 885.9,211 886.75,210.89 887.6,210.79 888.45,210.68 889.3,210.57 890.15,210.47 891,210.36 891.85,210.26 892.7,210.15 893.54,210.04 894.39,209.94 895.24,209.83 896.09,209.72 896.94,209.62 897.79,209.51 898.64,209.4 899.49,209.3 900.34,209.19 901.18,209.08 902.03,208.97 902.88,208.86 903.73,208.75 904.58,208.63 905.43,208.52 906.28,208.41 907.12,208.3 907.97,208.18 908.82,208.07 909.67,207.96 910.52,207.85 911.36,207.73 912.21,207.62 913.06,207.51 913.91,207.39 914.76,207.28 915.61,207.17 916.45,207.05 917.3,206.94 918.15,206.83 919,206.71 919.85,206.6 920.69,206.49 921.54,206.38 922.39,206.26 923.24,206.15 924.09,206.04 924.94,205.92 925.78,205.81 926.63,205.7 927.48,205.58 928.33,205.47 929.18,205.36 930.02,205.24 930.87,205.13 931.72,205.02 932.57,204.91 933.42,204.79 934.26,204.68 935.11,204.57 935.96,204.45 936.81,204.34 937.66,204.23 938.51,204.11 939.35,204 940.2,203.89 941.05,203.77 941.9,203.66 942.75,203.54 943.59,203.43 944.44,203.31 945.29,203.2 946.14,203.08 946.99,202.97 947.83,202.85 948.68,202.73 949.53,202.62 950.38,202.5 951.22,202.39 952.07,202.27 952.92,202.16 953.77,202.04 954.62,201.93 955.46,201.82 956.31,201.7 957.16,201.59 958.01,201.48 958.86,201.36 959.71,201.25 960.55,201.14 961.4,201.03 962.25,200.91 963.1,200.8 963.95,200.69 964.79,200.57 965.64,200.46 966.49,200.35 967.34,200.23 968.19,200.12 969.04,200.01 969.88,199.89 970.73,199.78 971.58,199.67 972.43,199.55 973.28,199.44 974.12,199.33 974.97,199.22 975.82,199.1 976.67,198.99 977.52,198.88 978.37,198.76 979.21,198.65 980.06,198.54 980.91,198.42 981.76,198.31 982.61,198.2 983.45,198.08 984.3,197.97 985.15,197.86 986,197.75 986.85,197.63 987.7,197.52 988.54,197.41 989.39,197.29 990.24,197.18 991.09,197.07 991.94,196.95 992.78,196.84 993.63,196.73 994.48,196.61 995.33,196.5 996.18,196.39 997.03,196.28 997.87,196.16 998.72,196.05 999.57,195.94 1000.42,195.82 1001.27,195.71 1002.11,195.59 1002.96,195.48 1003.81,195.36 1004.66,195.25 1005.51,195.13 1006.35,195.02 1007.2,194.9 1008.05,194.79 1008.9,194.67 1009.74,194.56 1010.59,194.44 1011.44,194.33 1012.29,194.22 1013.14,194.1 1013.99,193.99 1014.83,193.88 1015.68,193.77 1016.53,193.66 1017.38,193.55 1018.23,193.44 1019.08,193.32 1019.92,193.21 1020.77,193.1 1021.62,192.98 1022.47,192.87 1023.32,192.75 1024.16,192.64 1025.01,192.52 1025.86,192.41 1026.71,192.29 1027.56,192.18 1028.4,192.07 1029.25,191.96 1030.1,191.84 1030.95,191.73 1031.8,191.62 1032.65,191.51 1033.49,191.4 1034.34,191.29 1035.19,191.18 1036.04,191.06 1036.89,190.95 1037.74,190.83 1038.58,190.72 1039.43,190.6 1040.28,190.49 1041.13,190.37 1041.97,190.25 1042.82,190.14 1043.67,190.02 1044.52,189.91 1045.37,189.8 1046.21,189.68 1047.06,189.57 1047.91,189.46 1048.76,189.34 1049.61,189.23 1050.46,189.12 1051.3,189 1052.15,188.89 1053,188.78 1053.85,188.66 1054.7,188.55 1055.54,188.44 1056.39,188.32 1057.24,188.21 1058.09,188.1 1058.94,187.98 1059.79,187.87 1060.63,187.76 1061.48,187.65 1062.33,187.53 1063.18,187.42 1064.03,187.31 1064.87,187.19 1065.72,187.08 1066.57,186.97 1067.42,186.85 1068.27,186.74 1069.12,186.63 1069.96,186.51 1070.81,186.4 1071.66,186.29 1072.51,186.18 1073.36,186.06 1074.2,185.95 1075.05,185.84 1075.9,185.72 1076.75,185.61 1077.6,185.49 1078.44,185.38 1079.29,185.27 1080.14,185.15 1080.99,185.03 1081.84,184.92 1082.68,184.8 1083.53,184.69 1084.38,184.57 1085.23,184.45 1086.07,184.34 1086.92,184.22 1087.77,184.11 1088.62,183.99 1089.47,183.88 1090.31,183.77 1091.16,183.65 1092.01,183.54 1092.86,183.43 1093.71,183.31 1094.56,183.2 1095.4,183.09 1096.25,182.97 1097.1,182.86 1097.95,182.75 1098.8,182.63 1099.64,182.52 1100.49,182.41 1101.34,182.3 1102.19,182.18 1103.04,182.07 1103.89,181.96 1104.73,181.84 1105.58,181.73 1106.43,181.62 1107.28,181.5 1108.13,181.39 1108.97,181.28 1109.82,181.16 1110.67,181.05 1111.52,180.94 1112.37,180.82 1113.22,180.71 1114.06,180.6 1114.91,180.48 1115.76,180.37 1116.61,180.25 1117.45,180.13 1118.3,180.02 1119.15,179.9 1120,179.79 1120.85,179.67 1121.69,179.55 1122.54,179.44 1123.39,179.32 1124.24,179.21 1125.09,179.1 1125.93,178.98 1126.78,178.87 1127.63,178.76 1128.48,178.64 1129.33,178.53 1130.17,178.42 1131.02,178.3 1131.87,178.19 1132.72,178.08 1133.57,177.97 1134.42,177.85 1135.26,177.74 1136.11,177.63 1136.96,177.52 1137.81,177.41 1138.66,177.3 1139.51,177.2 1140.36,177.09 1141.21,176.98"/><g aria-label="往登仁桥方向下坡" class="gradient-line"><path d="M716.46 238.22L704.35 385.1" class="grade-halo"/><path d="M716.46 238.22L704.35 385.1" class="grade-path"/><path transform="translate(704.35 385.1) rotate(4.71)" d="M-8 -10L0 0 8 -10"/></g><a class="pin place" href="郡园.html#stroll/gate/xueyuan/west" aria-label="从学院街西口出发"><title>01　学院街西口 · 自由步行</title><path d="M91.0 162.0L139 83" class="leader"/><circle cx="91.0" cy="162.0" r="7" class="point"/><g transform="translate(139 83)"><rect x="-87.0" y="-36" width="174" height="72" fill="transparent"/><rect class="badge" x="-87.0" y="-23" width="174" height="46" rx="2"/><text x="-62.0" y="5" class="badge-n">01</text><text x="17" y="7" class="pin-name">学院街西口</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/sanfu" aria-label="从三府坪出发"><title>02　三府坪 · 自由步行</title><path d="M439.15 190.89L439 283" class="leader"/><circle cx="439.15" cy="190.89" r="7" class="point"/><g transform="translate(439 283)"><rect x="-66.0" y="-36" width="132" height="72" fill="transparent"/><rect class="badge" x="-66.0" y="-23" width="132" height="46" rx="2"/><text x="-41.0" y="5" class="badge-n">02</text><text x="17" y="7" class="pin-name">三府坪</text></g></a><a class="pin main" href="郡园.html#stroll/gate/xueyuan/portal" aria-label="从正门外出发"><title>03　正门外 · 自由步行</title><path d="M746.38 236.15L743 98" class="leader"/><circle cx="746.38" cy="236.15" r="7" class="point"/><g transform="translate(743 98)"><rect x="-66.0" y="-36" width="132" height="72" fill="transparent"/><rect class="badge" x="-66.0" y="-23" width="132" height="46" rx="2"/><text x="-41.0" y="5" class="badge-n">03</text><text x="17" y="7" class="pin-name">正门外</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/dengren" aria-label="从登仁桥回望出发"><title>04　登仁桥回望 · 自由步行</title><path d="M716.84 348.72L580 343" class="leader"/><circle cx="716.84" cy="348.72" r="7" class="point"/><g transform="translate(580 343)"><rect x="-87.0" y="-36" width="174" height="72" fill="transparent"/><rect class="badge" x="-87.0" y="-23" width="174" height="46" rx="2"/><text x="-62.0" y="5" class="badge-n">04</text><text x="17" y="7" class="pin-name">登仁桥回望</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/baihua" aria-label="从百花村出发"><title>05　百花村 · 自由步行</title><path d="M912.45 207.59L914 89" class="leader"/><circle cx="912.45" cy="207.59" r="7" class="point"/><g transform="translate(914 89)"><rect x="-66.0" y="-36" width="132" height="72" fill="transparent"/><rect class="badge" x="-66.0" y="-23" width="132" height="46" rx="2"/><text x="-41.0" y="5" class="badge-n">05</text><text x="17" y="7" class="pin-name">百花村</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/arcade" aria-label="从连廊出发"><title>06　连廊 · 自由步行</title><path d="M1020.75 193.1L1019 284" class="leader"/><circle cx="1020.75" cy="193.1" r="7" class="point"/><g transform="translate(1019 284)"><rect x="-55.5" y="-36" width="111" height="72" fill="transparent"/><rect class="badge" x="-55.5" y="-23" width="111" height="46" rx="2"/><text x="-30.5" y="5" class="badge-n">06</text><text x="17" y="7" class="pin-name">连廊</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/east" aria-label="从步行街口出发"><title>07　步行街口 · 自由步行</title><path d="M1141.21 176.98L1140 87" class="leader"/><circle cx="1141.21" cy="176.98" r="7" class="point"/><g transform="translate(1140 87)"><rect x="-76.5" y="-36" width="153" height="72" fill="transparent"/><rect class="badge" x="-76.5" y="-23" width="153" height="46" rx="2"/><text x="-51.5" y="5" class="badge-n">07</text><text x="17" y="7" class="pin-name">步行街口</text></g></a></svg><svg class="atlas compact" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 253" role="group" aria-label="学院街步行路线，选择站点进入自由步行"><defs><pattern id="grid-compact" patternUnits="userSpaceOnUse" width="31" height="31"><path d="M0 31V0H31" fill="none" stroke="#ddd7c9" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid-compact)"/><polygon class="lot" points="212.29,69.99 216.5,111.01 260.79,106.44 256.59,65.42 212.29,69.99"/><polygon class="lot" points="329.62,91.25 318.15,1.74 273.14,7.72 274.58,18.36 272.16,18.66 274.93,39.09 272.82,41.59 280.3,97.59 284.41,97.07 329.62,91.25"/><polygon class="lot" points="277.9,129.83 288.74,128.34 297.61,190.71 335.25,186.18 338,203.93 340.67,206.72 342.29,208.55 344.2,211.52 345.66,214.94 346.38,218.52 346.75,222.86 346.33,226.92 344.97,232.18 342.22,236.77 339.62,239.47 336.62,242.08 332.66,244.39 328.31,245.89 323.59,246.41 318.3,245.67 314.14,243.79 315.32,252.45 311.6,258.87 312.11,263.34 261.1,270.58 260.06,261.73 258.07,264.19 255.54,266.45 252.48,268.44 248.47,269.51 243.84,269.31 239.73,268.37 236.41,266.55 233.21,263.55 232.24,262.25 230.65,260.16 229.68,257.36 228.59,253.65 228.22,249.09 229.1,244.57 230.89,241.78 233.26,239.26 228.4,240.1 224.58,212.8 222.18,146.82 232.01,145.54 235.47,145.11 279.42,139.62 277.9,129.83"/><polygon class="lot" points="288.74,128.34 333.54,122.33 342.15,185.19 335.25,186.18 297.61,190.71 288.74,128.34"/><polygon class="lot" points="329.62,91.25 332.27,112.32 333.54,122.33 288.74,128.34 284.41,97.07 329.62,91.25"/><polygon class="lot" points="222.18,146.82 220.99,137.65 230.83,136.36 232.01,145.54 222.18,146.82"/><polygon class="lot" points="277.9,129.83 256.39,132.67 252.69,132.98 249.41,133.57 246.09,134.87 242.45,136.88 239.76,139.39 237.34,142.35 235.47,145.11 279.42,139.62 277.9,129.83"/><polygon class="lot" points="172.27,131.13 184.5,131.89 183.71,144.05 183.44,148.47 171.2,147.71 172.27,131.13"/><polygon class="lot" points="188.68,138.45 199.53,139.13 198.05,162.12 182.62,161.17 183.44,148.47 183.71,144.05 188.31,144.34 188.68,138.45"/><polygon class="lot" points="188.68,138.45 189.47,126.07 200.32,126.73 199.53,139.13 188.68,138.45"/><polygon class="lot" points="182.62,161.17 182.24,167.11 184.53,167.26 197.68,168.07 198.05,162.12 182.62,161.17"/><polygon class="lot" points="182.62,161.17 171.05,160.46 170.69,166.4 171.47,166.45 182.24,167.11 182.62,161.17"/><polygon class="lot" points="171.47,166.45 170.93,174.73 184,175.54 184.53,167.26 182.24,167.11 171.47,166.45"/><polygon class="lot" points="184,175.54 197.14,176.35 197.68,168.07 184.53,167.26 184,175.54"/><polygon class="lot" points="184,175.54 183.42,184.62 168.97,183.72 169.55,174.64 170.93,174.73 184,175.54"/><polygon class="lot" points="160.34,153.41 168.57,153.95 167.93,163.07 159.7,162.52 160.34,153.41"/><polygon class="lot" points="164.78,127.25 171.3,127.72 169.45,152.35 162.91,151.87 164.78,127.25"/><polygon class="lot" points="41.69,111.56 40.01,128.47 46.25,129.07 47.92,112.16 41.69,111.56"/><polygon class="lot" points="51.13,114.41 49.55,132.08 59.63,132.97 61.22,115.29 51.13,114.41"/><polygon class="lot" points="49.55,132.08 47.65,152.97 47.12,158.73 46.29,167.95 56.39,168.84 59.63,132.97 49.55,132.08"/><polygon class="lot" points="27.73,127.84 39.45,128.95 38.92,134.37 42.82,134.73 41.42,149.35 25.79,147.89 27.73,127.84"/><polygon class="lot" points="23.9,176.6 35.55,177.51 35.15,182.53 34.59,189.56 22.94,188.66 23.9,176.6"/><polygon class="lot" points="72.13,116.76 85.35,117.39 83.71,150.74 70.48,150.11 72.13,116.76"/><polygon class="lot" points="134.21,149.11 143.99,149.76 143.71,153.48 143.28,159.84 142.84,165.94 133.11,165.29 133.61,158.04 134.21,149.11"/><polygon class="lot" points="133.61,158.04 121.48,157.26 121.8,152.29 122.06,148.3 134.21,149.11 133.61,158.04"/><polygon class="lot" points="122.06,148.3 122.81,136.92 123.2,131.21 123.95,119.82 136.12,120.61 135.22,134.57 134.21,149.11 122.06,148.3"/><polygon class="lot" points="121.8,152.29 101.24,151.01 102.23,135.63 122.81,136.92 122.06,148.3 121.8,152.29"/><polygon class="lot" points="123.95,119.82 99.27,118.25 98.52,129.62 123.2,131.21 123.95,119.82"/><polygon class="lot" points="143.71,153.48 143.99,149.76 144.61,140.87 151.19,141.32 150.29,153.92 143.71,153.48"/><polygon class="lot" points="135.22,134.57 139.5,134.85 145.03,135.24 144.61,140.87 143.99,149.76 134.21,149.11 135.22,134.57"/><polygon class="lot" points="139.5,134.85 140.52,121 146.05,121.39 145.24,132.16 145.03,135.24 139.5,134.85"/><polygon class="lot" points="143.28,159.84 151.25,160.38 150.56,170.17 142.58,169.63 142.84,165.94 143.28,159.84"/><polygon class="lot" points="86.8,155.66 98.09,154.83 98.99,167.23 87.67,168.04 86.8,155.66"/><polygon class="lot" points="145.24,132.16 152.13,132.65 152.96,121.57 153.13,119.31 146.25,118.81 146.05,121.39 145.24,132.16"/><polygon class="lot" points="152.96,121.57 164.72,122.44 163.46,139.14 151.71,138.28 152.13,132.65 152.96,121.57"/><polygon class="lot" points="124.41,164.7 125.7,177.69 133.19,177.07 136.32,191.66 146.82,189.94 144,176.56 150.29,176.45 150.56,170.17 142.58,169.63 142.84,165.94 133.11,165.29 124.41,164.7"/><polygon class="lot" points="66.25,173.01 69.57,182.49 70.83,186.24 79.84,183.1 81.47,182.5 77.55,171.42 66.25,173.01"/><polygon class="lot" points="81.47,182.5 91.61,178.96 86.1,168.29 76.69,168.75 77.55,171.42 81.47,182.5"/><polygon class="lot" points="81.47,182.5 83.16,187.88 94.54,183.83 91.61,178.96 81.47,182.5"/><polygon class="lot" points="25.79,147.89 24.94,156.71 40.58,158.14 41.13,152.37 41.42,149.35 25.79,147.89"/><polygon class="lot" points="40.58,158.14 47.12,158.73 46.29,167.95 24.09,165.91 24.94,156.71 40.58,158.14"/><polygon class="lot" points="40.58,158.14 41.13,152.37 47.65,152.97 47.12,158.73 40.58,158.14"/><polygon class="lot" points="35.55,177.51 36.28,169.45 41.26,169.91 40.05,182.9 35.15,182.53 35.55,177.51"/><polygon class="lot" points="83.71,150.74 82.9,167.16 59.39,166.05 60.2,149.62 70.48,150.11 83.71,150.74"/><polygon class="lot" points="60.2,149.62 61.83,116.27 72.13,116.76 70.48,150.11 60.2,149.62"/><polygon class="lot" points="95.48,174.39 96.84,180.67 115.33,176.71 113.98,170.43 107.28,171.87 95.48,174.39"/><polygon class="lot" points="96.84,180.67 98.61,188.92 117.1,184.95 115.33,176.71 96.84,180.67"/><polygon class="lot" points="107.28,171.87 105.15,161.92 117.79,159.23 119.9,169.17 113.98,170.43 107.28,171.87"/><polygon class="inferred" points="32.06,102.67 48.27,104.46 49.56,92.78 33.35,90.99"/><polygon class="inferred" points="51.95,104.96 69.48,107.03 71.1,93.36 53.56,91.29"/><polygon class="inferred" points="69.51,107.03 86.44,108.92 87.98,95.19 71.05,93.3"/><polygon class="inferred" points="86.47,108.92 102.33,110.11 103.28,97.48 87.42,96.29"/><polygon class="inferred" points="104.92,110.28 115.19,110.9 115.86,99.9 105.6,99.27"/><polygon class="inferred" points="115.28,110.9 124.59,111.27 125.04,99.66 115.73,99.29"/><polyline class="road" points="27.93,107.98 86.14,114.99 128.87,117.26 133.73,116.2 204.77,122.33 208.4,122.64" stroke-width="2.976"/><polyline class="road" points="204.67,128.41 208.33,128.01 213.86,127.41 228.94,125.76 269.9,120.68" stroke-width="2.976"/><polyline class="road" points="269.9,120.68 332.27,112.32" stroke-width="2.976"/><polyline class="road" points="0.72,39.04 27.13,52.2 27.93,107.98 16.21,231.51 14.27,255.93" stroke-width="2.976"/><polyline class="road" points="86.14,114.99 85.47,153.91 86.07,166.93 97.69,186.83 106,209.16 112.71,217 115.36,222.92 126.95,220.26" stroke-width="2.976"/><polyline class="road" points="15.63,-13.16 49.59,-6.78 58.17,-2.38 65.41,5.54 67.34,16.56 68.64,34.97 96.34,40.13 127.64,44.45 128.87,117.26" stroke-width="2.976"/><polyline class="road" points="194.1,-32.13 206.51,109.31 204.77,122.33" stroke-width="2.976"/><polyline class="road" points="204.77,122.33 204.67,128.41 204.36,148.24 204.11,248.92 204.45,263.83 204.71,275.69 206,295.56 206.29,299.97 206.53,305.55 206.26,309.89 205.04,313.98 202.94,318.06" stroke-width="2.976"/><polyline class="road" points="227.13,312.08 222.4,309.84 219.03,307.58 216.73,304.18 215.32,299.02 213.7,276.25 213.27,272.83 211.85,269.6 209.88,266.05 208.69,262.7 207.91,258.3 207.85,249.02 208.07,148.54 208.33,128.01 208.4,122.64" stroke-width="2.976"/><polyline class="road" points="269.9,120.68 260.76,-34.12 260.28,-42.16 254.11,-156.87 252.24,-189.84 250.91,-197.98 248.68,-204.16 244.01,-209.73 207.24,-237.82 201.17,-240.75 195.33,-242.24 186.71,-241.69 167.02,-238.95 158.02,-306.52 157.21,-312.32" stroke-width="2.976"/><polygon class="court" points="179.34,118.86 181.12,139.12 236.71,134.24 234.93,113.98 179.34,118.86"/><text class="map-word" x="102" y="85">学 院 街</text><g class="compass" transform="translate(333 36) scale(0.7)"><text y="-16">N</text><g transform="rotate(-9)"><path d="M0-11 7 12 0 8-7 12Z"/><path fill="currentColor" d="M0-11V8l-7 4Z"/></g></g><polyline class="walk-lit" points="28,108 28.25,108 28.5,108 28.74,108 28.99,108.01 29.24,108.01 29.49,108.02 29.74,108.02 29.98,108.03 30.23,108.04 30.48,108.05 30.73,108.06 30.97,108.07 31.22,108.08 31.47,108.09 31.72,108.1 31.96,108.11 32.21,108.12 32.46,108.13 32.71,108.14 32.96,108.14 33.2,108.15 33.45,108.15 33.7,108.15 33.95,108.16 34.19,108.16 34.44,108.17 34.69,108.17 34.94,108.18 35.19,108.19 35.43,108.19 35.68,108.2 35.93,108.22 36.18,108.23 36.42,108.24 36.67,108.25 36.92,108.26 37.17,108.27 37.42,108.28 37.66,108.29 37.91,108.3 38.16,108.31 38.41,108.31 38.65,108.32 38.9,108.33 39.15,108.34 39.4,108.35 39.65,108.36 39.89,108.37 40.14,108.38 40.39,108.39 40.64,108.4 40.88,108.42 41.13,108.43 41.38,108.44 41.63,108.45 41.87,108.46 42.12,108.47 42.37,108.48 42.62,108.49 42.86,108.51 43.11,108.52 43.36,108.54 43.61,108.56 43.85,108.58 44.1,108.6 44.35,108.62 44.59,108.65 44.84,108.67 45.09,108.7 45.33,108.72 45.58,108.75 45.83,108.78 46.07,108.81 46.32,108.83 46.57,108.86 46.81,108.89 47.06,108.92 47.3,108.95 47.55,108.98 47.8,109.01 48.04,109.04 48.29,109.06 48.54,109.09 48.78,109.12 49.03,109.15 49.27,109.18 49.52,109.21 49.77,109.24 50.01,109.27 50.26,109.3 50.5,109.33 50.75,109.35 51,109.38 51.24,109.41 51.49,109.44 51.74,109.47 51.98,109.5 52.23,109.53 52.47,109.56 52.72,109.59 52.97,109.62 53.21,109.64 53.46,109.67 53.71,109.7 53.95,109.73 54.2,109.76 54.44,109.79 54.69,109.82 54.94,109.85 55.18,109.88 55.43,109.9 55.68,109.93 55.92,109.96 56.17,109.99 56.41,110.02 56.66,110.05 56.91,110.08 57.15,110.11 57.4,110.14 57.64,110.17 57.89,110.19 58.14,110.22 58.38,110.25 58.63,110.28 58.88,110.31 59.12,110.34 59.37,110.37 59.61,110.4 59.86,110.43 60.11,110.46 60.35,110.49 60.6,110.52 60.85,110.55 61.09,110.58 61.34,110.61 61.58,110.64 61.83,110.67 62.08,110.7 62.32,110.73 62.57,110.76 62.81,110.79 63.06,110.82 63.31,110.85 63.55,110.89 63.8,110.92 64.04,110.95 64.29,110.98 64.53,111.01 64.78,111.04 65.03,111.08 65.27,111.11 65.52,111.14 65.76,111.17 66.01,111.21 66.26,111.24 66.5,111.27 66.75,111.3 66.99,111.33 67.24,111.36 67.48,111.39 67.73,111.42 67.98,111.45 68.22,111.48 68.47,111.51 68.72,111.54 68.96,111.57 69.21,111.6 69.45,111.62 69.7,111.65 69.95,111.67 70.19,111.7 70.44,111.72 70.69,111.74 70.94,111.76 71.18,111.78 71.43,111.8 71.68,111.82 71.92,111.84 72.17,111.86 72.42,111.88 72.67,111.9 72.91,111.92 73.16,111.94 73.41,111.96 73.65,111.97 73.9,111.99 74.15,112.01 74.4,112.03 74.64,112.05 74.89,112.06 75.14,112.08 75.39,112.1 75.63,112.12 75.88,112.14 76.13,112.16 76.37,112.17 76.62,112.19 76.87,112.21 77.12,112.23 77.36,112.25 77.61,112.27 77.86,112.29 78.1,112.31 78.35,112.33 78.6,112.34 78.85,112.36 79.09,112.38 79.34,112.4 79.59,112.42 79.83,112.44 80.08,112.46 80.33,112.47 80.58,112.49 80.82,112.51 81.07,112.53 81.32,112.55 81.57,112.57 81.81,112.59 82.06,112.61 82.31,112.63 82.55,112.65 82.8,112.67 83.05,112.7 83.29,112.73 83.54,112.75 83.79,112.78 84.03,112.81 84.28,112.84 84.52,112.87 84.77,112.9 85.02,112.93 85.26,112.97 85.51,113 85.75,113.03 86,113.07 86.24,113.1 86.49,113.13 86.74,113.17 86.98,113.2 87.23,113.23 87.47,113.27 87.72,113.3 87.96,113.33 88.21,113.37 88.46,113.4 88.7,113.43 88.95,113.46 89.19,113.49 89.44,113.52 89.69,113.55 89.93,113.58 90.18,113.61 90.42,113.64 90.67,113.66 90.92,113.69 91.16,113.72 91.41,113.74 91.66,113.77 91.9,113.79 92.15,113.82 92.4,113.84 92.64,113.87 92.89,113.89 93.14,113.92 93.38,113.94 93.63,113.97 93.88,113.99 94.12,114.02 94.37,114.04 94.62,114.07 94.86,114.09 95.11,114.12 95.36,114.14 95.6,114.17 95.85,114.2 96.1,114.22 96.34,114.25 96.59,114.27 96.84,114.3 97.08,114.32 97.33,114.35 97.58,114.37 97.82,114.4 98.07,114.42 98.32,114.44 98.56,114.47 98.81,114.49 99.06,114.51 99.3,114.53 99.55,114.55 99.8,114.57 100.05,114.59 100.29,114.61 100.54,114.63 100.79,114.64 101.03,114.66 101.28,114.68 101.53,114.69 101.78,114.71 102.02,114.72 102.27,114.74 102.52,114.75 102.77,114.77 103.01,114.79 103.26,114.8 103.51,114.82 103.76,114.83 104,114.85 104.25,114.86 104.5,114.88 104.75,114.89 104.99,114.91 105.24,114.93 105.49,114.94 105.74,114.96 105.98,114.97 106.23,114.99 106.48,115 106.73,115.02 106.97,115.03 107.22,115.05 107.47,115.06 107.71,115.08 107.96,115.1 108.21,115.11 108.46,115.13 108.7,115.14 108.95,115.16 109.2,115.17 109.45,115.19 109.69,115.2 109.94,115.22 110.19,115.24 110.44,115.25 110.68,115.27 110.93,115.29 111.18,115.3 111.43,115.32 111.67,115.33 111.92,115.35 112.17,115.37 112.42,115.38 112.66,115.4 112.91,115.41 113.16,115.43 113.4,115.44 113.65,115.46 113.9,115.48 114.15,115.49 114.39,115.51 114.64,115.52 114.89,115.54 115.14,115.55 115.38,115.57 115.63,115.58 115.88,115.6 116.13,115.61 116.37,115.63 116.62,115.65 116.87,115.66 117.12,115.68 117.36,115.69 117.61,115.71 117.86,115.72 118.11,115.74 118.35,115.75 118.6,115.77 118.85,115.79 119.1,115.8 119.34,115.82 119.59,115.83 119.84,115.85 120.08,115.87 120.33,115.89 120.58,115.91 120.83,115.93 121.07,115.95 121.32,115.98 121.57,116 121.81,116.03 122.06,116.06 122.3,116.09 122.55,116.12 122.8,116.15 123.04,116.18 123.29,116.21 123.54,116.24 123.78,116.26 124.03,116.29 124.28,116.3 124.52,116.32 124.77,116.33 125.02,116.34 125.27,116.35 125.51,116.36 125.76,116.36 126.01,116.36 126.26,116.37 126.51,116.37 126.75,116.37 127,116.37 127.25,116.37 127.5,116.37 127.75,116.37 127.99,116.37 128.24,116.37 128.49,116.37 128.74,116.37 128.99,116.37 129.23,116.37 129.48,116.37 129.73,116.37 129.98,116.37 130.22,116.37 130.47,116.37 130.72,116.37 130.97,116.37 131.22,116.37 131.46,116.37 131.71,116.37 131.96,116.37 132.21,116.37 132.46,116.37 132.7,116.37 132.95,116.37 133.2,116.37 133.45,116.37 133.7,116.37 133.94,116.37 134.19,116.37 134.44,116.37 134.69,116.37 134.93,116.37 135.18,116.37 135.43,116.37 135.68,116.37 135.93,116.37 136.17,116.37 136.42,116.37 136.67,116.37 136.92,116.37 137.17,116.37 137.41,116.37 137.66,116.37 137.91,116.37 138.16,116.37 138.41,116.37 138.65,116.37 138.9,116.37 139.15,116.37 139.4,116.37 139.65,116.37 139.89,116.37 140.14,116.37 140.39,116.37 140.64,116.37 140.88,116.37 141.13,116.37 141.38,116.37 141.63,116.37 141.88,116.37 142.12,116.37 142.37,116.37 142.62,116.37 142.87,116.37 143.12,116.37 143.36,116.37 143.61,116.37 143.86,116.37 144.11,116.37 144.36,116.37 144.6,116.37 144.85,116.37 145.1,116.37 145.35,116.37 145.59,116.37 145.84,116.37 146.09,116.37 146.34,116.37 146.59,116.37 146.83,116.37 147.08,116.37 147.33,116.37 147.58,116.37 147.83,116.37 148.07,116.37 148.32,116.37 148.57,116.38 148.82,116.38 149.07,116.38 149.31,116.39 149.56,116.4 149.81,116.41 150.06,116.42 150.3,116.44 150.55,116.46 150.8,116.48 151.04,116.5 151.29,116.53 151.54,116.56 151.78,116.6 152.03,116.63 152.27,116.67 152.52,116.71 152.76,116.76 153,116.8 153.25,116.85 153.49,116.9 153.73,116.95 153.98,117 154.22,117.05 154.46,117.11 154.7,117.16 154.94,117.21 155.19,117.27 155.43,117.32 155.67,117.37 155.91,117.42 156.16,117.48 156.4,117.53 156.64,117.58 156.88,117.63 157.13,117.69 157.37,117.74 157.61,117.79 157.85,117.84 158.09,117.9 158.34,117.95 158.58,118 158.82,118.06 159.06,118.11 159.3,118.17 159.55,118.22 159.79,118.27 160.03,118.33 160.27,118.38 160.51,118.43 160.76,118.49 161,118.54 161.24,118.6 161.48,118.65 161.72,118.71 161.97,118.76 162.21,118.82 162.45,118.87 162.69,118.93 162.93,118.99 163.17,119.04 163.41,119.1 163.65,119.16 163.89,119.22 164.13,119.29 164.37,119.35 164.61,119.41 164.85,119.48 165.09,119.55 165.33,119.61 165.57,119.68 165.81,119.75 166.05,119.82 166.28,119.88 166.52,119.95 166.76,120.02 167,120.09 167.24,120.15 167.48,120.22 167.71,120.29 167.95,120.36 168.19,120.42 168.43,120.49 168.67,120.56 168.91,120.63 169.15,120.69 169.38,120.76 169.62,120.83 169.86,120.9 170.1,120.97 170.34,121.03 170.58,121.1 170.81,121.17 171.05,121.24 171.29,121.31 171.53,121.37 171.77,121.44 172.01,121.51 172.25,121.57 172.48,121.64 172.72,121.71 172.96,121.77 173.2,121.84 173.44,121.91 173.68,121.97 173.92,122.04 174.16,122.11 174.39,122.17 174.63,122.24 174.87,122.31 175.11,122.38 175.35,122.44 175.59,122.51 175.83,122.57 176.07,122.64 176.31,122.7 176.55,122.76 176.79,122.82 177.03,122.87 177.27,122.92 177.52,122.97 177.76,123.01 178.01,123.05 178.25,123.08 178.5,123.11 178.75,123.13 178.99,123.15 179.24,123.16 179.49,123.17 179.74,123.18 179.98,123.18 180.23,123.18 180.48,123.19 180.73,123.19 180.98,123.19 181.22,123.19 181.47,123.19 181.72,123.19 181.97,123.19 182.21,123.19 182.46,123.19 182.71,123.19 182.96,123.19 183.21,123.19 183.45,123.19 183.7,123.19 183.95,123.19 184.2,123.19 184.45,123.19 184.69,123.19 184.94,123.19 185.19,123.19 185.44,123.19 185.69,123.19 185.93,123.19 186.18,123.19 186.43,123.19 186.68,123.19 186.93,123.19 187.17,123.19 187.42,123.19 187.67,123.19 187.92,123.19 188.16,123.19 188.41,123.19 188.66,123.19 188.91,123.19 189.16,123.19 189.4,123.19 189.65,123.2 189.9,123.2 190.15,123.21 190.4,123.22 190.64,123.24 190.89,123.26 191.14,123.29 191.38,123.33 191.62,123.38 191.86,123.45 192.1,123.52 192.33,123.6 192.56,123.7 192.79,123.8 193.01,123.9 193.24,124.01 193.46,124.12 193.68,124.22 193.91,124.32 194.14,124.42 194.37,124.51 194.61,124.58 194.85,124.65 195.09,124.7 195.33,124.74 195.58,124.77 195.83,124.78 196.08,124.79 196.32,124.79 196.57,124.78 196.82,124.76 197.07,124.74 197.31,124.71 197.56,124.68 197.8,124.64 198.04,124.58 198.28,124.52 198.52,124.45 198.75,124.37 198.98,124.27 199.21,124.18 199.44,124.07 199.66,123.96 199.88,123.86 200.11,123.75 200.33,123.64 200.56,123.54 200.79,123.45 201.02,123.37 201.26,123.29 201.5,123.23 201.74,123.18 201.98,123.14 202.23,123.11 202.48,123.08 202.72,123.07 202.97,123.05 203.22,123.05 203.47,123.04 203.72,123.04 203.96,123.04 204.21,123.04 204.46,123.04 204.71,123.04 204.96,123.04 205.2,123.04 205.45,123.04 205.7,123.04 205.95,123.04 206.19,123.04 206.44,123.04 206.69,123.04 206.94,123.05 207.19,123.06 207.43,123.07 207.68,123.08 207.93,123.1 208.17,123.13 208.42,123.17 208.66,123.21 208.91,123.27 209.15,123.33 209.38,123.4 209.62,123.48 209.85,123.57 210.08,123.67 210.3,123.77 210.53,123.88 210.75,123.99 210.97,124.1 211.19,124.22 211.41,124.33 211.63,124.45 211.84,124.57 212.06,124.68 212.29,124.79 212.51,124.9 212.73,125 212.96,125.1 213.19,125.19 213.42,125.28 213.66,125.35 213.9,125.42 214.14,125.48 214.38,125.52 214.63,125.56 214.88,125.59 215.12,125.62 215.37,125.63 215.62,125.65 215.86,125.65 216.11,125.66 216.36,125.66 216.61,125.67 216.86,125.67 217.1,125.67 217.35,125.67 217.6,125.67 217.85,125.67 218.1,125.67 218.34,125.67 218.59,125.67 218.84,125.67 219.09,125.67 219.34,125.67 219.58,125.67 219.83,125.67 220.08,125.67 220.33,125.67 220.57,125.67 220.82,125.67 221.07,125.67 221.32,125.67 221.57,125.67 221.81,125.67 222.06,125.67 222.31,125.67 222.56,125.67 222.81,125.67 223.05,125.67 223.3,125.67 223.55,125.67 223.8,125.67 224.05,125.67 224.29,125.67 224.54,125.67 224.79,125.67 225.04,125.67 225.28,125.67 225.53,125.67 225.78,125.67 226.03,125.67 226.28,125.67 226.52,125.67 226.77,125.67 227.02,125.67 227.27,125.67 227.52,125.67 227.76,125.67 228.01,125.66 228.26,125.66 228.51,125.66 228.76,125.65 229,125.64 229.25,125.63 229.5,125.62 229.75,125.61 229.99,125.59 230.24,125.58 230.49,125.56 230.73,125.53 230.98,125.51 231.23,125.48 231.47,125.46 231.72,125.43 231.97,125.4 232.21,125.37 232.46,125.35 232.71,125.32 232.95,125.29 233.2,125.26 233.44,125.23 233.69,125.2 233.94,125.17 234.18,125.14 234.43,125.11 234.68,125.08 234.92,125.05 235.17,125.02 235.41,124.99 235.66,124.96 235.91,124.93 236.15,124.91 236.4,124.88 236.64,124.85 236.89,124.82 237.14,124.79 237.38,124.76 237.63,124.73 237.88,124.7 238.12,124.67 238.37,124.64 238.61,124.61 238.86,124.58 239.11,124.55 239.35,124.53 239.6,124.5 239.84,124.47 240.09,124.44 240.34,124.41 240.58,124.38 240.83,124.35 241.08,124.32 241.32,124.29 241.57,124.26 241.81,124.23 242.06,124.2 242.31,124.17 242.55,124.14 242.8,124.11 243.04,124.08 243.29,124.05 243.54,124.02 243.78,123.99 244.03,123.96 244.28,123.93 244.52,123.9 244.77,123.87 245.01,123.85 245.26,123.82 245.51,123.79 245.75,123.76 246,123.73 246.24,123.7 246.49,123.67 246.74,123.64 246.98,123.61 247.23,123.58 247.48,123.55 247.72,123.52 247.97,123.49 248.21,123.46 248.46,123.43 248.71,123.4 248.95,123.36 249.2,123.33 249.44,123.3 249.69,123.27 249.94,123.24 250.18,123.21 250.43,123.18 250.67,123.15 250.92,123.12 251.17,123.09 251.41,123.06 251.66,123.03 251.9,123 252.15,122.96 252.4,122.93 252.64,122.9 252.89,122.87 253.13,122.84 253.38,122.81 253.63,122.78 253.87,122.75 254.12,122.72 254.36,122.69 254.61,122.66 254.86,122.63 255.1,122.6 255.35,122.57 255.59,122.53 255.84,122.5 256.08,122.47 256.33,122.44 256.58,122.41 256.82,122.38 257.07,122.35 257.31,122.32 257.56,122.29 257.81,122.26 258.05,122.23 258.3,122.2 258.54,122.17 258.79,122.13 259.04,122.1 259.28,122.07 259.53,122.04 259.77,122.01 260.02,121.98 260.27,121.95 260.51,121.92 260.76,121.89 261,121.86 261.25,121.83 261.5,121.8 261.74,121.76 261.99,121.73 262.23,121.7 262.48,121.67 262.73,121.64 262.97,121.61 263.22,121.58 263.46,121.54 263.71,121.51 263.96,121.48 264.2,121.45 264.45,121.41 264.69,121.38 264.94,121.35 265.18,121.32 265.43,121.28 265.68,121.25 265.92,121.22 266.17,121.18 266.41,121.15 266.66,121.12 266.9,121.09 267.15,121.05 267.4,121.02 267.64,120.99 267.89,120.95 268.13,120.92 268.38,120.89 268.62,120.86 268.87,120.82 269.12,120.79 269.36,120.76 269.61,120.73 269.85,120.69 270.1,120.66 270.34,120.63 270.59,120.59 270.84,120.56 271.08,120.53 271.33,120.5 271.57,120.46 271.82,120.43 272.06,120.4 272.31,120.36 272.56,120.33 272.8,120.3 273.05,120.27 273.29,120.23 273.54,120.2 273.78,120.17 274.03,120.14 274.28,120.1 274.52,120.07 274.77,120.04 275.01,120 275.26,119.97 275.5,119.94 275.75,119.9 276,119.87 276.24,119.84 276.49,119.8 276.73,119.77 276.98,119.73 277.22,119.7 277.47,119.67 277.72,119.63 277.96,119.6 278.21,119.57 278.45,119.54 278.7,119.5 278.94,119.47 279.19,119.44 279.44,119.4 279.68,119.37 279.93,119.34 280.17,119.31 280.42,119.27 280.66,119.24 280.91,119.21 281.16,119.18 281.4,119.14 281.65,119.11 281.89,119.08 282.14,119.04 282.38,119.01 282.63,118.98 282.88,118.95 283.12,118.91 283.37,118.88 283.61,118.85 283.86,118.81 284.1,118.78 284.35,118.75 284.6,118.72 284.84,118.68 285.09,118.65 285.33,118.62 285.58,118.59 285.82,118.55 286.07,118.52 286.32,118.49 286.56,118.45 286.81,118.42 287.05,118.39 287.3,118.36 287.54,118.32 287.79,118.29 288.04,118.26 288.28,118.23 288.53,118.19 288.77,118.16 289.02,118.13 289.26,118.09 289.51,118.06 289.76,118.03 290,118 290.25,117.96 290.49,117.93 290.74,117.9 290.98,117.86 291.23,117.83 291.48,117.8 291.72,117.77 291.97,117.73 292.21,117.7 292.46,117.67 292.7,117.63 292.95,117.6 293.2,117.57 293.44,117.53 293.69,117.5 293.93,117.47 294.18,117.43 294.42,117.4 294.67,117.37 294.92,117.33 295.16,117.3 295.41,117.27 295.65,117.24 295.9,117.2 296.14,117.17 296.39,117.14 296.64,117.11 296.88,117.08 297.13,117.04 297.37,117.01 297.62,116.98 297.86,116.94 298.11,116.91 298.36,116.88 298.6,116.84 298.85,116.81 299.09,116.78 299.34,116.74 299.58,116.71 299.83,116.68 300.08,116.65 300.32,116.61 300.57,116.58 300.81,116.55 301.06,116.52 301.31,116.49 301.55,116.45 301.8,116.42 302.04,116.39 302.29,116.35 302.53,116.32 302.78,116.29 303.02,116.25 303.27,116.22 303.52,116.19 303.76,116.15 304.01,116.12 304.25,116.09 304.5,116.05 304.74,116.02 304.99,115.99 305.24,115.95 305.48,115.92 305.73,115.89 305.97,115.86 306.22,115.82 306.46,115.79 306.71,115.76 306.96,115.72 307.2,115.69 307.45,115.66 307.69,115.63 307.94,115.59 308.18,115.56 308.43,115.53 308.68,115.5 308.92,115.46 309.17,115.43 309.41,115.4 309.66,115.36 309.9,115.33 310.15,115.3 310.4,115.27 310.64,115.23 310.89,115.2 311.13,115.17 311.38,115.14 311.62,115.1 311.87,115.07 312.12,115.04 312.36,115 312.61,114.97 312.85,114.94 313.1,114.91 313.34,114.87 313.59,114.84 313.84,114.81 314.08,114.77 314.33,114.74 314.57,114.71 314.82,114.67 315.06,114.64 315.31,114.61 315.56,114.57 315.8,114.54 316.05,114.51 316.29,114.47 316.54,114.44 316.78,114.41 317.03,114.37 317.28,114.34 317.52,114.31 317.77,114.27 318.01,114.24 318.26,114.21 318.5,114.17 318.75,114.14 319,114.11 319.24,114.08 319.49,114.04 319.73,114.01 319.98,113.98 320.22,113.95 320.47,113.91 320.72,113.88 320.96,113.85 321.21,113.81 321.45,113.78 321.7,113.75 321.94,113.72 322.19,113.68 322.44,113.65 322.68,113.62 322.93,113.58 323.17,113.55 323.42,113.52 323.66,113.49 323.91,113.45 324.16,113.42 324.4,113.39 324.65,113.35 324.89,113.32 325.14,113.29 325.38,113.25 325.63,113.22 325.88,113.19 326.12,113.15 326.37,113.12 326.61,113.09 326.86,113.05 327.1,113.02 327.35,112.99 327.59,112.95 327.84,112.92 328.09,112.89 328.33,112.85 328.58,112.82 328.82,112.79 329.07,112.76 329.31,112.72 329.56,112.69 329.81,112.66 330.05,112.63 330.3,112.59 330.54,112.56 330.79,112.53 331.04,112.5 331.28,112.47 331.53,112.43 331.77,112.4 332.02,112.37 332.26,112.34"/><polyline class="walk-line" points="28,108 28.25,108 28.5,108 28.74,108 28.99,108.01 29.24,108.01 29.49,108.02 29.74,108.02 29.98,108.03 30.23,108.04 30.48,108.05 30.73,108.06 30.97,108.07 31.22,108.08 31.47,108.09 31.72,108.1 31.96,108.11 32.21,108.12 32.46,108.13 32.71,108.14 32.96,108.14 33.2,108.15 33.45,108.15 33.7,108.15 33.95,108.16 34.19,108.16 34.44,108.17 34.69,108.17 34.94,108.18 35.19,108.19 35.43,108.19 35.68,108.2 35.93,108.22 36.18,108.23 36.42,108.24 36.67,108.25 36.92,108.26 37.17,108.27 37.42,108.28 37.66,108.29 37.91,108.3 38.16,108.31 38.41,108.31 38.65,108.32 38.9,108.33 39.15,108.34 39.4,108.35 39.65,108.36 39.89,108.37 40.14,108.38 40.39,108.39 40.64,108.4 40.88,108.42 41.13,108.43 41.38,108.44 41.63,108.45 41.87,108.46 42.12,108.47 42.37,108.48 42.62,108.49 42.86,108.51 43.11,108.52 43.36,108.54 43.61,108.56 43.85,108.58 44.1,108.6 44.35,108.62 44.59,108.65 44.84,108.67 45.09,108.7 45.33,108.72 45.58,108.75 45.83,108.78 46.07,108.81 46.32,108.83 46.57,108.86 46.81,108.89 47.06,108.92 47.3,108.95 47.55,108.98 47.8,109.01 48.04,109.04 48.29,109.06 48.54,109.09 48.78,109.12 49.03,109.15 49.27,109.18 49.52,109.21 49.77,109.24 50.01,109.27 50.26,109.3 50.5,109.33 50.75,109.35 51,109.38 51.24,109.41 51.49,109.44 51.74,109.47 51.98,109.5 52.23,109.53 52.47,109.56 52.72,109.59 52.97,109.62 53.21,109.64 53.46,109.67 53.71,109.7 53.95,109.73 54.2,109.76 54.44,109.79 54.69,109.82 54.94,109.85 55.18,109.88 55.43,109.9 55.68,109.93 55.92,109.96 56.17,109.99 56.41,110.02 56.66,110.05 56.91,110.08 57.15,110.11 57.4,110.14 57.64,110.17 57.89,110.19 58.14,110.22 58.38,110.25 58.63,110.28 58.88,110.31 59.12,110.34 59.37,110.37 59.61,110.4 59.86,110.43 60.11,110.46 60.35,110.49 60.6,110.52 60.85,110.55 61.09,110.58 61.34,110.61 61.58,110.64 61.83,110.67 62.08,110.7 62.32,110.73 62.57,110.76 62.81,110.79 63.06,110.82 63.31,110.85 63.55,110.89 63.8,110.92 64.04,110.95 64.29,110.98 64.53,111.01 64.78,111.04 65.03,111.08 65.27,111.11 65.52,111.14 65.76,111.17 66.01,111.21 66.26,111.24 66.5,111.27 66.75,111.3 66.99,111.33 67.24,111.36 67.48,111.39 67.73,111.42 67.98,111.45 68.22,111.48 68.47,111.51 68.72,111.54 68.96,111.57 69.21,111.6 69.45,111.62 69.7,111.65 69.95,111.67 70.19,111.7 70.44,111.72 70.69,111.74 70.94,111.76 71.18,111.78 71.43,111.8 71.68,111.82 71.92,111.84 72.17,111.86 72.42,111.88 72.67,111.9 72.91,111.92 73.16,111.94 73.41,111.96 73.65,111.97 73.9,111.99 74.15,112.01 74.4,112.03 74.64,112.05 74.89,112.06 75.14,112.08 75.39,112.1 75.63,112.12 75.88,112.14 76.13,112.16 76.37,112.17 76.62,112.19 76.87,112.21 77.12,112.23 77.36,112.25 77.61,112.27 77.86,112.29 78.1,112.31 78.35,112.33 78.6,112.34 78.85,112.36 79.09,112.38 79.34,112.4 79.59,112.42 79.83,112.44 80.08,112.46 80.33,112.47 80.58,112.49 80.82,112.51 81.07,112.53 81.32,112.55 81.57,112.57 81.81,112.59 82.06,112.61 82.31,112.63 82.55,112.65 82.8,112.67 83.05,112.7 83.29,112.73 83.54,112.75 83.79,112.78 84.03,112.81 84.28,112.84 84.52,112.87 84.77,112.9 85.02,112.93 85.26,112.97 85.51,113 85.75,113.03 86,113.07 86.24,113.1 86.49,113.13 86.74,113.17 86.98,113.2 87.23,113.23 87.47,113.27 87.72,113.3 87.96,113.33 88.21,113.37 88.46,113.4 88.7,113.43 88.95,113.46 89.19,113.49 89.44,113.52 89.69,113.55 89.93,113.58 90.18,113.61 90.42,113.64 90.67,113.66 90.92,113.69 91.16,113.72 91.41,113.74 91.66,113.77 91.9,113.79 92.15,113.82 92.4,113.84 92.64,113.87 92.89,113.89 93.14,113.92 93.38,113.94 93.63,113.97 93.88,113.99 94.12,114.02 94.37,114.04 94.62,114.07 94.86,114.09 95.11,114.12 95.36,114.14 95.6,114.17 95.85,114.2 96.1,114.22 96.34,114.25 96.59,114.27 96.84,114.3 97.08,114.32 97.33,114.35 97.58,114.37 97.82,114.4 98.07,114.42 98.32,114.44 98.56,114.47 98.81,114.49 99.06,114.51 99.3,114.53 99.55,114.55 99.8,114.57 100.05,114.59 100.29,114.61 100.54,114.63 100.79,114.64 101.03,114.66 101.28,114.68 101.53,114.69 101.78,114.71 102.02,114.72 102.27,114.74 102.52,114.75 102.77,114.77 103.01,114.79 103.26,114.8 103.51,114.82 103.76,114.83 104,114.85 104.25,114.86 104.5,114.88 104.75,114.89 104.99,114.91 105.24,114.93 105.49,114.94 105.74,114.96 105.98,114.97 106.23,114.99 106.48,115 106.73,115.02 106.97,115.03 107.22,115.05 107.47,115.06 107.71,115.08 107.96,115.1 108.21,115.11 108.46,115.13 108.7,115.14 108.95,115.16 109.2,115.17 109.45,115.19 109.69,115.2 109.94,115.22 110.19,115.24 110.44,115.25 110.68,115.27 110.93,115.29 111.18,115.3 111.43,115.32 111.67,115.33 111.92,115.35 112.17,115.37 112.42,115.38 112.66,115.4 112.91,115.41 113.16,115.43 113.4,115.44 113.65,115.46 113.9,115.48 114.15,115.49 114.39,115.51 114.64,115.52 114.89,115.54 115.14,115.55 115.38,115.57 115.63,115.58 115.88,115.6 116.13,115.61 116.37,115.63 116.62,115.65 116.87,115.66 117.12,115.68 117.36,115.69 117.61,115.71 117.86,115.72 118.11,115.74 118.35,115.75 118.6,115.77 118.85,115.79 119.1,115.8 119.34,115.82 119.59,115.83 119.84,115.85 120.08,115.87 120.33,115.89 120.58,115.91 120.83,115.93 121.07,115.95 121.32,115.98 121.57,116 121.81,116.03 122.06,116.06 122.3,116.09 122.55,116.12 122.8,116.15 123.04,116.18 123.29,116.21 123.54,116.24 123.78,116.26 124.03,116.29 124.28,116.3 124.52,116.32 124.77,116.33 125.02,116.34 125.27,116.35 125.51,116.36 125.76,116.36 126.01,116.36 126.26,116.37 126.51,116.37 126.75,116.37 127,116.37 127.25,116.37 127.5,116.37 127.75,116.37 127.99,116.37 128.24,116.37 128.49,116.37 128.74,116.37 128.99,116.37 129.23,116.37 129.48,116.37 129.73,116.37 129.98,116.37 130.22,116.37 130.47,116.37 130.72,116.37 130.97,116.37 131.22,116.37 131.46,116.37 131.71,116.37 131.96,116.37 132.21,116.37 132.46,116.37 132.7,116.37 132.95,116.37 133.2,116.37 133.45,116.37 133.7,116.37 133.94,116.37 134.19,116.37 134.44,116.37 134.69,116.37 134.93,116.37 135.18,116.37 135.43,116.37 135.68,116.37 135.93,116.37 136.17,116.37 136.42,116.37 136.67,116.37 136.92,116.37 137.17,116.37 137.41,116.37 137.66,116.37 137.91,116.37 138.16,116.37 138.41,116.37 138.65,116.37 138.9,116.37 139.15,116.37 139.4,116.37 139.65,116.37 139.89,116.37 140.14,116.37 140.39,116.37 140.64,116.37 140.88,116.37 141.13,116.37 141.38,116.37 141.63,116.37 141.88,116.37 142.12,116.37 142.37,116.37 142.62,116.37 142.87,116.37 143.12,116.37 143.36,116.37 143.61,116.37 143.86,116.37 144.11,116.37 144.36,116.37 144.6,116.37 144.85,116.37 145.1,116.37 145.35,116.37 145.59,116.37 145.84,116.37 146.09,116.37 146.34,116.37 146.59,116.37 146.83,116.37 147.08,116.37 147.33,116.37 147.58,116.37 147.83,116.37 148.07,116.37 148.32,116.37 148.57,116.38 148.82,116.38 149.07,116.38 149.31,116.39 149.56,116.4 149.81,116.41 150.06,116.42 150.3,116.44 150.55,116.46 150.8,116.48 151.04,116.5 151.29,116.53 151.54,116.56 151.78,116.6 152.03,116.63 152.27,116.67 152.52,116.71 152.76,116.76 153,116.8 153.25,116.85 153.49,116.9 153.73,116.95 153.98,117 154.22,117.05 154.46,117.11 154.7,117.16 154.94,117.21 155.19,117.27 155.43,117.32 155.67,117.37 155.91,117.42 156.16,117.48 156.4,117.53 156.64,117.58 156.88,117.63 157.13,117.69 157.37,117.74 157.61,117.79 157.85,117.84 158.09,117.9 158.34,117.95 158.58,118 158.82,118.06 159.06,118.11 159.3,118.17 159.55,118.22 159.79,118.27 160.03,118.33 160.27,118.38 160.51,118.43 160.76,118.49 161,118.54 161.24,118.6 161.48,118.65 161.72,118.71 161.97,118.76 162.21,118.82 162.45,118.87 162.69,118.93 162.93,118.99 163.17,119.04 163.41,119.1 163.65,119.16 163.89,119.22 164.13,119.29 164.37,119.35 164.61,119.41 164.85,119.48 165.09,119.55 165.33,119.61 165.57,119.68 165.81,119.75 166.05,119.82 166.28,119.88 166.52,119.95 166.76,120.02 167,120.09 167.24,120.15 167.48,120.22 167.71,120.29 167.95,120.36 168.19,120.42 168.43,120.49 168.67,120.56 168.91,120.63 169.15,120.69 169.38,120.76 169.62,120.83 169.86,120.9 170.1,120.97 170.34,121.03 170.58,121.1 170.81,121.17 171.05,121.24 171.29,121.31 171.53,121.37 171.77,121.44 172.01,121.51 172.25,121.57 172.48,121.64 172.72,121.71 172.96,121.77 173.2,121.84 173.44,121.91 173.68,121.97 173.92,122.04 174.16,122.11 174.39,122.17 174.63,122.24 174.87,122.31 175.11,122.38 175.35,122.44 175.59,122.51 175.83,122.57 176.07,122.64 176.31,122.7 176.55,122.76 176.79,122.82 177.03,122.87 177.27,122.92 177.52,122.97 177.76,123.01 178.01,123.05 178.25,123.08 178.5,123.11 178.75,123.13 178.99,123.15 179.24,123.16 179.49,123.17 179.74,123.18 179.98,123.18 180.23,123.18 180.48,123.19 180.73,123.19 180.98,123.19 181.22,123.19 181.47,123.19 181.72,123.19 181.97,123.19 182.21,123.19 182.46,123.19 182.71,123.19 182.96,123.19 183.21,123.19 183.45,123.19 183.7,123.19 183.95,123.19 184.2,123.19 184.45,123.19 184.69,123.19 184.94,123.19 185.19,123.19 185.44,123.19 185.69,123.19 185.93,123.19 186.18,123.19 186.43,123.19 186.68,123.19 186.93,123.19 187.17,123.19 187.42,123.19 187.67,123.19 187.92,123.19 188.16,123.19 188.41,123.19 188.66,123.19 188.91,123.19 189.16,123.19 189.4,123.19 189.65,123.2 189.9,123.2 190.15,123.21 190.4,123.22 190.64,123.24 190.89,123.26 191.14,123.29 191.38,123.33 191.62,123.38 191.86,123.45 192.1,123.52 192.33,123.6 192.56,123.7 192.79,123.8 193.01,123.9 193.24,124.01 193.46,124.12 193.68,124.22 193.91,124.32 194.14,124.42 194.37,124.51 194.61,124.58 194.85,124.65 195.09,124.7 195.33,124.74 195.58,124.77 195.83,124.78 196.08,124.79 196.32,124.79 196.57,124.78 196.82,124.76 197.07,124.74 197.31,124.71 197.56,124.68 197.8,124.64 198.04,124.58 198.28,124.52 198.52,124.45 198.75,124.37 198.98,124.27 199.21,124.18 199.44,124.07 199.66,123.96 199.88,123.86 200.11,123.75 200.33,123.64 200.56,123.54 200.79,123.45 201.02,123.37 201.26,123.29 201.5,123.23 201.74,123.18 201.98,123.14 202.23,123.11 202.48,123.08 202.72,123.07 202.97,123.05 203.22,123.05 203.47,123.04 203.72,123.04 203.96,123.04 204.21,123.04 204.46,123.04 204.71,123.04 204.96,123.04 205.2,123.04 205.45,123.04 205.7,123.04 205.95,123.04 206.19,123.04 206.44,123.04 206.69,123.04 206.94,123.05 207.19,123.06 207.43,123.07 207.68,123.08 207.93,123.1 208.17,123.13 208.42,123.17 208.66,123.21 208.91,123.27 209.15,123.33 209.38,123.4 209.62,123.48 209.85,123.57 210.08,123.67 210.3,123.77 210.53,123.88 210.75,123.99 210.97,124.1 211.19,124.22 211.41,124.33 211.63,124.45 211.84,124.57 212.06,124.68 212.29,124.79 212.51,124.9 212.73,125 212.96,125.1 213.19,125.19 213.42,125.28 213.66,125.35 213.9,125.42 214.14,125.48 214.38,125.52 214.63,125.56 214.88,125.59 215.12,125.62 215.37,125.63 215.62,125.65 215.86,125.65 216.11,125.66 216.36,125.66 216.61,125.67 216.86,125.67 217.1,125.67 217.35,125.67 217.6,125.67 217.85,125.67 218.1,125.67 218.34,125.67 218.59,125.67 218.84,125.67 219.09,125.67 219.34,125.67 219.58,125.67 219.83,125.67 220.08,125.67 220.33,125.67 220.57,125.67 220.82,125.67 221.07,125.67 221.32,125.67 221.57,125.67 221.81,125.67 222.06,125.67 222.31,125.67 222.56,125.67 222.81,125.67 223.05,125.67 223.3,125.67 223.55,125.67 223.8,125.67 224.05,125.67 224.29,125.67 224.54,125.67 224.79,125.67 225.04,125.67 225.28,125.67 225.53,125.67 225.78,125.67 226.03,125.67 226.28,125.67 226.52,125.67 226.77,125.67 227.02,125.67 227.27,125.67 227.52,125.67 227.76,125.67 228.01,125.66 228.26,125.66 228.51,125.66 228.76,125.65 229,125.64 229.25,125.63 229.5,125.62 229.75,125.61 229.99,125.59 230.24,125.58 230.49,125.56 230.73,125.53 230.98,125.51 231.23,125.48 231.47,125.46 231.72,125.43 231.97,125.4 232.21,125.37 232.46,125.35 232.71,125.32 232.95,125.29 233.2,125.26 233.44,125.23 233.69,125.2 233.94,125.17 234.18,125.14 234.43,125.11 234.68,125.08 234.92,125.05 235.17,125.02 235.41,124.99 235.66,124.96 235.91,124.93 236.15,124.91 236.4,124.88 236.64,124.85 236.89,124.82 237.14,124.79 237.38,124.76 237.63,124.73 237.88,124.7 238.12,124.67 238.37,124.64 238.61,124.61 238.86,124.58 239.11,124.55 239.35,124.53 239.6,124.5 239.84,124.47 240.09,124.44 240.34,124.41 240.58,124.38 240.83,124.35 241.08,124.32 241.32,124.29 241.57,124.26 241.81,124.23 242.06,124.2 242.31,124.17 242.55,124.14 242.8,124.11 243.04,124.08 243.29,124.05 243.54,124.02 243.78,123.99 244.03,123.96 244.28,123.93 244.52,123.9 244.77,123.87 245.01,123.85 245.26,123.82 245.51,123.79 245.75,123.76 246,123.73 246.24,123.7 246.49,123.67 246.74,123.64 246.98,123.61 247.23,123.58 247.48,123.55 247.72,123.52 247.97,123.49 248.21,123.46 248.46,123.43 248.71,123.4 248.95,123.36 249.2,123.33 249.44,123.3 249.69,123.27 249.94,123.24 250.18,123.21 250.43,123.18 250.67,123.15 250.92,123.12 251.17,123.09 251.41,123.06 251.66,123.03 251.9,123 252.15,122.96 252.4,122.93 252.64,122.9 252.89,122.87 253.13,122.84 253.38,122.81 253.63,122.78 253.87,122.75 254.12,122.72 254.36,122.69 254.61,122.66 254.86,122.63 255.1,122.6 255.35,122.57 255.59,122.53 255.84,122.5 256.08,122.47 256.33,122.44 256.58,122.41 256.82,122.38 257.07,122.35 257.31,122.32 257.56,122.29 257.81,122.26 258.05,122.23 258.3,122.2 258.54,122.17 258.79,122.13 259.04,122.1 259.28,122.07 259.53,122.04 259.77,122.01 260.02,121.98 260.27,121.95 260.51,121.92 260.76,121.89 261,121.86 261.25,121.83 261.5,121.8 261.74,121.76 261.99,121.73 262.23,121.7 262.48,121.67 262.73,121.64 262.97,121.61 263.22,121.58 263.46,121.54 263.71,121.51 263.96,121.48 264.2,121.45 264.45,121.41 264.69,121.38 264.94,121.35 265.18,121.32 265.43,121.28 265.68,121.25 265.92,121.22 266.17,121.18 266.41,121.15 266.66,121.12 266.9,121.09 267.15,121.05 267.4,121.02 267.64,120.99 267.89,120.95 268.13,120.92 268.38,120.89 268.62,120.86 268.87,120.82 269.12,120.79 269.36,120.76 269.61,120.73 269.85,120.69 270.1,120.66 270.34,120.63 270.59,120.59 270.84,120.56 271.08,120.53 271.33,120.5 271.57,120.46 271.82,120.43 272.06,120.4 272.31,120.36 272.56,120.33 272.8,120.3 273.05,120.27 273.29,120.23 273.54,120.2 273.78,120.17 274.03,120.14 274.28,120.1 274.52,120.07 274.77,120.04 275.01,120 275.26,119.97 275.5,119.94 275.75,119.9 276,119.87 276.24,119.84 276.49,119.8 276.73,119.77 276.98,119.73 277.22,119.7 277.47,119.67 277.72,119.63 277.96,119.6 278.21,119.57 278.45,119.54 278.7,119.5 278.94,119.47 279.19,119.44 279.44,119.4 279.68,119.37 279.93,119.34 280.17,119.31 280.42,119.27 280.66,119.24 280.91,119.21 281.16,119.18 281.4,119.14 281.65,119.11 281.89,119.08 282.14,119.04 282.38,119.01 282.63,118.98 282.88,118.95 283.12,118.91 283.37,118.88 283.61,118.85 283.86,118.81 284.1,118.78 284.35,118.75 284.6,118.72 284.84,118.68 285.09,118.65 285.33,118.62 285.58,118.59 285.82,118.55 286.07,118.52 286.32,118.49 286.56,118.45 286.81,118.42 287.05,118.39 287.3,118.36 287.54,118.32 287.79,118.29 288.04,118.26 288.28,118.23 288.53,118.19 288.77,118.16 289.02,118.13 289.26,118.09 289.51,118.06 289.76,118.03 290,118 290.25,117.96 290.49,117.93 290.74,117.9 290.98,117.86 291.23,117.83 291.48,117.8 291.72,117.77 291.97,117.73 292.21,117.7 292.46,117.67 292.7,117.63 292.95,117.6 293.2,117.57 293.44,117.53 293.69,117.5 293.93,117.47 294.18,117.43 294.42,117.4 294.67,117.37 294.92,117.33 295.16,117.3 295.41,117.27 295.65,117.24 295.9,117.2 296.14,117.17 296.39,117.14 296.64,117.11 296.88,117.08 297.13,117.04 297.37,117.01 297.62,116.98 297.86,116.94 298.11,116.91 298.36,116.88 298.6,116.84 298.85,116.81 299.09,116.78 299.34,116.74 299.58,116.71 299.83,116.68 300.08,116.65 300.32,116.61 300.57,116.58 300.81,116.55 301.06,116.52 301.31,116.49 301.55,116.45 301.8,116.42 302.04,116.39 302.29,116.35 302.53,116.32 302.78,116.29 303.02,116.25 303.27,116.22 303.52,116.19 303.76,116.15 304.01,116.12 304.25,116.09 304.5,116.05 304.74,116.02 304.99,115.99 305.24,115.95 305.48,115.92 305.73,115.89 305.97,115.86 306.22,115.82 306.46,115.79 306.71,115.76 306.96,115.72 307.2,115.69 307.45,115.66 307.69,115.63 307.94,115.59 308.18,115.56 308.43,115.53 308.68,115.5 308.92,115.46 309.17,115.43 309.41,115.4 309.66,115.36 309.9,115.33 310.15,115.3 310.4,115.27 310.64,115.23 310.89,115.2 311.13,115.17 311.38,115.14 311.62,115.1 311.87,115.07 312.12,115.04 312.36,115 312.61,114.97 312.85,114.94 313.1,114.91 313.34,114.87 313.59,114.84 313.84,114.81 314.08,114.77 314.33,114.74 314.57,114.71 314.82,114.67 315.06,114.64 315.31,114.61 315.56,114.57 315.8,114.54 316.05,114.51 316.29,114.47 316.54,114.44 316.78,114.41 317.03,114.37 317.28,114.34 317.52,114.31 317.77,114.27 318.01,114.24 318.26,114.21 318.5,114.17 318.75,114.14 319,114.11 319.24,114.08 319.49,114.04 319.73,114.01 319.98,113.98 320.22,113.95 320.47,113.91 320.72,113.88 320.96,113.85 321.21,113.81 321.45,113.78 321.7,113.75 321.94,113.72 322.19,113.68 322.44,113.65 322.68,113.62 322.93,113.58 323.17,113.55 323.42,113.52 323.66,113.49 323.91,113.45 324.16,113.42 324.4,113.39 324.65,113.35 324.89,113.32 325.14,113.29 325.38,113.25 325.63,113.22 325.88,113.19 326.12,113.15 326.37,113.12 326.61,113.09 326.86,113.05 327.1,113.02 327.35,112.99 327.59,112.95 327.84,112.92 328.09,112.89 328.33,112.85 328.58,112.82 328.82,112.79 329.07,112.76 329.31,112.72 329.56,112.69 329.81,112.66 330.05,112.63 330.3,112.59 330.54,112.56 330.79,112.53 331.04,112.5 331.28,112.47 331.53,112.43 331.77,112.4 332.02,112.37 332.26,112.34"/><g aria-label="往登仁桥方向下坡" class="gradient-line"><path d="M209.21 130.08L205.7 172.63" class="grade-halo"/><path d="M209.21 130.08L205.7 172.63" class="grade-path"/><path transform="translate(205.7 172.63) rotate(4.72)" d="M-4 -6L0 0 4 -6"/></g><a class="pin place" href="郡园.html#stroll/gate/xueyuan/west" aria-label="从学院街西口出发"><title>01　学院街西口 · 自由步行</title><path d="M28.0 108.0L39 48" class="leader"/><circle cx="28.0" cy="108.0" r="4" class="point"/><g transform="translate(39 48)"><rect x="-34.5" y="-21" width="69" height="55" fill="transparent"/><circle r="13" class="badge"/><text y="4" class="badge-n">01</text><text y="29" class="pin-name">学院街西口</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/sanfu" aria-label="从三府坪出发"><title>02　三府坪 · 自由步行</title><path d="M128.87 116.37L107 167" class="leader"/><circle cx="128.87" cy="116.37" r="4" class="point"/><g transform="translate(107 167)"><rect x="-24.5" y="-21" width="49" height="55" fill="transparent"/><circle r="13" class="badge"/><text y="4" class="badge-n">02</text><text y="29" class="pin-name">三府坪</text></g></a><a class="pin main" href="郡园.html#stroll/gate/xueyuan/portal" aria-label="从正门外出发"><title>03　正门外 · 自由步行</title><path d="M217.88 129.48L184 54" class="leader"/><circle cx="217.88" cy="129.48" r="4" class="point"/><g transform="translate(184 54)"><rect x="-24.5" y="-21" width="49" height="55" fill="transparent"/><circle r="13" class="badge"/><text y="4" class="badge-n">03</text><text y="29" class="pin-name">正门外</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/dengren" aria-label="从登仁桥回望出发"><title>04　登仁桥回望 · 自由步行</title><path d="M209.32 162.09L170 205" class="leader"/><circle cx="209.32" cy="162.09" r="4" class="point"/><g transform="translate(170 205)"><rect x="-34.5" y="-21" width="69" height="55" fill="transparent"/><circle r="13" class="badge"/><text y="4" class="badge-n">04</text><text y="29" class="pin-name">登仁桥回望</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/baihua" aria-label="从百花村出发"><title>05　百花村 · 自由步行</title><path d="M265.99 121.21L247 169" class="leader"/><circle cx="265.99" cy="121.21" r="4" class="point"/><g transform="translate(247 169)"><rect x="-24.5" y="-21" width="49" height="55" fill="transparent"/><circle r="13" class="badge"/><text y="4" class="badge-n">05</text><text y="29" class="pin-name">百花村</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/arcade" aria-label="从连廊出发"><title>06　连廊 · 自由步行</title><path d="M297.37 117.01L283 47" class="leader"/><circle cx="297.37" cy="117.01" r="4" class="point"/><g transform="translate(283 47)"><rect x="-24.5" y="-21" width="49" height="55" fill="transparent"/><circle r="13" class="badge"/><text y="4" class="badge-n">06</text><text y="29" class="pin-name">连廊</text></g></a><a class="pin place" href="郡园.html#stroll/gate/xueyuan/east" aria-label="从步行街口出发"><title>07　步行街口 · 自由步行</title><path d="M332.26 112.34L328 181" class="leader"/><circle cx="332.26" cy="112.34" r="4" class="point"/><g transform="translate(328 181)"><rect x="-28.5" y="-21" width="57" height="55" fill="transparent"/><circle r="13" class="badge"/><text y="4" class="badge-n">07</text><text y="29" class="pin-name">步行街口</text></g></a></svg></div>
+      <div class="keyline">
+        <span><i></i>东西导览路线　<i class="grade-key"></i>往登仁桥下坡</span>
+        <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>　
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></span>
+      </div>
+      <section class="downhill" id="downhill" aria-labelledby="slope-heading">
+        <div>
+          <div class="downhill-head"><h3 id="slope-heading">校门望登仁桥</h3>
+            <a href="郡园.html#orbit/downhill/day" aria-label="从校门上空俯看登仁桥方向的下坡路">俯看坡道<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <p>出门过斑马线，沿正前方的路下坡。<br>点「下坡走」出发，也可<a class="look-back" href="郡园.html#stroll/gate/xueyuan/dengren/uphill/day">从坡下回望校门<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>。</p>
+        </div>
+        <figure class="section-profile">
+          <div><span>正门外</span><span>登仁桥方向</span></div>
+          <svg aria-hidden="true" viewBox="0 0 320 56" preserveAspectRatio="none">
+           <path d="M0 8H320M0 28H320M0 48H320" stroke="#b6b3a7" stroke-dasharray="2 4" fill="none"/>
+           <polygon points="0.00,8.00 3.33,8.00 6.67,8.00 10.00,8.00 13.33,8.00 16.67,8.00 20.00,8.00 23.33,8.00 26.67,8.00 30.00,8.00 33.33,8.00 36.67,8.00 40.00,8.00 43.33,8.00 46.67,8.00 50.00,8.00 53.33,8.25 56.67,8.62 60.00,8.98 63.33,9.38 66.67,9.93 70.00,10.48 73.33,10.88 76.67,11.49 80.00,12.08 83.33,12.70 86.67,13.28 90.00,13.68 93.33,14.11 96.67,14.41 100.00,14.88 103.33,15.42 106.67,16.08 110.00,16.52 113.33,16.95 116.67,17.61 120.00,18.01 123.33,18.66 126.67,19.32 130.00,19.87 133.33,20.41 136.67,20.99 140.00,21.61 143.33,22.01 146.67,22.63 150.00,23.29 153.33,23.94 156.67,24.60 160.00,25.25 163.33,25.91 166.67,26.34 170.00,26.96 173.33,27.62 176.67,28.27 180.00,28.89 183.33,29.55 186.67,30.17 190.00,30.60 193.33,31.26 196.67,31.88 200.00,32.53 203.33,33.15 206.67,33.77 210.00,34.42 213.33,34.82 216.67,35.48 220.00,36.10 223.33,36.75 226.67,37.34 230.00,37.95 233.33,38.57 236.67,39.16 240.00,39.56 243.33,40.14 246.67,40.68 250.00,41.23 253.33,41.78 256.67,42.29 260.00,42.83 263.33,43.20 266.67,43.63 270.00,44.07 273.33,44.51 276.67,44.94 280.00,45.42 283.33,45.85 286.67,46.11 290.00,46.40 293.33,46.73 296.67,47.02 300.00,47.31 303.33,47.49 306.67,47.64 310.00,47.75 313.33,47.89 316.67,47.93 320.00,48.00 320,54 0,54" fill="#ab5138" fill-opacity=".08"/>
+           <polyline points="0.00,8.00 3.33,8.00 6.67,8.00 10.00,8.00 13.33,8.00 16.67,8.00 20.00,8.00 23.33,8.00 26.67,8.00 30.00,8.00 33.33,8.00 36.67,8.00 40.00,8.00 43.33,8.00 46.67,8.00 50.00,8.00 53.33,8.25 56.67,8.62 60.00,8.98 63.33,9.38 66.67,9.93 70.00,10.48 73.33,10.88 76.67,11.49 80.00,12.08 83.33,12.70 86.67,13.28 90.00,13.68 93.33,14.11 96.67,14.41 100.00,14.88 103.33,15.42 106.67,16.08 110.00,16.52 113.33,16.95 116.67,17.61 120.00,18.01 123.33,18.66 126.67,19.32 130.00,19.87 133.33,20.41 136.67,20.99 140.00,21.61 143.33,22.01 146.67,22.63 150.00,23.29 153.33,23.94 156.67,24.60 160.00,25.25 163.33,25.91 166.67,26.34 170.00,26.96 173.33,27.62 176.67,28.27 180.00,28.89 183.33,29.55 186.67,30.17 190.00,30.60 193.33,31.26 196.67,31.88 200.00,32.53 203.33,33.15 206.67,33.77 210.00,34.42 213.33,34.82 216.67,35.48 220.00,36.10 223.33,36.75 226.67,37.34 230.00,37.95 233.33,38.57 236.67,39.16 240.00,39.56 243.33,40.14 246.67,40.68 250.00,41.23 253.33,41.78 256.67,42.29 260.00,42.83 263.33,43.20 266.67,43.63 270.00,44.07 273.33,44.51 276.67,44.94 280.00,45.42 283.33,45.85 286.67,46.11 290.00,46.40 293.33,46.73 296.67,47.02 300.00,47.31 303.33,47.49 306.67,47.64 310.00,47.75 313.33,47.89 316.67,47.93 320.00,48.00" stroke="#a24a31" stroke-width="2.1" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          </svg>
+          <figcaption>模型推算 · 约 34 米内下降 1.1 米<span>纵向放大</span></figcaption>
+        </figure>
+        <div class="downhill-actions">
+          <a href="郡园.html#stroll/gate/xueyuan/portal/downhill/day" aria-label="从校门向登仁桥下坡，日景">日景出发<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="郡园.html#stroll/gate/xueyuan/portal/downhill/night" aria-label="从校门向登仁桥下坡，雨夜">雨夜出发<svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24"><path d="M21 13.2A9.2 9.2 0 0 1 10.8 3a9.1 9.1 0 1 0 10.2 10.2Z"/></svg></a>
+        </div>
+      </section>
+      <div class="more-views">
+        <a href="郡园.html#orbit/avenue">
+          <img loading="lazy" src="assets/xueyuan/photo/xyroofs.webp" alt="">
+          <span>三维总览<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+        <a href="郡园.html#walk/xywest">
+          <img loading="lazy" src="assets/xueyuan/photo/xyalley.webp" alt="">
+          <span>360° 全景<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+        <a href="郡园.html#stroll/gate/xueyuan/dengren/night" aria-label="雨后夜景，从登仁桥向北回望校门">
+          <img loading="lazy" src="assets/xueyuan/photo/xyhome.webp" alt="">
+          <span>路口夜景<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+      </div>
+      <p class="night-tip"><svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24"><path d="M21 13.2A9.2 9.2 0 0 1 10.8 3a9.1 9.1 0 1 0 10.2 10.2Z"/></svg><span>步行时按 <kbd>N</kbd> 切换昼夜。触屏点<span>「逛学院街」</span>，选择<span>「雨后夜景」</span>或<span>「恢复白天」</span>。</span></p>
+    </div>
+  </section>
+  <section id="light" aria-labelledby="light-heading">
+      <div class="wrap light-layout">
+        <div class="light-intro">
+          <div class="kicker"><i></i>8K　/　同机位对照</div>
+          <h2 id="light-heading">昼与夜</h2>
+          <p><span>日光和雨夜采用相同构图，</span><span>每幅画面由 Cycles 独立渲染。</span></p>
+        </div>
+        <div class="light-views" role="group" aria-label="选择对照机位">
+          <a href="学院街光影.html#gate" data-day="assets/lightbox/gate_day.webp"
+            data-night="assets/lightbox/gate_night.webp" aria-controls="light-frame">
+            <b>01</b><span>登仁桥望校门</span></a><a href="学院街光影.html#west" data-day="assets/lightbox/west_day.webp"
+            data-night="assets/lightbox/west_night.webp" aria-controls="light-frame">
+            <b>02</b><span>西街老铺</span></a><a href="学院街光影.html#east" data-day="assets/lightbox/east_day.webp"
+            data-night="assets/lightbox/east_night.webp" aria-controls="light-frame">
+            <b>03</b><span>1662 转角</span></a><a href="学院街光影.html#slope" data-day="assets/lightbox/slope_day.webp"
+            data-night="assets/lightbox/slope_night.webp" aria-controls="light-frame">
+            <b>04</b><span>校门望登仁桥</span></a>
+        </div>
+        <div class="light-stage">
+          <div id="light-frame">
+            <div class="light-pictures">
+              <noscript>
+                <img loading="lazy" alt="登仁桥望校门，雨后夜色" src="assets/lightbox/gate_night.webp">
+                <img loading="lazy" alt="登仁桥望校门，日光" class="light-day" src="assets/lightbox/gate_day.webp">
+              </noscript>
+            </div>
+            <input id="light-slide" type="range" min="0" max="100" value="50" step="1"
+              aria-label="登仁桥望校门，日光画面占比" aria-describedby="light-help" disabled hidden>
+            <div class="light-blade" aria-hidden="true"></div>
+            <span class="light-grip" aria-hidden="true"><svg aria-hidden="true" class="icon i-compare" viewBox="0 0 24 24"><path d="M8.5 8 4.5 12l4 4m7-8 4 4-4 4M12 4v16"/></svg></span>
+            <span class="light-status" role="status" hidden></span>
+          </div>
+          <div class="light-caption">
+            <a id="light-day" href="学院街光影.html#gate/day">日光<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <span id="light-help">昼夜对照</span>
+            <a id="light-night" href="学院街光影.html#gate/night">雨后夜色<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+        <div class="light-action">
+          <a id="light-open" href="学院街光影.html">打开 8K 对照<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <p>7680 × 4320　·　分层浏览
+            <span>打开后用滚轮或双指放大，按 P 保存。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  <section id="frames" aria-labelledby="frames-title" class="gallery">
+    <div class="wrap">
+      <div class="gallery-head">
+        <div>
+          <div class="kicker"><i></i>三维渲染　/　4K 剧照</div>
+          <h2 id="frames-title">街景影集</h2>
+        </div>
+        <a class="view-all" href="郡园.html#gallery/xyapproach">进入郡园影集<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <p class="hint"><span>点图放大，点图名进入郡园影集。</span><span>点「走到这里」从镜头附近出发。</span></p>
+      <div class="acts" role="group" aria-label="选择一组剧照"><button id="act-0" aria-controls="chapter-0" aria-pressed="true">西口与老街</button><button id="act-1" aria-controls="chapter-1" aria-pressed="false">校门两侧</button><button id="act-2" aria-controls="chapter-2" aria-pressed="false">沿街向东</button><button id="act-3" aria-controls="chapter-3" aria-pressed="false">雨后入夜</button></div>
+      <div id="chapter-0" aria-labelledby="act-0" class="frames n5" role="group"><figure>
+              <a href="Xueyuan/01_xyapproach.webp" class="print" aria-label="放大查看登仁桥望校门的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/dengren/frame/54/day" data-action="走到这里"
+                 data-note="从登仁桥沿上坡回望长郡中学，过斑马线就到坡顶。门洞背后是院士路。">
+                <img loading="lazy" decoding="async" alt="登仁桥望校门" src="assets/xueyuan/photo/xyapproach.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyapproach" aria-label="在郡园影集中查看登仁桥望校门" title="在郡园影集中查看登仁桥望校门">
+                  <b>01</b>登仁桥望校门<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/01_xyapproach.webp" download target="_blank" rel="noopener"
+                   aria-label="另存登仁桥望校门的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/02_xyroofs.webp" class="print" aria-label="放大查看越过屋脊的 4K 原图"
+                 data-origin="郡园.html#orbit/avenue" data-action="三维总览"
+                 data-note="水箱、晾台与灰瓦屋脊之间，学院街向东延伸。屋顶设备按建筑常规补全。">
+                <img loading="lazy" decoding="async" alt="越过屋脊" src="assets/xueyuan/photo/xyroofs.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyroofs" aria-label="在郡园影集中查看越过屋脊" title="在郡园影集中查看越过屋脊">
+                  <b>02</b>越过屋脊<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/02_xyroofs.webp" download target="_blank" rel="noopener"
+                   aria-label="另存越过屋脊的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/03_xyalley.webp" class="print" aria-label="放大查看学院街西段的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/west/frame/243/day" data-action="走到这里"
+                 data-note="从学院巷一端走入学院街，货架和雨棚贴着路缘展开。">
+                <img loading="lazy" decoding="async" alt="学院街西段" src="assets/xueyuan/photo/xyalley.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyalley" aria-label="在郡园影集中查看学院街西段" title="在郡园影集中查看学院街西段">
+                  <b>03</b>学院街西段<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/03_xyalley.webp" download target="_blank" rel="noopener"
+                   aria-label="另存学院街西段的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/04_xyprint.webp" class="print" aria-label="放大查看粉店的蒸笼的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/west/frame/324/day" data-action="走到这里"
+                 data-note="镜头穿过临街的粉店窗口，停在竹蒸笼边。店内陈设为场景设计。">
+                <img loading="lazy" decoding="async" alt="粉店的蒸笼" src="assets/xueyuan/photo/xyprint.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyprint" aria-label="在郡园影集中查看粉店的蒸笼" title="在郡园影集中查看粉店的蒸笼">
+                  <b>04</b>粉店的蒸笼<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/04_xyprint.webp" download target="_blank" rel="noopener"
+                   aria-label="另存粉店的蒸笼的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/05_xywheels.webp" class="print" aria-label="放大查看街边单车的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/sanfu/frame/387/day" data-action="走到这里"
+                 data-note="路边车篮、挡泥板和一排小货架。">
+                <img loading="lazy" decoding="async" alt="街边单车" src="assets/xueyuan/photo/xywheels.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xywheels" aria-label="在郡园影集中查看街边单车" title="在郡园影集中查看街边单车">
+                  <b>05</b>街边单车<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/05_xywheels.webp" download target="_blank" rel="noopener"
+                   aria-label="另存街边单车的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure></div><div id="chapter-1" aria-labelledby="act-1" class="frames n4" role="group"><figure>
+              <a href="Xueyuan/06_xyhatch.webp" class="print" aria-label="放大查看老街铺面的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/sanfu/frame/441/day" data-action="走到这里"
+                 data-note="从西边回到校门前，沿街是小吃铺的窗口。">
+                <img loading="lazy" decoding="async" alt="老街铺面" src="assets/xueyuan/photo/xyhatch.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyhatch" aria-label="在郡园影集中查看老街铺面" title="在郡园影集中查看老街铺面">
+                  <b>06</b>老街铺面<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/06_xyhatch.webp" download target="_blank" rel="noopener"
+                   aria-label="另存老街铺面的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/07_xycorner.webp" class="print" aria-label="放大查看转过校门的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/portal/frame/522/day" data-action="走到这里"
+                 data-note="左侧是校门西柱，右侧是弧形的商场外墙。">
+                <img loading="lazy" decoding="async" alt="转过校门" src="assets/xueyuan/photo/xycorner.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xycorner" aria-label="在郡园影集中查看转过校门" title="在郡园影集中查看转过校门">
+                  <b>07</b>转过校门<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/07_xycorner.webp" download target="_blank" rel="noopener"
+                   aria-label="另存转过校门的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/08_xyred.webp" class="print" aria-label="放大查看登仁桥檐下的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/dengren/frame/621/day" data-action="走到这里"
+                 data-note="登仁桥东侧的白色雨棚下，几家小店共用一段人行道。">
+                <img loading="lazy" decoding="async" alt="登仁桥檐下" src="assets/xueyuan/photo/xyred.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyred" aria-label="在郡园影集中查看登仁桥檐下" title="在郡园影集中查看登仁桥檐下">
+                  <b>08</b>登仁桥檐下<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/08_xyred.webp" download target="_blank" rel="noopener"
+                   aria-label="另存登仁桥檐下的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/09_xysigns.webp" class="print" aria-label="放大查看一匾一檐的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/portal/frame/702/day" data-action="走到这里"
+                 data-note="从斜对面望向校门一旁的灰瓦山墙。">
+                <img loading="lazy" decoding="async" alt="一匾一檐" src="assets/xueyuan/photo/xysigns.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xysigns" aria-label="在郡园影集中查看一匾一檐" title="在郡园影集中查看一匾一檐">
+                  <b>09</b>一匾一檐<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/09_xysigns.webp" download target="_blank" rel="noopener"
+                   aria-label="另存一匾一檐的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure></div><div id="chapter-2" aria-labelledby="act-2" class="frames n5" role="group"><figure>
+              <a href="Xueyuan/10_xycurve.webp" class="print" aria-label="放大查看街口弧光的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/baihua/frame/746/day" data-action="走到这里"
+                 data-note="沿学生公寓的南立面东行，车道逐渐过渡到商业街。">
+                <img loading="lazy" decoding="async" alt="街口弧光" src="assets/xueyuan/photo/xycurve.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xycurve" aria-label="在郡园影集中查看街口弧光" title="在郡园影集中查看街口弧光">
+                  <b>10</b>街口弧光<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/10_xycurve.webp" download target="_blank" rel="noopener"
+                   aria-label="另存街口弧光的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/11_xyboard.webp" class="print" aria-label="放大查看百花村的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/baihua/frame/864/day" data-action="走到这里"
+                 data-note="靠近百花村路口，回看弧形转角。路牌位置为示意。">
+                <img loading="lazy" decoding="async" alt="百花村" src="assets/xueyuan/photo/xyboard.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyboard" aria-label="在郡园影集中查看百花村" title="在郡园影集中查看百花村">
+                  <b>11</b>百花村<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/11_xyboard.webp" download target="_blank" rel="noopener"
+                   aria-label="另存百花村的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/12_xypass.webp" class="print" aria-label="放大查看华灯初上的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/baihua/frame/945/night" data-action="走到这里"
+                 data-note="东段通廊亮灯，柱列向黄兴南路延伸。内部结构按公开轮廓推演。">
+                <img loading="lazy" decoding="async" alt="华灯初上" src="assets/xueyuan/photo/xypass.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xypass" aria-label="在郡园影集中查看华灯初上" title="在郡园影集中查看华灯初上">
+                  <b>12</b>华灯初上<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/12_xypass.webp" download target="_blank" rel="noopener"
+                   aria-label="另存华灯初上的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/13_xyarcade.webp" class="print" aria-label="放大查看灯下通廊的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/arcade/frame/1035/night" data-action="走到这里"
+                 data-note="从雨后的石板路走入灯带下。">
+                <img loading="lazy" decoding="async" alt="灯下通廊" src="assets/xueyuan/photo/xyarcade.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyarcade" aria-label="在郡园影集中查看灯下通廊" title="在郡园影集中查看灯下通廊">
+                  <b>13</b>灯下通廊<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/13_xyarcade.webp" download target="_blank" rel="noopener"
+                   aria-label="另存灯下通廊的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/14_xylotus.webp" class="print" aria-label="放大查看黄兴南路步行街的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/east/frame/1125/night" data-action="走到这里"
+                 data-note="花形街灯、树池和连廊出口。远端商铺按街区尺度补全。">
+                <img loading="lazy" decoding="async" alt="黄兴南路步行街" src="assets/xueyuan/photo/xylotus.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xylotus" aria-label="在郡园影集中查看黄兴南路步行街" title="在郡园影集中查看黄兴南路步行街">
+                  <b>14</b>黄兴南路步行街<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/14_xylotus.webp" download target="_blank" rel="noopener"
+                   aria-label="另存黄兴南路步行街的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure></div><div id="chapter-3" aria-labelledby="act-3" class="frames n3" role="group"><figure>
+              <a href="Xueyuan/15_xyafter.webp" class="print" aria-label="放大查看雨歇的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/sanfu/frame/1215/night" data-action="走到这里"
+                 data-note="从西侧旧街回望，店内的光落在薄薄的积水上。">
+                <img loading="lazy" decoding="async" alt="雨歇" src="assets/xueyuan/photo/xyafter.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyafter" aria-label="在郡园影集中查看雨歇" title="在郡园影集中查看雨歇">
+                  <b>15</b>雨歇<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/15_xyafter.webp" download target="_blank" rel="noopener"
+                   aria-label="另存雨歇的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/16_xybooth.webp" class="print" aria-label="放大查看夜市窗前的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/dengren/frame/1296/night" data-action="走到这里"
+                 data-note="从茶饮铺往南看，灯下是糖油坨坨与栗子铺。">
+                <img loading="lazy" decoding="async" alt="夜市窗前" src="assets/xueyuan/photo/xybooth.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xybooth" aria-label="在郡园影集中查看夜市窗前" title="在郡园影集中查看夜市窗前">
+                  <b>16</b>夜市窗前<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/16_xybooth.webp" download target="_blank" rel="noopener"
+                   aria-label="另存夜市窗前的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure><figure>
+              <a href="Xueyuan/17_xyhome.webp" class="print" aria-label="放大查看校门夜色的 4K 原图"
+                 data-origin="郡园.html#stroll/gate/xueyuan/dengren/frame/1386/night" data-action="走到这里"
+                 data-note="校门的暖光和蓝调天光落在同一段路面上。">
+                <img loading="lazy" decoding="async" alt="校门夜色" src="assets/xueyuan/photo/xyhome.webp">
+                <span class="enlarge" aria-hidden="true"><svg aria-hidden="true" class="icon i-loupe" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/></svg><span>放大</span></span>
+              </a>
+              <figcaption>
+                <a class="frame" href="郡园.html#gallery/xyhome" aria-label="在郡园影集中查看校门夜色" title="在郡园影集中查看校门夜色">
+                  <b>17</b>校门夜色<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <a href="Xueyuan/17_xyhome.webp" download target="_blank" rel="noopener"
+                   aria-label="另存校门夜色的 4K 原图" title="另存 4K 原图">4K 原图<svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+              </figcaption>
+            </figure></div>
+    </div>
+  </section>
+  <section class="materials" id="downloads" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="kicker"><i></i>校内漫游</div>
+          <h2 id="download-title">从校门走进郡园</h2>
+          <a href="郡园.html#gallery/xyapproach" class="watch"><svg aria-hidden="true" class="icon i-film" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg>打开街景影集</a>
+          <p class="hint">在街景影集点「走到这里」，从镜头附近继续步行。<br>按 Shift + P 保存自由步行的 4K 画面。</p>
+        </div>
+        <div class="files"><a class="file" href="郡园.html#stroll/gate"><span class="format">自由步行</span><span>穿过校门<small>沿院士路向校内走</small></span></a><a class="file" href="郡园.html#orbit/all"><span class="format">三维总览</span><span>俯瞰校园<small>旋转、缩放与定位</small></span></a><a class="file" href="郡园.html#walk/track"><span class="format">360° 全景</span><span>运动场<small>环视跑道与看台</small></span></a><a class="file" href="郡园.html#film/entry"><span class="format">短片</span><span>进门向右<small>沿台阶走到卷闸门前</small></span></a></div></div>
+      <div class="split notes" id="notes">
+        <div>
+          <div class="kicker"><i></i>资料注释</div>
+          <h2>街景如何还原</h2>
+        </div>
+        <div class="record">
+          <h3>能从照片看清的部分</h3>
+          <p>从登仁桥望向校门，左边是灰砖坡屋顶的转角茶铺，右边是宿舍和临街店面。校门前的黄色网格、白色斑马线、路牌和蓝顶路灯都能在近年的照片里找到。2026 年 8 月发布的照片中，从校门向南数，登仁桥东侧遮棚下依次可辨蜜雪冰城、茶百道和金記的招牌。店面宽度和间距按照片估算。</p>
+          <h3>校门前的下坡路</h3>
+          <p>从校门往外看，过斑马线直行通往登仁桥。校门位于坡顶，学院街东西向导览线横穿坡顶路口。根据现场描述确定下坡方向，参照近年照片中店面和路缘的透视关系估算落差。模型中，正门外的取景点到坡下约 34 米，高差约 1.1 米。两侧店面按开间调平，路沿和排水沟随坡降低。坡度和坡长均缺少现场高程测量，图中纵向已放大。</p>
+          <h3>按比例补全的部分</h3>
+          <p>路线图西段北侧的虚线框标出推定的临街住宅轮廓。这排楼房、1662 北侧朝连接道路的弧形立面和黄兴南路连廊缺少完整正面照片。楼层高度、门窗开间与棚架尺度按邻近建筑和照片比例补全。部分店招、室内陈设、车辆与照明为场景设计，店铺位置及名称以现场为准。</p>
+          <h3>距离与误差</h3>
+          <p>公开地图中标注「学院街」的道路中心线长约 146 米，东端还需经过百花村一带的连接道路和步行段才到黄兴南路。</p>
+          <p>约 248 米是模型内从学院街西口到步行街口的导览路径长度，包含东侧连接段，不含转入登仁桥回望校门的往返距离。路线沿可步行区域绕行。学校及街区缺少现场控制点、建筑测绘图和逐段实测尺寸，无法给出可靠的米数误差上限或相对误差百分比。</p>
+          <details class="references" id="references">
+      <summary>实景照片与影像来源<svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary>
+      <p>以下日期为资料发布日期。画面取自三维场景，实景照片及视频仅用于比对。</p>
+      <ol class="source-list"><li><a href="https://www.sina.cn/news/detail/5328709260936256.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-08-06</time>　新浪</span><span>登仁桥东侧 1662 沿街店铺与遮棚</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://m.voc.com.cn/xhn/news/202608/33401060.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-08-05</time>　新湖南</span><span>百花村巷的墙绘和地面细节</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://hn.rednet.cn/content/646040/91/15988936.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-06-10</time>　红网</span><span>登仁桥到学院街的路面标线与沿街遮棚</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://www.hunantoday.cn/news/xhn/202606/32864025.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-06-09</time>　新湖南</span><span>学院街路口、斑马线与校门前禁停网格</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://www.icswb.com/h/160/20260609/981650.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-06-09</time>　长沙晚报</span><span>路面和西南角建筑细部</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://hn.rednet.cn/content/646040/90/15983857.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-06-08</time>　红网</span><span>由校门向南看登仁桥西侧店铺</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://hn.rednet.cn/content/646040/99/15981058.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-06-07</time>　红网</span><span>学院街校门和路口两侧全景</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://k.sina.com.cn/article_5787187353_v158f17899020024ke4.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-06-04</time>　新浪</span><span>登仁桥向北望长郡中学正门</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://www.icswb.com/h/168/20260521/978849.html" target="_blank" rel="noopener"><span class="source-by"><time>2026-05-21</time>　长沙晚报</span><span>学院街 63 号与 65 号</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://www.icswb.com/h/105443/20250608/930621.html" target="_blank" rel="noopener"><span class="source-by"><time>2025-06-08</time>　长沙晚报</span><span>登仁桥南段街墙及屋顶</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://sxdsb.voc.com.cn/content/28941287" target="_blank" rel="noopener"><span class="source-by"><time>2025-04-25</time>　三湘都市报</span><span>黄兴南路步行街的铺地、店招与路灯</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://mp.weixin.qq.com/s?__biz=MzA3NTQ0NDIzOA==&amp;mid=2650417124&amp;idx=1&amp;sn=ca20de8365355d5eb433d622902625c3&amp;chksm=877efe85b00977936a127852307b65c862e2d4a0add6dd9234f229ca55d10e03646a1747070e" target="_blank" rel="noopener"><span class="source-by"><time>2024-10-27</time>　长郡中学</span><span>从校园正门向外的对景</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://www.hunantoday.cn/news/xhn/202410/20902057.html" target="_blank" rel="noopener"><span class="source-by"><time>2024-10-26</time>　新湖南</span><span>校庆时的正门与宿舍街侧轮廓</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://you.ctrip.com/travels/changsha148/4136626.html" target="_blank" rel="noopener"><span class="source-by"><time>2024-06-15</time>　携程游记</span><span>金記与运栋天马牛肉饼门面</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://cs.rednet.cn/content/646840/99/13983007.html" target="_blank" rel="noopener"><span class="source-by"><time>2024-06-07</time>　红网</span><span>宿舍外侧学院街底商</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li><li><a href="https://you.ctrip.com/travels/Changsha148/4126857.html" target="_blank" rel="noopener"><span class="source-by"><time>2024-05-03</time>　携程游记</span><span>南门口夜间灯箱和店招</span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li></ol>
+      <h3>道路与建筑轮廓</h3>
+      <div class="source-ways"><a href="https://www.openstreetmap.org/way/184960644" target="_blank" rel="noopener">学院街<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/467256654" target="_blank" rel="noopener">校门至百花村<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/1527815404" target="_blank" rel="noopener">东段步行通道<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/184960667" target="_blank" rel="noopener">学院巷<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/1505325635" target="_blank" rel="noopener">三府坪<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/184960654" target="_blank" rel="noopener">院士路<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/467256655" target="_blank" rel="noopener">登仁桥西侧<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/1527815406" target="_blank" rel="noopener">登仁桥东侧<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/467256656" target="_blank" rel="noopener">百花村<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/467250128" target="_blank" rel="noopener">新学生公寓<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/way/1527815394" target="_blank" rel="noopener">黄兴南路步行商业街B区<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/relation/20954648" target="_blank" rel="noopener">黄兴南路步行商业街A区<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.openstreetmap.org/relation/20954649" target="_blank" rel="noopener">1662主题购物中心<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      <p>仅选用 2024 年起编辑的道路、节点与建筑记录。缺失的节点用相邻两点连线补齐。</p>
+    </details>
+          <a href="Sources.html" class="sources">郡园全部资料与授权<svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <footer>
+        <a href="郡园.html">郡园　/　长沙市长郡中学</a>
+        <a href="#top">回到页首<svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+      </footer>
+    </div>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="view-name" aria-describedby="view-help">
+      <div class="view-head">
+        <h2 id="view-name" aria-live="polite" aria-atomic="true">
+          <span id="view-count"></span><span id="view-title"></span>
+        </h2>
+        <a id="view-origin"><span></span><svg aria-hidden="true" class="icon i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a id="view-save" download target="_blank" rel="noopener" aria-label="下载 4K 原图" title="下载 4K 原图"><svg aria-hidden="true" class="icon i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载原图</span></a>
+        <button id="view-close" autofocus aria-label="关闭看图器" title="关闭 (Esc)"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div id="view-stage">
+        <div id="view-image"></div>
+        <p id="view-note"></p>
+        <div id="view-loading" role="status" hidden>
+          <span></span><button id="view-retry" hidden>重试</button>
+        </div>
+      </div>
+      <div class="view-controls">
+        <button id="view-left" aria-label="上一张" title="上一张 (←)"><svg aria-hidden="true" class="icon i-previous" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="view-scale" role="group" aria-label="图片缩放">
+          <button id="view-out" aria-label="缩小" title="缩小 (−)"><svg aria-hidden="true" class="icon i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+          <output id="view-ratio" aria-live="off" aria-label="原图像素显示比例"></output>
+          <button id="view-in" aria-label="放大" title="放大 (+)"><svg aria-hidden="true" class="icon i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+          <button id="view-native" aria-label="按原图像素显示" title="按原图像素显示 (1)">1:1</button>
+          <button id="view-fit" aria-label="适应窗口" title="适应窗口 (0)"><svg aria-hidden="true" class="icon i-open" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span>适屏</span></button>
+        </div>
+        <button id="view-right" aria-label="下一张" title="下一张 (→)"><svg aria-hidden="true" class="icon i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p id="view-help" hidden>左右方向键切图。双击、滚轮或双指缩放，拖动或按 Shift 加方向键平移。按 1 查看原始像素，按 0 适应窗口，按 Esc 关闭。</p>
+    </dialog>
+<script>
+(() => {
+  'use strict';
+  const root=document.documentElement;
+  const nav=document.getElementById('nav');
+  const toggle=document.querySelector('.nav-toggle');
+  const menu=open=>toggle.setAttribute('aria-expanded',String(open));
+  toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
+  document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)});
+  document.addEventListener('focusin',e=>{if(!toggle.contains(e.target)&&!nav.contains(e.target))menu(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){
+      menu(false);toggle.focus();
+    }
+  });
+  function switcher(controls,items,backdrop=false){
+    const keys=[...document.querySelectorAll(controls)];
+    const panes=[...document.querySelectorAll(items)];
+    const choose=i=>{
+      keys.forEach((key,k)=>{
+        const on=i===k;
+        key.setAttribute('aria-pressed',String(on));
+        const pane=panes[k];
+        if(backdrop){
+          pane.classList.toggle('selected',on);
+          pane.setAttribute('aria-hidden',String(!on));
+        } else pane.hidden=!on;
+      });
+    };
+    keys.forEach((key,i)=>{
+      key.addEventListener('click',()=>choose(i));
+      key.addEventListener('keydown',e=>{
+        if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+        e.preventDefault();
+        const j=(i+(e.key==='ArrowRight'?1:-1)+keys.length)%keys.length;
+        choose(j);keys[j].focus();
+      });
+    });
+    choose(0);
+  }
+  switcher('.poster-choice','.shot',true);
+  switcher('.acts button','.frames');
+  function lightbox(){
+    const dialog=document.getElementById('viewer');
+    if(!dialog.showModal)return;
+    const cards=[...document.querySelectorAll('#frames .print')];
+    const el=key=>document.getElementById('view-'+key);
+    const stage=el('stage'),layer=el('image'),loading=el('loading');
+    const points=new Map();
+    const zero={x:0,y:0};
+    const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
+    const pad=i=>String(i).padStart(2,'0');
+    let index=0,opener=null,request=null,delay=0;
+    let origin=null,tap=null,lastTouch=-Infinity;
+    let width=0,height=0,iw=3840,ih=2160,ratio=1,fit=1,pixel=1,x=0,y=0;
+    // Chromium treats file documents as separate origins and can ignore download.
+    // The fallback opens the WebP separately, leaving the filmstrip in place.
+    if(location.protocol==='file:'){
+      const label='查看 4K 原图，右键另存或长按保存';
+      el('save').querySelector('span').textContent='原图另存';
+      el('save').setAttribute('aria-label',label);
+      el('save').title=label;
+      document.querySelectorAll('#frames a[download]').forEach(link=>{link.title=label});
+    }
+
+    // Coordinates are CSS pixels from the centre of the viewing area.
+    // One source pixel maps to one physical screen pixel at the 1:1 setting.
+    function draw(){
+      const w=iw*ratio,h=ih*ratio;
+      const limitX=Math.max(0,(w-width)/2),limitY=Math.max(0,(h-height)/2);
+      x=clamp(x,-limitX,limitX);y=clamp(y,-limitY,limitY);
+      const native=Math.abs(ratio-pixel)<.00001;
+      const fitted=ratio<=fit+.00001;
+      const position=v=>native?Math.round(v/pixel)*pixel:v;
+      const left=position((width-w)/2+x),top=position((height-h)/2+y);
+      layer.style.transform='translate('+left+'px,'+top+'px) scale('+ratio+')';
+      stage.classList.toggle('zoomed',!fitted);
+      el('ratio').textContent=Math.round(ratio/pixel*100)+'%';
+      el('native').setAttribute('aria-pressed',String(native));
+      el('fit').setAttribute('aria-pressed',String(fitted));
+      el('in').setAttribute('aria-disabled',String(ratio>=4*pixel-.00001));
+      el('out').setAttribute('aria-disabled',String(fitted));
+      // A portrait screen has room for a caption outside a landscape still.
+      const note=el('note');
+      note.hidden=!fitted||top<110;
+      dialog.classList.toggle('letterbox',!note.hidden);
+      if(!note.hidden){
+        note.style.setProperty('--image-end',(top+h)+'px');
+        dialog.style.setProperty('--title-at',(stage.offsetTop+top-25)+'px');
+      }
+    }
+    function resize(reset=false){
+      if(!dialog.open)return;
+      const fitted=reset||ratio<=fit+.00001;
+      const previous=ratio;
+      width=stage.clientWidth;height=stage.clientHeight;
+      if(!width||!height)return;
+      const dpr=window.devicePixelRatio||1;
+      const physicalZoom=ratio/pixel;
+      pixel=1/dpr;
+      fit=Math.min(width/iw,height/ih,pixel);
+      ratio=fitted?fit:clamp(physicalZoom*pixel,fit,4*pixel);
+      x=fitted?0:x*ratio/previous;y=fitted?0:y*ratio/previous;
+      draw();
+    }
+    function scaleTo(next,from=zero,to=from){
+      const value=clamp(next,fit,4*pixel),k=value/ratio;
+      x=to.x+(x-from.x)*k;y=to.y+(y-from.y)*k;
+      ratio=value;
+      draw();
+    }
+    function toggleZoom(p){
+      scaleTo(ratio<=fit+.00001?Math.max(pixel,2*fit):fit,p);
+    }
+    function sizeImage(w,h){
+      iw=w;ih=h;
+      layer.style.width=w+'px';layer.style.height=h+'px';
+      resize(true);
+    }
+    function clearRequest(){
+      clearTimeout(delay);
+      if(request)request.removeAttribute('src');
+      request=null;
+      loading.hidden=true;
+    }
+    function loadPrint(card){
+      clearRequest();
+      const full=new Image();
+      request=full;
+      full.alt=el('title').textContent;
+      full.draggable=false;full.decoding='async';
+      el('retry').hidden=true;
+      loading.querySelector('span').textContent='正在载入 4K 原图';
+      delay=setTimeout(()=>{loading.hidden=false},200);
+      const original=card.getAttribute('href');
+      el('save').setAttribute('href',original);
+      full.src=original;
+      full.decode().then(()=>{
+        if(request!==full||!dialog.open)return;
+        clearTimeout(delay);request=null;
+        layer.replaceChildren(full);
+        if(iw!==full.naturalWidth||ih!==full.naturalHeight)sizeImage(full.naturalWidth,full.naturalHeight);
+        loading.hidden=true;
+      }).catch(()=>{
+        if(request!==full||!dialog.open)return;
+        clearTimeout(delay);request=null;
+        const preview=layer.firstElementChild;
+        if(preview.naturalWidth)sizeImage(preview.naturalWidth,preview.naturalHeight);
+        loading.querySelector('span').textContent='原图未能载入';
+        el('retry').hidden=false;loading.hidden=false;
+      });
+    }
+    function show(i){
+      index=(i+cards.length)%cards.length;
+      const card=cards[index],thumb=card.querySelector('img');
+      const preview=new Image();
+      preview.alt=thumb.alt;preview.src=thumb.currentSrc||thumb.src;
+      preview.draggable=false;
+      points.clear();tap=origin=null;
+      stage.classList.remove('dragging');
+      el('title').textContent=thumb.alt;
+      el('count').textContent=pad(index+1)+' / '+pad(cards.length);
+      el('note').textContent=card.dataset.note;
+      el('origin').setAttribute('href',card.dataset.origin);
+      el('origin').querySelector('span').textContent=card.dataset.action;
+      layer.replaceChildren(preview);
+      sizeImage(3840,2160);
+      loadPrint(card);
+    }
+    cards.forEach((card,i)=>{
+      card.setAttribute('aria-haspopup','dialog');
+      card.setAttribute('aria-controls',dialog.id);
+      card.addEventListener('click',e=>{
+        if(e.button||e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return;
+        e.preventDefault();
+        opener=card;
+        root.classList.add('viewing');
+        dialog.showModal();
+        show(i);
+        el('close').focus({preventScroll:true});
+      });
+    });
+    dialog.addEventListener('close',()=>{
+      if(dialog.open)return;
+      clearRequest();points.clear();
+      layer.replaceChildren();
+      root.classList.remove('viewing');
+      opener?.focus({preventScroll:true});opener=null;
+    });
+    el('close').onclick=()=>dialog.close();
+    el('retry').onclick=()=>{el('close').focus();loadPrint(cards[index])};
+    el('left').onclick=()=>show(index-1);
+    el('right').onclick=()=>show(index+1);
+    el('native').onclick=()=>scaleTo(pixel);
+    el('fit').onclick=()=>scaleTo(fit);
+    el('out').onclick=()=>scaleTo(ratio/1.5);
+    el('in').onclick=()=>scaleTo(ratio*1.5);
+    dialog.addEventListener('keydown',e=>{
+      if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
+      if(e.key==='Tab'){
+        const active=[...dialog.querySelectorAll('button,a[href]')].filter(b=>b.getClientRects().length);
+        const first=active[0],last=active[active.length-1];
+        if(document.activeElement===(e.shiftKey?first:last)){
+          e.preventDefault();(e.shiftKey?last:first).focus();
+        }
+        return;
+      }
+      if(e.key==='Escape'){e.preventDefault();dialog.close();return}
+      if(e.shiftKey&&e.key.startsWith('Arrow')){
+        e.preventDefault();
+        if(e.key==='ArrowLeft')x+=width/5;
+        if(e.key==='ArrowRight')x-=width/5;
+        if(e.key==='ArrowUp')y+=height/5;
+        if(e.key==='ArrowDown')y-=height/5;
+        draw();return;
+      }
+      switch(e.key){
+        case 'ArrowLeft':show(index-1);break;
+        case 'ArrowRight':show(index+1);break;
+        case 'Home':show(0);break;
+        case 'End':show(cards.length-1);break;
+        case '=':case '+':scaleTo(ratio*1.5);break;
+        case '-':scaleTo(ratio/1.5);break;
+        case '0':scaleTo(fit);break;
+        case '1':scaleTo(pixel);break;
+        default:return;
+      }
+      e.preventDefault();
+    });
+    // Preserve the scene point under the pointer or the moving two-finger centre.
+    function relative(e){
+      const box=stage.getBoundingClientRect();
+      return {x:e.clientX-box.left-box.width/2,y:e.clientY-box.top-box.height/2};
+    }
+    const centre=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+    const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    stage.addEventListener('wheel',e=>{
+      if(loading.contains(e.target))return;
+      e.preventDefault();
+      const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?height:1);
+      scaleTo(ratio*Math.exp(-clamp(delta,-500,500)*.002),relative(e));
+    },{passive:false});
+    stage.addEventListener('dblclick',e=>{
+      if(!loading.contains(e.target)&&performance.now()-lastTouch>500)toggleZoom(relative(e));
+    });
+    stage.addEventListener('pointerdown',e=>{
+      if(e.button!==0||loading.contains(e.target)||points.size>=2)return;
+      const p=relative(e);
+      stage.setPointerCapture(e.pointerId);
+      if(!points.size)origin={...p,at:performance.now(),fitted:ratio<=fit+.00001};
+      else origin=tap=null;
+      points.set(e.pointerId,p);
+      if(ratio>fit+.00001)stage.classList.add('dragging');
+    });
+    stage.addEventListener('pointermove',e=>{
+      if(!points.has(e.pointerId))return;
+      const [a,b]=points.values(),next=relative(e);
+      points.set(e.pointerId,next);
+      if(b){
+        const [c,d]=points.values();
+        scaleTo(ratio*dist(c,d)/Math.max(1,dist(a,b)),centre(a,b),centre(c,d));
+      }else scaleTo(ratio,a,next);
+    });
+    function release(e){
+      if(!points.delete(e.pointerId))return;
+      if(points.size)return;
+      stage.classList.remove('dragging');
+      const start=origin;
+      origin=null;
+      if(e.pointerType!=='touch')return;
+      lastTouch=performance.now();
+      if(!start||e.type!=='pointerup'){tap=null;return}
+      const end=relative(e),dx=end.x-start.x,dy=end.y-start.y;
+      if(start.fitted&&Math.abs(dx)>Math.max(36,width*.12)&&Math.abs(dx)>1.8*Math.abs(dy)){
+        show(index+(dx<0?1:-1));return;
+      }
+      if(dist(start,end)>10||lastTouch-start.at>320){tap=null;return}
+      if(tap&&lastTouch-tap.at<330&&dist(tap,end)<28){toggleZoom(end);tap=null}
+      else tap={...end,at:lastTouch};
+    }
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(type,release);
+    // Chromium sometimes suppresses the first click immediately after a pinch.
+    // Commit a real tap on a control once, only when it ends inside that control.
+    dialog.addEventListener('touchend',e=>{
+      if(!e.cancelable||e.touches.length||e.changedTouches.length!==1||performance.now()-lastTouch>500)return;
+      const button=e.target.closest('button,a');
+      if(!button)return;
+      const touch=e.changedTouches[0];
+      if(!button.contains(document.elementFromPoint(touch.clientX,touch.clientY)))return;
+      e.preventDefault();button.click();
+    },{passive:false});
+    window.addEventListener('resize',()=>resize());
+    if(window.ResizeObserver)new ResizeObserver(()=>resize()).observe(stage);
+  }
+  lightbox();
+  root.classList.add('js');
+})();
+
+(() => {
+  'use strict';
+  const el=name=>document.getElementById('light-'+name);
+  const frame=el('frame'),range=el('slide'),open=el('open');
+  const keys=[...document.querySelectorAll('.light-views a')];
+  const stack=frame.querySelector('.light-pictures'),status=frame.querySelector('.light-status');
+  let observer=null,pending=null,loaded=null;
+  function split(value){
+    value=Math.min(100,Math.max(0,value));
+    range.value=String(value);
+    frame.style.setProperty('--light-edge',value+'%');
+    range.setAttribute('aria-valuetext','日光 '+value+'%，雨后夜色 '+(100-value)+'%');
+  }
+  // A native range jumps on touch-down, before vertical scrolling takes over.
+  // Keep its initial value until the user makes a horizontal drag or finishes a tap.
+  let finger=null;
+  range.addEventListener('pointerdown',e=>{
+    if(e.isPrimary&&e.pointerType==='touch')
+      finger={id:e.pointerId,x:e.clientX,y:e.clientY,start:range.valueAsNumber};
+  });
+  range.addEventListener('pointermove',e=>{
+    if(e.pointerId!==finger?.id)return;
+    const dx=Math.abs(e.clientX-finger.x);
+    if(dx>6&&dx>Math.abs(e.clientY-finger.y))finger=null;
+  });
+  range.addEventListener('pointercancel',()=>finger=null);
+  range.addEventListener('pointerup',e=>{
+    if(e.pointerId!==finger?.id)return;
+    const box=frame.getBoundingClientRect();
+    if(Math.abs(e.clientY-finger.y)<7)split(Math.round(100*(e.clientX-box.left)/box.width));
+    finger=null;
+  });
+  range.addEventListener('input',()=>split(finger?finger.start:range.valueAsNumber));
+  range.addEventListener('dblclick',()=>split(50));
+  range.addEventListener('keydown',e=>{
+    if(e.key==='0'||e.key==='Escape'){e.preventDefault();split(50)}
+  });
+  function select(key){
+    observer?.disconnect();
+    finger=null;
+    const url=key.getAttribute('href');
+    const name=key.querySelector('span').textContent;
+    keys.forEach(k=>k.setAttribute('aria-pressed',String(k===key)));
+    open.setAttribute('href',url);
+    open.setAttribute('aria-label','打开'+name+'的 8K 昼夜对照');
+    for(const phase of ['day','night'])el(phase).setAttribute('href',url+'/'+phase);
+    range.setAttribute('aria-label',name+'，日光画面占比');
+    split(50);
+    if(loaded===key)return;
+    loaded=null;
+    if(pending)pending.forEach(img=>img.removeAttribute('src'));
+    // Commit both frames together. An older decode cannot change a newer selection.
+    const pair=['night','day'].map(phase=>{
+      const pic=new Image();
+      pic.decoding='async';
+      pic.draggable=false;
+      pic.alt=name+'，'+(phase==='day'?'日光':'雨后夜色');
+      pic.className='light-'+phase;
+      pic.src=key.dataset[phase];
+      return pic;
+    });
+    pending=pair;
+    range.disabled=true;
+    stack.replaceChildren();
+    status.textContent='正在载入对照画面';
+    status.hidden=false;
+    Promise.all(pair.map(pic=>pic.decode())).then(()=>{
+      if(pending!==pair)return;
+      stack.replaceChildren(...pair);
+      status.hidden=true;
+      loaded=key;pending=null;
+      range.disabled=false;
+      range.hidden=false;
+    }).catch(()=>{
+      if(pending!==pair)return;
+      pending=null;
+      status.textContent='预览未载入，请再选一次机位。';
+    });
+  }
+  el('help').textContent='拖动中线预览';
+  keys.forEach((key,i)=>{
+    key.setAttribute('role','button');
+    key.setAttribute('aria-pressed',String(i===0));
+    key.addEventListener('click',e=>{
+      if(e.button||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+      e.preventDefault();
+      select(key);
+    });
+    key.addEventListener('keydown',e=>{
+      if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+      if(e.key===' '){e.preventDefault();select(key);return}
+      const direction={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+      if(!direction)return;
+      e.preventDefault();
+      const next=keys[(i+direction+keys.length)%keys.length];
+      next.focus();select(next);
+    });
+  });
+  if(window.IntersectionObserver){
+    observer=new IntersectionObserver(rows=>{
+      if(!pending&&!loaded&&rows.some(row=>row.isIntersecting))select(keys[0]);
+    },{rootMargin:'180px 0px'});
+    observer.observe(frame);
+  }else select(keys[0]);
+})();
+</script>
+</body></html>
