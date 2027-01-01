@@ -1,0 +1,15 @@
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/docs/
+*.blend*
+*.glb
+*.gltf
+*.zip
+*.psd
+*.log
+*.bak
+.env*
+Thumbs.db
+.DS_Store

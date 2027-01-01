@@ -1,0 +1,11 @@
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+The map-derived data in site.json, skyline.json, district25.json, riverside.json and bank25.json is available under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The original location data was selected from an OpenStreetMap map extract and Mapcarta / OpenStreetMap building records.
+Selection, clipping, coordinate projection, simplification, rounding and rotation are the changes. Additional scale references for the two distant towers can be found in Sources.html.
+Local coordinates in metres. WGS 84 azimuthal equidistant, centre at longitude 112.96935, latitude 28.18981.
+The projected X/Y plane was rotated counterclockwise by 9 degrees to align with the plan, then rounded at different precision levels per layer.
+The numeric precision of the files does not imply survey accuracy. Buildings without recorded heights, the far ends of the river banks and distant silhouettes are interpreted scenery.
+The selected way, building and relation data in xueyuan/survey.json are also provided under ODbL 1.0. The street guide and walkable surfaces represent the reconstructed model. The individual edit dates, source links and local coordinates are included in the data file.
