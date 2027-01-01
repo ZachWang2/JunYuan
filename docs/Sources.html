@@ -187,10 +187,35 @@
 @media(max-width:780px){.grid,.cover{grid-template-columns:1fr;gap:25px}.cuts{grid-template-columns:repeat(3,1fr)}.file{grid-template-columns:1fr;gap:4px}section{padding:34px 0}body{font-size:14px}header{height:53vh;min-height:300px}header p{font-size:12px;letter-spacing:.11em}}
 @media(max-width:530px){.cuts{grid-template-columns:repeat(2,1fr)}.note{font-size:12px}nav{gap:8px 16px}footer a{float:none;display:block;margin-top:8px}}
 @media print{header{color:#152421;background:none;min-height:unset;height:auto}header div{margin-block:20px}header a,nav{display:none}body{background:white}.file,article,.cut{break-inside:avoid}}
+#shopfronts{scroll-margin-top:16px}
+#shopfronts h2{margin-bottom:13px}
+#shopfronts .guideIntro{max-width:54em}
+.shopGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:37px 34px;margin:27px 0}
+.shopGrid article{min-width:0;display:flex;flex-direction:column;break-inside:avoid}
+.shopGrid h3{margin:14px 0 6px;line-height:1.55;font-size:clamp(19px,2vw,23px);letter-spacing:.035em}
+.shopGrid h3 small{font:italic 16px Georgia,serif;color:#826345;margin-right:10px;vertical-align:2px}
+.shopGrid p{font-size:14px;line-height:1.85;margin:0 0 7px}
+.shopGrid .limits{color:#626757;font-size:13px}
+.shopScene{display:block;position:relative;background:#162722;color:#fff;text-decoration:none;border-radius:4px;overflow:hidden;isolation:isolate}
+.shopScene img{display:block;width:100%;height:auto;aspect-ratio:5/3}
+.shopScene:after{content:'';position:absolute;inset:47% 0 0;background:linear-gradient(transparent,#081c22a3);pointer-events:none}
+.shopScene span{position:absolute;z-index:1;bottom:13px;left:16px;font-size:13px;display:flex;align-items:center;gap:10px;letter-spacing:.06em;line-height:1.25;text-shadow:0 1px 3px #081c22}
+.shopScene span:after{content:'→';font:19px Georgia,serif}
+.shopScene:focus-visible,.shopGrid a:focus-visible{outline:3px solid #b96b34;outline-offset:4px}
+@media(hover:hover){.shopScene:hover span{color:#fde5aa}.shopScene:hover img{filter:brightness(1.075)}}
+.shopRefs{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 15px;padding-top:8px;font-size:13px}
+.shopRefs span{color:#6c664f}
+.shopLinks{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+.shopNight{font-size:14px}
+.shopGrid a,.shopLinks a{text-underline-offset:4px}
+#shopfronts .shopNote{color:#565f53;font-size:13px;margin:18px 0 0;line-height:1.85}
+@media(max-width:720px){.shopGrid{grid-template-columns:minmax(0,1fr);gap:31px}.shopGrid h3{margin-top:13px}.shopRefs{gap:6px 12px}}
+@media(max-width:345px){.shopRefs span{width:100%}}
+
 </style></head><body>
 <header><div><a href="郡园.html">← 返回校园漫游</a><h1>郡园</h1><p>长沙市长郡中学　·　南门口本部　/　制作与资料</p></div></header>
 <main>
-<nav><a href="#scope">复原范围</a><a href="#academy">学院街</a><a href="#first-floor">首层路线</a><a href="#accuracy">依据与误差</a><a href="#facade-2026">实景机位</a><a href="#riverside">湘江鸟瞰</a><a href="#use">打开作品</a><a href="#edit">建模说明</a><a href="#cuts">镜头表</a><a href="#refs">图文资料</a><a href="#license">素材与授权</a></nav>
+<nav><a href="#scope">复原范围</a><a href="#academy">学院街</a><a href="#shopfronts">店铺实景对照</a><a href="#first-floor">首层路线</a><a href="#accuracy">依据与误差</a><a href="#facade-2026">实景机位</a><a href="#riverside">湘江鸟瞰</a><a href="#use">打开作品</a><a href="#edit">建模说明</a><a href="#cuts">镜头表</a><a href="#refs">图文资料</a><a href="#license">素材与授权</a></nav>
 <section id="scope" class="cover"><div><span class="eyebrow">01　学院街 24 号</span><h2>从正门走到蓝跑道</h2>
 <p>进入正门，沿院士路穿过樟树的阴影，西侧是教学楼，东侧是学生公寓和综合楼。走到基石前，向西可进觉园和澄池，向北可到田径场。学校的几处庭院在正俯视图上看得最清楚。</p>
 <p>本版采用 2024 年起的校园影像和图文资料，以校方开放日示意图和公开地图确定相对位置，再核对校门、建筑立面、题字、池岸、体育设施与远景。场景采用米制，制作时按校园主轴旋正。俯视图的地理北向在画面正上方偏左约 9°。</p>
@@ -203,6 +228,57 @@
  <p>影片、静帧与全景共用 Blender 工程。店铺挂画和菜单采用为模型绘制的插画，蒸笼、金属器物与门窗都有独立几何细节。网页精细模式、影片与静帧的渲染方式各有不同，叶片、局部轮廓、材质和反射存在差异。</p>
  <p class="note">沿街店面、连廊、屋顶设备和夜景照明含推定。<a href="学院街.html#notes">查阅实景依据与误差说明</a>，或查看按 ODbL 1.0 提供的<a href="assets/xueyuan/survey.json">街区地图数据</a>。</p></div>
  <a href="学院街.html"><img src="assets/xueyuan/photo/xyhome.webp" alt="从登仁桥看校门的夜景，点此打开学院街导览"></a></section>
+<section id="shopfronts" aria-labelledby="shops-title">
+ <span class="eyebrow">学院街　/　实景对照</span>
+ <h2 id="shops-title">校门口的六处街景</h2>
+ <p class="guideIntro">从校门出发，过斑马线直走就是通往登仁桥的下坡路。选一张网页截图，走到沿街店铺门前。每张图下都附有实景出处，日期为原文发布日期。</p>
+ <div class="shopGrid">
+ <article>
+  <a class="shopScene" href="郡园.html#stroll/gate/xueyuan/portal/shops/gable/day" aria-label="从茶颜悦色 · 古德墨柠开始自由步行"><img src="assets/xueyuan/shops/gable.webp" loading="lazy" decoding="async" width="1280" height="768" alt="茶颜悦色 · 古德墨柠的三维日景"><span>从这里步行</span></a>
+  <h3><small>01</small>灰瓦屋檐下的两家茶铺</h3>
+  <p>茶颜悦色与古德墨柠共用一面灰砖山墙。可见楼上的八角灯箱、浅色圆角灯箱、栏杆，以及沿街转过去的浅色招牌。</p>
+  <p class="limits">侧窗的茶罐、海报和灯带按门窗比例补全。</p>
+  <div class="shopRefs"><span>实景</span><a href="https://hn.rednet.cn/content/646040/99/15981058.html" target="_blank" rel="noopener noreferrer">红网 · 2026.06.07</a><a href="https://www.hunantoday.cn/news/xhn/202606/32864025.html" target="_blank" rel="noopener noreferrer">新湖南 · 2026.06.09</a><a class="shopNight" href="郡园.html#stroll/gate/xueyuan/portal/shops/gable/night" aria-label="查看茶颜悦色 · 古德墨柠雨夜效果">看夜景</a></div>
+ </article>
+ <article>
+  <a class="shopScene" href="郡园.html#stroll/gate/xueyuan/dengren/shops/market/day" aria-label="从1662 购物中心开始自由步行"><img src="assets/xueyuan/shops/market.webp" loading="lazy" decoding="async" width="1280" height="768" alt="1662 购物中心的三维日景"><span>从这里步行</span></a>
+  <h3><small>02</small>1662 购物中心的檐下</h3>
+  <p>从校门向下坡走，东侧依次可辨蜜雪冰城、茶百道、金記和龙李梅友友菓子。头顶是透光方格棚，外侧接布篷。</p>
+  <p class="limits">棚架跨度和曲度按透视推算，糕点柜的层数和包装为补绘。</p>
+  <div class="shopRefs"><span>实景</span><a href="https://www.sina.cn/news/detail/5328709260936256.html" target="_blank" rel="noopener noreferrer">新浪 · 2026.08.06</a><a href="https://hn.rednet.cn/content/646040/91/15988936.html" target="_blank" rel="noopener noreferrer">红网 · 2026.06.10</a><a class="shopNight" href="郡园.html#stroll/gate/xueyuan/dengren/shops/market/night" aria-label="查看1662 购物中心雨夜效果">看夜景</a></div>
+ </article>
+ <article>
+  <a class="shopScene" href="郡园.html#stroll/gate/xueyuan/dengren/shops/peach/day" aria-label="从阳记紫苏桃子开始自由步行"><img src="assets/xueyuan/shops/peach.webp" loading="lazy" decoding="async" width="1280" height="768" alt="阳记紫苏桃子的三维日景"><span>从这里步行</span></a>
+  <h3><small>03</small>从阳记往校门看</h3>
+  <p>沿坡往上看，阳记紫苏桃子的白底红字、蜜雪冰城的红色挑牌和芙蓉兴盛的双面灯箱连成一排。招牌上方是黑框窗和深色百叶。</p>
+  <p class="limits">水果切片、冷柜陈列和隔壁饮品台按同类柜台补全。</p>
+  <div class="shopRefs"><span>实景</span><a href="https://hn.rednet.cn/content/646040/91/15988938.html" target="_blank" rel="noopener noreferrer">红网 · 2026.06.10</a><a href="https://hn.rednet.cn/content/646040/90/15983857.html" target="_blank" rel="noopener noreferrer">红网 · 2026.06.08</a><a class="shopNight" href="郡园.html#stroll/gate/xueyuan/dengren/shops/peach/night" aria-label="查看阳记紫苏桃子雨夜效果">看夜景</a></div>
+ </article>
+ <article>
+  <a class="shopScene" href="郡园.html#stroll/gate/xueyuan/dengren/shops/jinji/day" aria-label="从金記糖油坨坨开始自由步行"><img src="assets/xueyuan/shops/jinji.webp" loading="lazy" decoding="async" width="1280" height="768" alt="金記糖油坨坨的三维日景"><span>从这里步行</span></a>
+  <h3><small>04</small>金記的出餐窗口</h3>
+  <p>金字与白字分列在红底店招上。卷闸门停在档口上方，灯泡下是不锈钢台面。左手边立着充电柜，右边留有窄通道。</p>
+  <p class="limits">锅具、竹签和风扇按照片中的相对大小摆放，后场深度为估算。</p>
+  <div class="shopRefs"><span>实景</span><a href="https://you.ctrip.com/travels/changsha148/4136626.html" target="_blank" rel="noopener noreferrer">携程 · 2024.06.15</a><a href="https://www.sina.cn/news/detail/5363123725799295.html" target="_blank" rel="noopener noreferrer">新浪 · 2026.11.08</a><a class="shopNight" href="郡园.html#stroll/gate/xueyuan/dengren/shops/jinji/night" aria-label="查看金記糖油坨坨雨夜效果">看夜景</a></div>
+ </article>
+ <article>
+  <a class="shopScene" href="郡园.html#stroll/gate/xueyuan/sanfu/shops/tianma/day" aria-label="从天馬牛肉餅开始自由步行"><img src="assets/xueyuan/shops/tianma.webp" loading="lazy" decoding="async" width="1280" height="768" alt="天馬牛肉餅的三维日景"><span>从这里步行</span></a>
+  <h3><small>05</small>天馬牛肉餅的门前两级台阶</h3>
+  <p>横招的中英文字在同一块红底上。沿绿白菱格砖往里看，右侧依次可见立式灯箱、空调外机和充电柜。</p>
+  <p class="limits">台阶高度取自模型地面，柜台深处的厨具和背墙陈设为推定。</p>
+  <div class="shopRefs"><span>实景</span><a href="https://you.ctrip.com/travels/changsha148/4136626.html" target="_blank" rel="noopener noreferrer">携程 · 2024.06.15</a><a href="https://you.ctrip.com/travels/Changsha148/4126857.html" target="_blank" rel="noopener noreferrer">携程 · 2024.05.03</a><a class="shopNight" href="郡园.html#stroll/gate/xueyuan/sanfu/shops/tianma/night" aria-label="查看天馬牛肉餅雨夜效果">看夜景</a></div>
+ </article>
+ <article>
+  <a class="shopScene" href="郡园.html#stroll/gate/xueyuan/baihua/shops/lane/day" aria-label="从宿舍临街铺面开始自由步行"><img src="assets/xueyuan/shops/lane.webp" loading="lazy" decoding="async" width="1280" height="768" alt="宿舍临街铺面的三维日景"><span>从这里步行</span></a>
+  <h3><small>06</small>宿舍楼朝街的一面</h3>
+  <p>从校门旁看过去，外楼梯通向二层玻璃门。方柱、褐色条板吊顶、橱窗画报和横向百叶是这一侧的识别点。</p>
+  <p class="limits">其余铺面用业态示意。图文快印、便利店等标识和内陈不能作为商户名录。</p>
+  <div class="shopRefs"><span>实景</span><a href="https://hunan.voc.com.cn/news/202606/32860220.html" target="_blank" rel="noopener noreferrer">华声在线 · 2026.06.09</a><a href="https://cs.rednet.cn/content/646840/99/13983007.html" target="_blank" rel="noopener noreferrer">红网 · 2024.06.07</a><a class="shopNight" href="郡园.html#stroll/gate/xueyuan/baihua/shops/lane/night" aria-label="查看宿舍临街铺面雨夜效果">看夜景</a></div>
+ </article>
+ </div>
+ <div class="shopLinks"><a href="郡园.html#stroll/gate/xueyuan/portal/downhill/day">从校门走下坡</a><a href="郡园.html#stroll/gate/xueyuan/dengren/uphill/night">雨夜上坡看校门</a><a href="学院街.html#notes">查阅街区测量与误差说明</a></div>
+ <p class="shopNote">图中的招牌、橱窗和店内陈设由三维模型绘制。不同年份的照片记录了不同的营业状态，画面综合了 2024 至 2026 年间可辨认的外观。缺少实测尺寸的部位按照片比例补全，夜间照明和雨后倒影为艺术设计。精细模式下靠近店面可见本轮更新，影片、全景和 8K 影像保留原有版本。</p>
+</section>
 <section id="first-floor"><span class="eyebrow">01 A　进门向右</span>
  <h2>从院士路走下台阶</h2>
  <p class="routelead">过了门洞，向右看。两座树池之间有一小段下行台阶。走到台阶下，沿同一块平地就能到宿舍门前。点下方五个位置，对照镜头与首层平面。</p>
